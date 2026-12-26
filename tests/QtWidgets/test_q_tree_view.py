@@ -8,10 +8,11 @@ TestQTreeView asks each function of QTreeView what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QItemSelection, QItemSelectionModel
-from cutienator.QtCore import QList, QModelIndex, QPoint, QPointF, QRect
-from cutienator.QtCore import QSize, QStringList, QStringListModel
+from cutienator.QtCore import QList, QMimeData, QModelIndex, QPoint, QPointF
+from cutienator.QtCore import QRect, QSize, QStringList, QStringListModel
 from cutienator.QtCore import QTimerEvent, Qt
-from cutienator.QtGui import QKeyEvent, QMouseEvent, QRegion
+from cutienator.QtGui import QDragMoveEvent, QKeyEvent, QMouseEvent
+from cutienator.QtGui import QPaintEvent, QPainter, QPixmap, QRegion
 from cutienator.QtWidgets import QAbstractItemView, QApplication, QHeaderView
 from cutienator.QtWidgets import QTreeView, QWidget
 
@@ -754,6 +755,25 @@ class TestQTreeView(CharonTest):
     event = QTimerEvent(5)
     other.timerEvent(event)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QTreeView::paintEvent(QPaintEvent *event)
+    event = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(event)
+    event = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(event)
+
+  def test_draw_tree(self) -> None:
+    """What 'drawTree' answers."""
+    one, other = self.one, self.other
+    #  void QTreeView::drawTree(QPainter *painter, const QRegion &region)
+    #      const
+    painter = QPainter(QPixmap(40, 30))
+    one.drawTree(painter, QRegion(QRect(2, 3, 40, 30)))
+    painter2 = QPainter(QPixmap(40, 30))
+    other.drawTree(painter2, QRegion(QRect(-5, 10, 25, 15)))
+
   def test_mouse_press_event(self) -> None:
     """What 'mousePressEvent' answers."""
     one, other = self.one, self.other
@@ -848,6 +868,25 @@ class TestQTreeView(CharonTest):
     event = QKeyEvent(
         QEvent.Type.KeyRelease, 65, Qt.KeyboardModifier.ShiftModifier, 'A')
     other.keyPressEvent(event)
+
+  def test_drag_move_event(self) -> None:
+    """What 'dragMoveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QTreeView::dragMoveEvent(QDragMoveEvent *event)
+    event = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dragMoveEvent(event)
+    event = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dragMoveEvent(event)
 
   def test_viewport_event(self) -> None:
     """What 'viewportEvent' answers."""

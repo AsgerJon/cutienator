@@ -8,11 +8,12 @@ TestQTableView asks each function of QTableView what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QItemSelection, QItemSelectionModel, QList
-from cutienator.QtCore import QModelIndex, QPoint, QRect, QSize, QStringList
-from cutienator.QtCore import QStringListModel, QTimerEvent, Qt
-from cutienator.QtGui import QRegion
+from cutienator.QtCore import QMimeData, QModelIndex, QPoint, QPointF, QRect
+from cutienator.QtCore import QSize, QStringList, QStringListModel
+from cutienator.QtCore import QTimerEvent, Qt
+from cutienator.QtGui import QDropEvent, QPaintEvent, QRegion
 from cutienator.QtWidgets import QAbstractItemView, QApplication, QHeaderView
-from cutienator.QtWidgets import QTableView, QWidget
+from cutienator.QtWidgets import QStyleOptionViewItem, QTableView, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -569,6 +570,25 @@ class TestQTableView(CharonTest):
     one.scrollContentsBy(2, 3)
     other.scrollContentsBy(3, 5)
 
+  def test_init_view_item_option(self) -> None:
+    """What 'initViewItemOption' answers."""
+    one, other = self.one, self.other
+    #  void QTableView::initViewItemOption(QStyleOptionViewItem *option)
+    #      const
+    option = QStyleOptionViewItem()
+    one.initViewItemOption(option)
+    option = QStyleOptionViewItem()
+    other.initViewItemOption(option)
+
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QTableView::paintEvent(QPaintEvent *e)
+    e = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(e)
+    e = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(e)
+
   def test_timer_event(self) -> None:
     """What 'timerEvent' answers."""
     one, other = self.one, self.other
@@ -577,6 +597,25 @@ class TestQTableView(CharonTest):
     one.timerEvent(event)
     event = QTimerEvent(5)
     other.timerEvent(event)
+
+  def test_drop_event(self) -> None:
+    """What 'dropEvent' answers."""
+    one, other = self.one, self.other
+    #  void QTableView::dropEvent(QDropEvent *event)
+    event = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dropEvent(event)
+    event = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dropEvent(event)
 
   def test_update_geometries(self) -> None:
     """What 'updateGeometries' answers."""

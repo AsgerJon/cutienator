@@ -10,12 +10,14 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QObject, QPointF, QRectF, QSizeF
 from cutienator.QtCore import QVariant, Qt
-from cutienator.QtGui import QFocusEvent, QHideEvent, QKeyEvent, QShowEvent
-from cutienator.QtGui import QTransform
+from cutienator.QtGui import QFocusEvent, QHideEvent, QKeyEvent, QPainter
+from cutienator.QtGui import QPixmap, QShowEvent, QTransform
 from cutienator.QtWidgets import QApplication, QGraphicsItem
 from cutienator.QtWidgets import QGraphicsProxyWidget, QGraphicsRectItem
+from cutienator.QtWidgets import QGraphicsSceneDragDropEvent
 from cutienator.QtWidgets import QGraphicsSceneHoverEvent
-from cutienator.QtWidgets import QGraphicsSceneMouseEvent, QWidget
+from cutienator.QtWidgets import QGraphicsSceneMouseEvent
+from cutienator.QtWidgets import QStyleOptionGraphicsItem, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -206,6 +208,18 @@ class TestQGraphicsProxyWidget(CharonTest):
     parent3 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
     made = QGraphicsProxyWidget(parent3)
 
+  def test_paint(self) -> None:
+    """What 'paint' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsProxyWidget::paint(QPainter *painter, const
+    #      QStyleOptionGraphicsItem *option, QWidget *widget)
+    painter = QPainter(QPixmap(40, 30))
+    widget = QWidget()
+    one.paint(painter, QStyleOptionGraphicsItem(), widget)
+    painter2 = QPainter(QPixmap(40, 30))
+    widget2 = QWidget()
+    other.paint(painter2, QStyleOptionGraphicsItem(), widget2)
+
   def test_create_proxy_for_child_widget(self) -> None:
     """What 'createProxyForChildWidget' answers."""
     one, other = self.one, self.other
@@ -288,6 +302,46 @@ class TestQGraphicsProxyWidget(CharonTest):
     one.hideEvent(event)
     event = QHideEvent()
     other.hideEvent(event)
+
+  def test_drag_enter_event(self) -> None:
+    """What 'dragEnterEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsProxyWidget::dragEnterEvent(QGraphicsSceneDragDropEvent
+    #      *event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    one.dragEnterEvent(event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    other.dragEnterEvent(event)
+
+  def test_drag_leave_event(self) -> None:
+    """What 'dragLeaveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsProxyWidget::dragLeaveEvent(QGraphicsSceneDragDropEvent
+    #      *event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    one.dragLeaveEvent(event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    other.dragLeaveEvent(event)
+
+  def test_drag_move_event(self) -> None:
+    """What 'dragMoveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsProxyWidget::dragMoveEvent(QGraphicsSceneDragDropEvent
+    #      *event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    one.dragMoveEvent(event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    other.dragMoveEvent(event)
+
+  def test_drop_event(self) -> None:
+    """What 'dropEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsProxyWidget::dropEvent(QGraphicsSceneDragDropEvent
+    #      *event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    one.dropEvent(event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    other.dropEvent(event)
 
   def test_hover_enter_event(self) -> None:
     """What 'hoverEnterEvent' answers."""

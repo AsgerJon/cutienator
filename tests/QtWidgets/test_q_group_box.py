@@ -7,9 +7,11 @@ TestQGroupBox asks each function of QGroupBox what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QPointF, QRect, QSize, Qt
+from cutienator.QtCore import QChildEvent, QEvent, QObject, QPointF, QRect
+from cutienator.QtCore import QSize, Qt
 from cutienator.QtGui import QFocusEvent, QMouseEvent, QResizeEvent
-from cutienator.QtWidgets import QApplication, QGroupBox, QWidget
+from cutienator.QtWidgets import QApplication, QGroupBox
+from cutienator.QtWidgets import QStyleOptionGroupBox, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -220,6 +222,15 @@ class TestQGroupBox(CharonTest):
     event = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(event), True)
 
+  def test_child_event(self) -> None:
+    """What 'childEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGroupBox::childEvent(QChildEvent *event)
+    event = QChildEvent(QEvent.Type.ChildAdded, QObject())
+    one.childEvent(event)
+    event = QChildEvent(QEvent.Type.ChildAdded, QObject())
+    other.childEvent(event)
+
   def test_resize_event(self) -> None:
     """What 'resizeEvent' answers."""
     one, other = self.one, self.other
@@ -309,3 +320,12 @@ class TestQGroupBox(CharonTest):
         Qt.MouseButton.NoButton,
         Qt.KeyboardModifier.ShiftModifier)
     other.mouseReleaseEvent(event)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QGroupBox::initStyleOption(QStyleOptionGroupBox *option) const
+    option = QStyleOptionGroupBox()
+    one.initStyleOption(option)
+    option = QStyleOptionGroupBox()
+    other.initStyleOption(option)

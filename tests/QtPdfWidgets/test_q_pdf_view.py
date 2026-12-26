@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QMargins, QPoint, QPointF, QRect, QSize
 from cutienator.QtCore import Qt
-from cutienator.QtGui import QMouseEvent, QResizeEvent, QWheelEvent
+from cutienator.QtGui import QMouseEvent, QPaintEvent, QResizeEvent
+from cutienator.QtGui import QWheelEvent
 from cutienator.QtPdf import QPdfDocument, QPdfPageNavigator, QPdfSearchModel
 from cutienator.QtPdfWidgets import QPdfView
 from cutienator.QtWidgets import QApplication, QWidget
@@ -293,6 +294,15 @@ class TestQPdfView(CharonTest):
     #  void QPdfView::currentSearchResultIndexChanged(int currentResult)
     self.assertEmits(one.currentSearchResultIndexChanged, (2,), (2,))
     self.assertEmits(other.currentSearchResultIndexChanged, (3,), (3,))
+
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QPdfView::paintEvent(QPaintEvent *event)
+    event = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(event)
+    event = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(event)
 
   def test_resize_event(self) -> None:
     """What 'resizeEvent' answers."""

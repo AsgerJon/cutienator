@@ -6,8 +6,8 @@ Qt3DCore::QArmature binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DCore/qarmature.h, Qt 6.12.0. Changes made here are lost, save
 #  'skeleton', '__init__', written by hand on 2026-12-24, and '__init__',
-#  written by hand on 2026-12-24, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-24, and 'setSkeleton', written by hand on
+#  2026-12-26, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -215,6 +215,10 @@ class QArmature(Qt3DCore.QComponent):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    #  One that has none has none already, and tells of no change; what it
+    #  has instead is ours. By hand on 2026-12-26 (the ledger's P333).
+    if skeleton is None and QArmature.skeleton(self) is None:
+      return
     #  void Qt3DCore::QArmature::setSkeleton(Qt3DCore::QAbstractSkeleton
     #      *skeleton)
     self.uglySide.call(

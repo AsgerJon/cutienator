@@ -80,8 +80,10 @@ class SampleExpert:
 
   @staticmethod
   def _alike(*texts: str) -> Samples:
-    """Gives values with the C++ made of the Python."""
-    return (*((each, SampleExpert.writeCpp(each)) for each in texts),)
+    """Gives values with the C++ made of the Python; one that holds the
+    address of an object is written in both."""
+    return (*(each if isinstance(each, tuple) else (
+        each, SampleExpert.writeCpp(each)) for each in texts),)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,6 +334,72 @@ class SampleExpert:
       'QShowEvent': ('QShowEvent()',),
       'QHideEvent': ('QHideEvent()',),
       'QCloseEvent': ('QCloseEvent()',),
+      'QPaintEvent': ('QPaintEvent(QRect(1, 2, 30, 20))',
+                      'QPaintEvent(QRect(0, 0, 5, 4))'),
+      'QDragLeaveEvent': ('QDragLeaveEvent()',),
+      'QInputMethodEvent': ('QInputMethodEvent()',),
+      'QStatusTipEvent': ("QStatusTipEvent('Hello World')",),
+      'QHoverEvent': (
+          'QHoverEvent(QEvent.Type.HoverMove, QPointF(1.5, 2.0), '
+          'QPointF(11.5, 12.0), QPointF(3.0, 4.5))',),
+      'QContextMenuEvent': (
+          'QContextMenuEvent(QContextMenuEvent.Reason.Keyboard, '
+          'QPoint(4, 3), QPoint(14, 13))',),
+      'QDragEnterEvent': ((
+          'QDragEnterEvent(QPoint(3, 4), Qt.DropAction.CopyAction, '
+          'QMimeData(), Qt.MouseButton.LeftButton, '
+          'Qt.KeyboardModifier.NoModifier)',
+          'QDragEnterEvent(QPoint(3, 4), Qt::DropAction::CopyAction, '
+          'new QMimeData(), Qt::MouseButton::LeftButton, '
+          'Qt::KeyboardModifier::NoModifier)'),),
+      'QDragMoveEvent': ((
+          'QDragMoveEvent(QPoint(3, 4), Qt.DropAction.CopyAction, '
+          'QMimeData(), Qt.MouseButton.LeftButton, '
+          'Qt.KeyboardModifier.NoModifier)',
+          'QDragMoveEvent(QPoint(3, 4), Qt::DropAction::CopyAction, '
+          'new QMimeData(), Qt::MouseButton::LeftButton, '
+          'Qt::KeyboardModifier::NoModifier)'),),
+      'QDropEvent': ((
+          'QDropEvent(QPointF(1.5, 2.0), Qt.DropAction.CopyAction, '
+          'QMimeData(), Qt.MouseButton.LeftButton, '
+          'Qt.KeyboardModifier.NoModifier)',
+          'QDropEvent(QPointF(1.5, 2.0), Qt::DropAction::CopyAction, '
+          'new QMimeData(), Qt::MouseButton::LeftButton, '
+          'Qt::KeyboardModifier::NoModifier)'),),
+      'QChildEvent': ((
+          'QChildEvent(QEvent.Type.ChildAdded, QObject())',
+          'QChildEvent(QEvent::Type::ChildAdded, new QObject())'),),
+      'QActionEvent': ((
+          "QActionEvent(QEvent.Type.ActionAdded.value, QAction('a'))",
+          'QActionEvent(QEvent::Type::ActionAdded, new QAction("a"))'),),
+      'QGraphicsSceneDragDropEvent': (
+          'QGraphicsSceneDragDropEvent('
+          'QEvent.Type.GraphicsSceneDragEnter)',),
+      'QStyleOption': ('QStyleOption()',),
+      'QStyleOptionComplex': ('QStyleOptionComplex()',),
+      'QStyleOptionViewItem': ('QStyleOptionViewItem()',),
+      'QStyleOptionButton': ('QStyleOptionButton()',),
+      'QStyleOptionFrame': ('QStyleOptionFrame()',),
+      'QStyleOptionSlider': ('QStyleOptionSlider()',),
+      'QStyleOptionTab': ('QStyleOptionTab()',),
+      'QStyleOptionHeader': ('QStyleOptionHeader()',),
+      'QStyleOptionMenuItem': ('QStyleOptionMenuItem()',),
+      'QStyleOptionComboBox': ('QStyleOptionComboBox()',),
+      'QStyleOptionSpinBox': ('QStyleOptionSpinBox()',),
+      'QStyleOptionToolButton': ('QStyleOptionToolButton()',),
+      'QStyleOptionProgressBar': ('QStyleOptionProgressBar()',),
+      'QStyleOptionGroupBox': ('QStyleOptionGroupBox()',),
+      'QStyleOptionTitleBar': ('QStyleOptionTitleBar()',),
+      'QStyleOptionDockWidget': ('QStyleOptionDockWidget()',),
+      'QStyleOptionToolBar': ('QStyleOptionToolBar()',),
+      'QStyleOptionToolBox': ('QStyleOptionToolBox()',),
+      'QStyleOptionGraphicsItem': ('QStyleOptionGraphicsItem()',),
+      'QStyleOptionFocusRect': ('QStyleOptionFocusRect()',),
+      'QStyleOptionRubberBand': ('QStyleOptionRubberBand()',),
+      'QStyleOptionSizeGrip': ('QStyleOptionSizeGrip()',),
+      'QStyleOptionTabWidgetFrame': ('QStyleOptionTabWidgetFrame()',),
+      'QStyleOptionTabBarBase': ('QStyleOptionTabBarBase()',),
+      'QStyleOptionHeaderV2': ('QStyleOptionHeaderV2()',),
       'QHelpEvent': (
           'QHelpEvent(QEvent.Type.ToolTip, QPoint(4, 3), QPoint(14, 13))',
           'QHelpEvent(QEvent.Type.WhatsThis, QPoint(2, 1), '
@@ -396,7 +464,8 @@ class SampleExpert:
     taking an address of it reads: not for letters and numbers, where Qt
     reads a row of them."""
     return name in self.__value_texts__ or name == 'QByteArray' or (
-        name in self.__object_texts__ and name.endswith('Event'))
+        name in self.__object_texts__ and (
+            name.endswith('Event') or name.startswith('QStyleOption')))
 
   def findObjects(self, qtClass: str) -> Samples:
     """Gives the objects of a class of Qt the calls are made on: its

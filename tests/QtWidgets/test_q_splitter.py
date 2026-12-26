@@ -7,7 +7,8 @@ TestQSplitter asks each function of QSplitter what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QEvent, QList, QRect, QSize, Qt
+from cutienator.QtCore import QByteArray, QChildEvent, QEvent, QList, QObject
+from cutienator.QtCore import QRect, QSize, Qt
 from cutienator.QtGui import QRegion, QResizeEvent
 from cutienator.QtWidgets import QApplication, QSizePolicy, QSplitter
 from cutienator.QtWidgets import QSplitterHandle, QWidget
@@ -460,6 +461,15 @@ class TestQSplitter(CharonTest):
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
     self.assertEqual(len(other.children()), 2)
+
+  def test_child_event(self) -> None:
+    """What 'childEvent' answers."""
+    one, other = self.one, self.other
+    #  void QSplitter::childEvent(QChildEvent *a0)
+    a0 = QChildEvent(QEvent.Type.ChildAdded, QObject())
+    one.childEvent(a0)
+    a0 = QChildEvent(QEvent.Type.ChildAdded, QObject())
+    other.childEvent(a0)
 
   def test_event(self) -> None:
     """What 'event' answers."""

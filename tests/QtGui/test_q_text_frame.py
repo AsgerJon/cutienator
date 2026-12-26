@@ -10,6 +10,7 @@ from __future__ import annotations
 from cutienator.QtCore import QMap, QVariant, Qt
 from cutienator.QtGui import QBrush, QColor, QGuiApplication, QTextCursor
 from cutienator.QtGui import QTextDocument, QTextFrame, QTextFrameFormat
+from cutienator.QtGui import QTextTable
 
 from tests.charon_test import CharonTest
 
@@ -21,8 +22,8 @@ class TestQTextFrame(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QTextFrame(QTextDocument())
-    self.other = QTextFrame(QTextDocument())
+    self.one = QTextTable(QTextDocument())
+    self.other = QTextTable(QTextDocument())
 
   def test_tr(self) -> None:
     """What 'tr' answers."""

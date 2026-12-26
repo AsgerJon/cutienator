@@ -10,9 +10,10 @@ from __future__ import annotations
 from cutienator.QtCore import QEvent, QPoint, QPointF, QRect, QSize
 from cutienator.QtCore import QTimerEvent, QVariant, Qt
 from cutienator.QtGui import QColor, QHideEvent, QIcon, QKeyEvent
-from cutienator.QtGui import QMouseEvent, QResizeEvent, QShowEvent
-from cutienator.QtGui import QWheelEvent
-from cutienator.QtWidgets import QApplication, QTabBar, QWidget
+from cutienator.QtGui import QMouseEvent, QPaintEvent, QResizeEvent
+from cutienator.QtGui import QShowEvent, QWheelEvent
+from cutienator.QtWidgets import QApplication, QStyleOptionTab, QTabBar
+from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
 
@@ -612,6 +613,15 @@ class TestQTabBar(CharonTest):
     a0 = QHideEvent()
     other.hideEvent(a0)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QTabBar::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)
+
   def test_mouse_press_event(self) -> None:
     """What 'mousePressEvent' answers."""
     one, other = self.one, self.other
@@ -749,3 +759,13 @@ class TestQTabBar(CharonTest):
     one.timerEvent(event)
     event = QTimerEvent(5)
     other.timerEvent(event)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QTabBar::initStyleOption(QStyleOptionTab *option, int tabIndex)
+    #      const
+    option = QStyleOptionTab()
+    one.initStyleOption(option, 2)
+    option = QStyleOptionTab()
+    other.initStyleOption(option, 3)

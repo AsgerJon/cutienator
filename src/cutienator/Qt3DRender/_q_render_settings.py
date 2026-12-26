@@ -282,6 +282,11 @@ class QRenderSettings(Qt3DCore.QComponent):
       It is in the scene of another window; see '_refuseElsewhere'.
     """
     self._refuseElsewhere(activeFrameGraph)
+    #  One that has none has none already, and tells of no change; what it
+    #  has instead is ours. By hand on 2026-12-26 (the ledger's P333).
+    if activeFrameGraph is None:
+      if QRenderSettings.activeFrameGraph(self) is None:
+        return
     #  void Qt3DRender::QRenderSettings::setActiveFrameGraph(QFrameGraphNode
     #      *activeFrameGraph)
     self.uglySide.call(

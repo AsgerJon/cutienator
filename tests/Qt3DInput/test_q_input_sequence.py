@@ -9,7 +9,7 @@ C++.
 from __future__ import annotations
 
 from cutienator.Qt3DCore import QNode
-from cutienator.Qt3DInput import QInputSequence
+from cutienator.Qt3DInput import QActionInput, QInputSequence
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -92,6 +92,32 @@ class TestQInputSequence(CharonTest):
     parent2 = QNode()
     made = QInputSequence(parent2)
     made = QInputSequence()
+
+  def test_add_sequence(self) -> None:
+    """What 'addSequence' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QInputSequence::addSequence(QAbstractActionInput
+    #      *input)
+    input = QActionInput()
+    one.addSequence(input)
+    self.assertEqual(len(one.sequences()), 1)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    input2 = QActionInput()
+    other.addSequence(input2)
+    self.assertEqual(len(other.sequences()), 1)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_remove_sequence(self) -> None:
+    """What 'removeSequence' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QInputSequence::removeSequence(QAbstractActionInput
+    #      *input)
+    input = QActionInput()
+    one.removeSequence(input)
+    input2 = QActionInput()
+    other.removeSequence(input2)
 
   def test_timeout_changed(self) -> None:
     """What 'timeoutChanged' answers."""

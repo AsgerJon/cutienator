@@ -9,12 +9,16 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QList, QPointF, QRect, QRectF, QSize
 from cutienator.QtCore import QVariant, Qt
-from cutienator.QtGui import QCursor, QFocusEvent, QKeyEvent, QPainterPath
+from cutienator.QtGui import QCursor, QFocusEvent, QInputMethodEvent
+from cutienator.QtGui import QKeyEvent, QPainter, QPainterPath, QPixmap
 from cutienator.QtGui import QPolygonF, QRegion, QTransform
 from cutienator.QtWidgets import QApplication, QGraphicsBlurEffect
 from cutienator.QtWidgets import QGraphicsItem, QGraphicsRectItem
-from cutienator.QtWidgets import QGraphicsRotation, QGraphicsSceneHoverEvent
+from cutienator.QtWidgets import QGraphicsRotation
+from cutienator.QtWidgets import QGraphicsSceneDragDropEvent
+from cutienator.QtWidgets import QGraphicsSceneHoverEvent
 from cutienator.QtWidgets import QGraphicsSceneMouseEvent, QGraphicsTransform
+from cutienator.QtWidgets import QStyleOptionGraphicsItem, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -1859,6 +1863,18 @@ class TestQGraphicsItem(CharonTest):
     one.stackBefore(other)
     other.stackBefore(one)
 
+  def test_paint(self) -> None:
+    """What 'paint' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsItem::paint(QPainter *painter, const
+    #      QStyleOptionGraphicsItem *option, QWidget *widget)
+    painter = QPainter(QPixmap(40, 30))
+    widget = QWidget()
+    one.paint(painter, QStyleOptionGraphicsItem(), widget)
+    painter2 = QPainter(QPixmap(40, 30))
+    widget2 = QWidget()
+    other.paint(painter2, QStyleOptionGraphicsItem(), widget2)
+
   def test_update(self) -> None:
     """What 'update' answers."""
     one, other = self.one, self.other
@@ -1934,6 +1950,42 @@ class TestQGraphicsItem(CharonTest):
     self.assertAnswer(one.sceneEvent(event), False)
     event = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.sceneEvent(event), False)
+
+  def test_drag_enter_event(self) -> None:
+    """What 'dragEnterEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsItem::dragEnterEvent(QGraphicsSceneDragDropEvent *event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    one.dragEnterEvent(event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    other.dragEnterEvent(event)
+
+  def test_drag_leave_event(self) -> None:
+    """What 'dragLeaveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsItem::dragLeaveEvent(QGraphicsSceneDragDropEvent *event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    one.dragLeaveEvent(event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    other.dragLeaveEvent(event)
+
+  def test_drag_move_event(self) -> None:
+    """What 'dragMoveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsItem::dragMoveEvent(QGraphicsSceneDragDropEvent *event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    one.dragMoveEvent(event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    other.dragMoveEvent(event)
+
+  def test_drop_event(self) -> None:
+    """What 'dropEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsItem::dropEvent(QGraphicsSceneDragDropEvent *event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    one.dropEvent(event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    other.dropEvent(event)
 
   def test_focus_in_event(self) -> None:
     """What 'focusInEvent' answers."""
@@ -2038,6 +2090,15 @@ class TestQGraphicsItem(CharonTest):
     one.mouseDoubleClickEvent(event)
     event = QGraphicsSceneMouseEvent(QEvent.Type.GraphicsSceneMouseRelease)
     other.mouseDoubleClickEvent(event)
+
+  def test_input_method_event(self) -> None:
+    """What 'inputMethodEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsItem::inputMethodEvent(QInputMethodEvent *event)
+    event = QInputMethodEvent()
+    one.inputMethodEvent(event)
+    event = QInputMethodEvent()
+    other.inputMethodEvent(event)
 
   def test_item_change(self) -> None:
     """What 'itemChange' answers."""

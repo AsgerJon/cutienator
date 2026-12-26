@@ -17,8 +17,8 @@ class TestQChildEvent(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QChildEvent(QEvent.Type.Timer, QObject())
-    self.other = QChildEvent(QEvent.Type.MaxUser, QObject())
+    self.one = QChildEvent(QEvent.Type.ChildAdded, QObject())
+    self.other = QChildEvent(QEvent.Type.ChildAdded, QObject())
 
   def test_clone(self) -> None:
     """What 'clone' answers."""
@@ -38,8 +38,8 @@ class TestQChildEvent(CharonTest):
     """What 'added' answers."""
     one, other = self.one, self.other
     #  bool QChildEvent::added() const
-    self.assertAnswer(one.added(), False)
-    self.assertAnswer(other.added(), False)
+    self.assertAnswer(one.added(), True)
+    self.assertAnswer(other.added(), True)
 
   def test_polished(self) -> None:
     """What 'polished' answers."""
@@ -60,6 +60,9 @@ class TestQChildEvent(CharonTest):
     #  QChildEvent::QChildEvent(Type type, QObject *child)
     child3 = QObject()
     made = QChildEvent(QEvent.Type.Timer, child3)
+    self.assertAnswer(made.added(), False)
+    self.assertAnswer(made.type(), QEvent.Type.Timer)
     child4 = QObject()
     made = QChildEvent(QEvent.Type.MaxUser, child4)
+    self.assertAnswer(made.added(), False)
     self.assertAnswer(made.type(), QEvent.Type.MaxUser)

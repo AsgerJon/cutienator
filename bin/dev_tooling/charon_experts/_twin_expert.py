@@ -129,10 +129,11 @@ class TwinExpert:
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  #  Three machines a twin runs on, the second with another time zone and
-  #  language, no fonts, letters of another size, another style, and fresh
-  #  memory filled with other numbers, for what Qt never sets, and the last
-  #  with a screen: an answer of Qt is the same on each.
+  #  Three machines a twin runs on, the second 400 days later, behind some
+  #  things made before (both by 'CHARON_LATER', see charon.h), with another
+  #  time zone and language, no fonts, letters of another size, another
+  #  style, and fresh memory filled with other numbers, for what Qt never
+  #  sets, and the last with a screen: an answer of Qt is the same on each.
   __three_places__ = (
       {'TZ': 'UTC', 'LANG': 'C', 'LC_ALL': 'C',
        'QT_QPA_PLATFORM': 'offscreen'},
@@ -361,6 +362,9 @@ class TwinExpert:
       for step in method['steps']:
         if step.get('asked', ''):
           written.setdefault(step['asked'], step['cppAsked'])
+        if step['made'] and method['cppReadings']:
+          #  The objects may be of one that stands in for the class.
+          written.setdefault(step['made'][0], method['cppReadings'])
     for qtClass, readings in written.items():
       lines.extend(self._writeReadings(qtClass, readings, refused))
     for index, method in enumerate(methods):

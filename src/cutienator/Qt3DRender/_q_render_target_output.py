@@ -6,7 +6,8 @@ Qt3DRender::QRenderTargetOutput binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DRender/qrendertargetoutput.h, Qt 6.12.0. Changes made here are lost,
 #  save 'texture', '__init__', '_startStanding', written by hand on
-#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-24, and 'setTexture', written by hand on 2026-12-26, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -353,6 +354,10 @@ class QRenderTargetOutput(Qt3DCore.QNode):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    #  Given what it has it tells of no change; in the place of one of no
+    #  size it draws into ours. By hand on 2026-12-26 (the ledger's P333).
+    if texture is QRenderTargetOutput.texture(self):
+      return
     #  void Qt3DRender::QRenderTargetOutput::setTexture(QAbstractTexture
     #      *texture)
     self.uglySide.call(

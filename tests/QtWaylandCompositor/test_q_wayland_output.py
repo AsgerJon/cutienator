@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QPoint, QRect, QSize
 from cutienator.QtGui import QGuiApplication
+from cutienator.QtOpenGL import QOpenGLWindow
 from cutienator.QtWaylandCompositor import QWaylandOutput, QWaylandOutputMode
 from cutienator.QtWaylandCompositor import QWaylandSurface
 
@@ -147,6 +148,15 @@ class TestQWaylandOutput(CharonTest):
     #  bool QWaylandOutput::sizeFollowsWindow() const
     self.assertAnswer(one.sizeFollowsWindow(), False)
     self.assertAnswer(other.sizeFollowsWindow(), False)
+
+  def test_set_window(self) -> None:
+    """What 'setWindow' answers."""
+    one, other = self.one, self.other
+    #  void QWaylandOutput::setWindow(QWindow *window)
+    window = QOpenGLWindow()
+    one.setWindow(window)
+    window2 = QOpenGLWindow()
+    other.setWindow(window2)
 
   def test_set_manufacturer(self) -> None:
     """What 'setManufacturer' answers."""

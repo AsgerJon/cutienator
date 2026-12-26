@@ -7,11 +7,11 @@ TestQMdiSubWindow asks each function of QMdiSubWindow what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QObject, QPoint, QPointF, QRect, QSize
-from cutienator.QtCore import QTimerEvent, Qt
-from cutienator.QtGui import QCloseEvent, QFocusEvent, QHideEvent, QKeyEvent
-from cutienator.QtGui import QMouseEvent, QMoveEvent, QRegion, QResizeEvent
-from cutienator.QtGui import QShowEvent
+from cutienator.QtCore import QChildEvent, QEvent, QObject, QPoint, QPointF
+from cutienator.QtCore import QRect, QSize, QTimerEvent, Qt
+from cutienator.QtGui import QCloseEvent, QContextMenuEvent, QFocusEvent
+from cutienator.QtGui import QHideEvent, QKeyEvent, QMouseEvent, QMoveEvent
+from cutienator.QtGui import QPaintEvent, QRegion, QResizeEvent, QShowEvent
 from cutienator.QtWidgets import QApplication, QMdiSubWindow, QMenu, QWidget
 
 from tests.charon_test import CharonTest
@@ -363,6 +363,15 @@ class TestQMdiSubWindow(CharonTest):
     moveEvent = QMoveEvent(QPoint(25, 15), QPoint(4, 3))
     other.moveEvent(moveEvent)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QMdiSubWindow::paintEvent(QPaintEvent *paintEvent)
+    paintEvent = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(paintEvent)
+    paintEvent = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(paintEvent)
+
   def test_mouse_press_event(self) -> None:
     """What 'mousePressEvent' answers."""
     one, other = self.one, self.other
@@ -458,6 +467,18 @@ class TestQMdiSubWindow(CharonTest):
         QEvent.Type.KeyRelease, 65, Qt.KeyboardModifier.ShiftModifier, 'A')
     other.keyPressEvent(keyEvent)
 
+  def test_context_menu_event(self) -> None:
+    """What 'contextMenuEvent' answers."""
+    one, other = self.one, self.other
+    #  void QMdiSubWindow::contextMenuEvent(QContextMenuEvent
+    #      *contextMenuEvent)
+    contextMenuEvent = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    one.contextMenuEvent(contextMenuEvent)
+    contextMenuEvent = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    other.contextMenuEvent(contextMenuEvent)
+
   def test_focus_in_event(self) -> None:
     """What 'focusInEvent' answers."""
     one, other = self.one, self.other
@@ -479,3 +500,12 @@ class TestQMdiSubWindow(CharonTest):
     focusOutEvent = QFocusEvent(
         QEvent.Type.FocusOut, Qt.FocusReason.TabFocusReason)
     other.focusOutEvent(focusOutEvent)
+
+  def test_child_event(self) -> None:
+    """What 'childEvent' answers."""
+    one, other = self.one, self.other
+    #  void QMdiSubWindow::childEvent(QChildEvent *childEvent)
+    childEvent = QChildEvent(QEvent.Type.ChildAdded, QObject())
+    one.childEvent(childEvent)
+    childEvent = QChildEvent(QEvent.Type.ChildAdded, QObject())
+    other.childEvent(childEvent)

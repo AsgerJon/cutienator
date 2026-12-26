@@ -8,8 +8,10 @@ TestQRubberBand asks each function of QRubberBand what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QPoint, QRect, QSize, Qt
-from cutienator.QtGui import QMoveEvent, QResizeEvent, QShowEvent
-from cutienator.QtWidgets import QApplication, QRubberBand, QWidget
+from cutienator.QtGui import QMoveEvent, QPaintEvent, QResizeEvent
+from cutienator.QtGui import QShowEvent
+from cutienator.QtWidgets import QApplication, QRubberBand
+from cutienator.QtWidgets import QStyleOptionRubberBand, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -236,6 +238,15 @@ class TestQRubberBand(CharonTest):
     e = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(e), True)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QRubberBand::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)
+
   def test_change_event(self) -> None:
     """What 'changeEvent' answers."""
     one, other = self.one, self.other
@@ -271,3 +282,13 @@ class TestQRubberBand(CharonTest):
     one.moveEvent(a0)
     a0 = QMoveEvent(QPoint(25, 15), QPoint(4, 3))
     other.moveEvent(a0)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QRubberBand::initStyleOption(QStyleOptionRubberBand *option)
+    #      const
+    option = QStyleOptionRubberBand()
+    one.initStyleOption(option)
+    option = QStyleOptionRubberBand()
+    other.initStyleOption(option)

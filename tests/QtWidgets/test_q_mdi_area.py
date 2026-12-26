@@ -7,9 +7,10 @@ TestQMdiArea asks each function of QMdiArea what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QObject, QRect, QSize, QTimerEvent, Qt
-from cutienator.QtGui import QBrush, QColor, QRegion, QResizeEvent
-from cutienator.QtGui import QShowEvent
+from cutienator.QtCore import QChildEvent, QEvent, QObject, QRect, QSize
+from cutienator.QtCore import QTimerEvent, Qt
+from cutienator.QtGui import QBrush, QColor, QPaintEvent, QRegion
+from cutienator.QtGui import QResizeEvent, QShowEvent
 from cutienator.QtWidgets import QApplication, QMdiArea, QMdiSubWindow
 from cutienator.QtWidgets import QTabWidget, QWidget
 
@@ -411,6 +412,24 @@ class TestQMdiArea(CharonTest):
     object4 = QObject()
     event = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.eventFilter(object4, event), False)
+
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QMdiArea::paintEvent(QPaintEvent *paintEvent)
+    paintEvent = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(paintEvent)
+    paintEvent = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(paintEvent)
+
+  def test_child_event(self) -> None:
+    """What 'childEvent' answers."""
+    one, other = self.one, self.other
+    #  void QMdiArea::childEvent(QChildEvent *childEvent)
+    childEvent = QChildEvent(QEvent.Type.ChildAdded, QObject())
+    one.childEvent(childEvent)
+    childEvent = QChildEvent(QEvent.Type.ChildAdded, QObject())
+    other.childEvent(childEvent)
 
   def test_resize_event(self) -> None:
     """What 'resizeEvent' answers."""

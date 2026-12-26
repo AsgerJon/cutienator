@@ -9,9 +9,11 @@ from __future__ import annotations
 
 from cutienator.QtCore import QCalendar, QDate, QDateTime, QEvent, QPoint
 from cutienator.QtCore import QPointF, QRect, QSize, QTime, QTimeZone, Qt
-from cutienator.QtGui import QFocusEvent, QKeyEvent, QMouseEvent, QWheelEvent
+from cutienator.QtGui import QFocusEvent, QKeyEvent, QMouseEvent, QPaintEvent
+from cutienator.QtGui import QWheelEvent
 from cutienator.QtWidgets import QAbstractSpinBox, QApplication
-from cutienator.QtWidgets import QCalendarWidget, QDateTimeEdit, QWidget
+from cutienator.QtWidgets import QCalendarWidget, QDateTimeEdit
+from cutienator.QtWidgets import QStyleOptionSpinBox, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -1105,3 +1107,21 @@ class TestQDateTimeEdit(CharonTest):
         Qt.MouseButton.NoButton,
         Qt.KeyboardModifier.ShiftModifier)
     other.mousePressEvent(event)
+
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QDateTimeEdit::paintEvent(QPaintEvent *event)
+    event = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(event)
+    event = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(event)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QDateTimeEdit::initStyleOption(QStyleOptionSpinBox *option) const
+    option = QStyleOptionSpinBox()
+    one.initStyleOption(option)
+    option = QStyleOptionSpinBox()
+    other.initStyleOption(option)

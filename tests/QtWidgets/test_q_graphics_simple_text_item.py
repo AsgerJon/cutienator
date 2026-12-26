@@ -9,9 +9,10 @@ what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QPointF, QRectF, QVariant
-from cutienator.QtGui import QFont, QPainterPath
+from cutienator.QtGui import QFont, QPainter, QPainterPath, QPixmap
 from cutienator.QtWidgets import QApplication, QGraphicsRectItem
 from cutienator.QtWidgets import QGraphicsSimpleTextItem
+from cutienator.QtWidgets import QStyleOptionGraphicsItem, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -133,3 +134,15 @@ class TestQGraphicsSimpleTextItem(CharonTest):
     self.assertAnswer(made.text(), 'abcdefgh')
     made = QGraphicsSimpleTextItem('Hello World')
     self.assertAnswer(made.text(), 'Hello World')
+
+  def test_paint(self) -> None:
+    """What 'paint' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsSimpleTextItem::paint(QPainter *painter, const
+    #      QStyleOptionGraphicsItem *option, QWidget *widget)
+    painter = QPainter(QPixmap(40, 30))
+    widget = QWidget()
+    one.paint(painter, QStyleOptionGraphicsItem(), widget)
+    painter2 = QPainter(QPixmap(40, 30))
+    widget2 = QWidget()
+    other.paint(painter2, QStyleOptionGraphicsItem(), widget2)

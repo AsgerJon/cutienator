@@ -8,10 +8,12 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QMargins, QObject, QPoint, QPointF
-from cutienator.QtCore import QRect, QSize, Qt
-from cutienator.QtGui import QKeyEvent, QMouseEvent, QResizeEvent
-from cutienator.QtGui import QWheelEvent
+from cutienator.QtCore import QEvent, QMargins, QMimeData, QObject, QPoint
+from cutienator.QtCore import QPointF, QRect, QSize, Qt
+from cutienator.QtGui import QContextMenuEvent, QDragEnterEvent
+from cutienator.QtGui import QDragLeaveEvent, QDragMoveEvent, QDropEvent
+from cutienator.QtGui import QKeyEvent, QMouseEvent, QPaintEvent
+from cutienator.QtGui import QResizeEvent, QWheelEvent
 from cutienator.QtWidgets import QAbstractScrollArea, QApplication
 from cutienator.QtWidgets import QScrollBar, QWidget
 
@@ -340,6 +342,15 @@ class TestQAbstractScrollArea(CharonTest):
     a0 = QResizeEvent(QSize(25, 15), QSize(40, 30))
     other.resizeEvent(a0)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractScrollArea::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)
+
   def test_mouse_press_event(self) -> None:
     """What 'mousePressEvent' answers."""
     one, other = self.one, self.other
@@ -448,6 +459,83 @@ class TestQAbstractScrollArea(CharonTest):
         Qt.ScrollPhase.NoScrollPhase,
         False)
     other.wheelEvent(a0)
+
+  def test_context_menu_event(self) -> None:
+    """What 'contextMenuEvent' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractScrollArea::contextMenuEvent(QContextMenuEvent *a0)
+    a0 = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    one.contextMenuEvent(a0)
+    a0 = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    other.contextMenuEvent(a0)
+
+  def test_drag_enter_event(self) -> None:
+    """What 'dragEnterEvent' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractScrollArea::dragEnterEvent(QDragEnterEvent *a0)
+    a0 = QDragEnterEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dragEnterEvent(a0)
+    a0 = QDragEnterEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dragEnterEvent(a0)
+
+  def test_drag_move_event(self) -> None:
+    """What 'dragMoveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractScrollArea::dragMoveEvent(QDragMoveEvent *a0)
+    a0 = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dragMoveEvent(a0)
+    a0 = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dragMoveEvent(a0)
+
+  def test_drag_leave_event(self) -> None:
+    """What 'dragLeaveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractScrollArea::dragLeaveEvent(QDragLeaveEvent *a0)
+    a0 = QDragLeaveEvent()
+    one.dragLeaveEvent(a0)
+    a0 = QDragLeaveEvent()
+    other.dragLeaveEvent(a0)
+
+  def test_drop_event(self) -> None:
+    """What 'dropEvent' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractScrollArea::dropEvent(QDropEvent *a0)
+    a0 = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dropEvent(a0)
+    a0 = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dropEvent(a0)
 
   def test_key_press_event(self) -> None:
     """What 'keyPressEvent' answers."""

@@ -9,10 +9,12 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QMimeData, QPoint, QPointF, QRect
 from cutienator.QtCore import QSize, QTimerEvent, QVariant, Qt
-from cutienator.QtGui import QColor, QFocusEvent, QFont, QKeyEvent
-from cutienator.QtGui import QMouseEvent, QResizeEvent, QShowEvent
-from cutienator.QtGui import QTextCharFormat, QTextCursor, QTextDocument
-from cutienator.QtGui import QWheelEvent
+from cutienator.QtGui import QColor, QContextMenuEvent, QDragEnterEvent
+from cutienator.QtGui import QDragLeaveEvent, QDragMoveEvent, QDropEvent
+from cutienator.QtGui import QFocusEvent, QFont, QInputMethodEvent, QKeyEvent
+from cutienator.QtGui import QMouseEvent, QPaintEvent, QResizeEvent
+from cutienator.QtGui import QShowEvent, QTextCharFormat, QTextCursor
+from cutienator.QtGui import QTextDocument, QWheelEvent
 from cutienator.QtWidgets import QApplication, QMenu, QTextEdit, QWidget
 
 from tests.charon_test import CharonTest
@@ -1268,6 +1270,15 @@ class TestQTextEdit(CharonTest):
     e = QResizeEvent(QSize(25, 15), QSize(40, 30))
     other.resizeEvent(e)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QTextEdit::paintEvent(QPaintEvent *e)
+    e = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(e)
+    e = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(e)
+
   def test_mouse_press_event(self) -> None:
     """What 'mousePressEvent' answers."""
     one, other = self.one, self.other
@@ -1361,6 +1372,83 @@ class TestQTextEdit(CharonTest):
     self.assertAnswer(one.focusNextPrevChild(True), False)
     self.assertAnswer(other.focusNextPrevChild(False), False)
 
+  def test_context_menu_event(self) -> None:
+    """What 'contextMenuEvent' answers."""
+    one, other = self.one, self.other
+    #  void QTextEdit::contextMenuEvent(QContextMenuEvent *e)
+    e = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    one.contextMenuEvent(e)
+    e = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    other.contextMenuEvent(e)
+
+  def test_drag_enter_event(self) -> None:
+    """What 'dragEnterEvent' answers."""
+    one, other = self.one, self.other
+    #  void QTextEdit::dragEnterEvent(QDragEnterEvent *e)
+    e = QDragEnterEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dragEnterEvent(e)
+    e = QDragEnterEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dragEnterEvent(e)
+
+  def test_drag_leave_event(self) -> None:
+    """What 'dragLeaveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QTextEdit::dragLeaveEvent(QDragLeaveEvent *e)
+    e = QDragLeaveEvent()
+    one.dragLeaveEvent(e)
+    e = QDragLeaveEvent()
+    other.dragLeaveEvent(e)
+
+  def test_drag_move_event(self) -> None:
+    """What 'dragMoveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QTextEdit::dragMoveEvent(QDragMoveEvent *e)
+    e = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dragMoveEvent(e)
+    e = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dragMoveEvent(e)
+
+  def test_drop_event(self) -> None:
+    """What 'dropEvent' answers."""
+    one, other = self.one, self.other
+    #  void QTextEdit::dropEvent(QDropEvent *e)
+    e = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dropEvent(e)
+    e = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dropEvent(e)
+
   def test_focus_in_event(self) -> None:
     """What 'focusInEvent' answers."""
     one, other = self.one, self.other
@@ -1430,6 +1518,15 @@ class TestQTextEdit(CharonTest):
     one.insertFromMimeData(source)
     source2 = QMimeData()
     other.insertFromMimeData(source2)
+
+  def test_input_method_event(self) -> None:
+    """What 'inputMethodEvent' answers."""
+    one, other = self.one, self.other
+    #  void QTextEdit::inputMethodEvent(QInputMethodEvent *a0)
+    a0 = QInputMethodEvent()
+    one.inputMethodEvent(a0)
+    a0 = QInputMethodEvent()
+    other.inputMethodEvent(a0)
 
   def test_scroll_contents_by(self) -> None:
     """What 'scrollContentsBy' answers."""

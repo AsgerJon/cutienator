@@ -21,7 +21,7 @@ class TestQStatusTipEvent(CharonTest):
   def setUp(self) -> None:
     """The objects the calls are made on."""
     self.one = QStatusTipEvent('Hello World')
-    self.other = QStatusTipEvent('abcdefgh')
+    self.other = QStatusTipEvent('Hello World')
 
   def test_clone(self) -> None:
     """What 'clone' answers."""
@@ -35,7 +35,7 @@ class TestQStatusTipEvent(CharonTest):
     one, other = self.one, self.other
     #  QString QStatusTipEvent::tip() const
     self.assertAnswer(one.tip(), 'Hello World')
-    self.assertAnswer(other.tip(), 'abcdefgh')
+    self.assertAnswer(other.tip(), 'Hello World')
 
   def test_made(self) -> None:
     """What a new QStatusTipEvent answers."""

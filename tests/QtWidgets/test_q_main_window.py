@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from cutienator.QtCore import QByteArray, QEvent, QList, QPoint, QRect, QSize
 from cutienator.QtCore import Qt
-from cutienator.QtGui import QRegion
+from cutienator.QtGui import QContextMenuEvent, QRegion
 from cutienator.QtWidgets import QApplication, QDockWidget, QMainWindow
 from cutienator.QtWidgets import QMenuBar, QStatusBar, QTabWidget, QToolBar
 from cutienator.QtWidgets import QWidget
@@ -670,6 +670,17 @@ class TestQMainWindow(CharonTest):
     dockWidget2 = QDockWidget()
     self.assertEmits(
         other.tabifiedDockWidgetActivated, (dockWidget2,), (dockWidget2,))
+
+  def test_context_menu_event(self) -> None:
+    """What 'contextMenuEvent' answers."""
+    one, other = self.one, self.other
+    #  void QMainWindow::contextMenuEvent(QContextMenuEvent *event)
+    event = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    one.contextMenuEvent(event)
+    event = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    other.contextMenuEvent(event)
 
   def test_event(self) -> None:
     """What 'event' answers."""

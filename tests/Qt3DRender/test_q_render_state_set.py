@@ -9,7 +9,7 @@ C++.
 from __future__ import annotations
 
 from cutienator.Qt3DCore import QNode
-from cutienator.Qt3DRender import QRenderStateSet
+from cutienator.Qt3DRender import QAlphaCoverage, QRenderStateSet
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -60,3 +60,28 @@ class TestQRenderStateSet(CharonTest):
     parent2 = QNode()
     made = QRenderStateSet(parent2)
     made = QRenderStateSet()
+
+  def test_add_render_state(self) -> None:
+    """What 'addRenderState' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QRenderStateSet::addRenderState(QRenderState *state)
+    state = QAlphaCoverage()
+    one.addRenderState(state)
+    self.assertEqual(len(one.renderStates()), 1)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    state2 = QAlphaCoverage()
+    other.addRenderState(state2)
+    self.assertEqual(len(other.renderStates()), 1)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_remove_render_state(self) -> None:
+    """What 'removeRenderState' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QRenderStateSet::removeRenderState(QRenderState
+    #      *state)
+    state = QAlphaCoverage()
+    one.removeRenderState(state)
+    state2 = QAlphaCoverage()
+    other.removeRenderState(state2)

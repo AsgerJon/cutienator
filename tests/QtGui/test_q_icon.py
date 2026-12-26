@@ -7,8 +7,9 @@ TestQIcon asks each function of QIcon what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QList, QSize
-from cutienator.QtGui import QGuiApplication, QIcon, QImage, QPixmap
+from cutienator.QtCore import QByteArray, QList, QRect, QSize, Qt
+from cutienator.QtGui import QGuiApplication, QIcon, QImage, QPainter
+from cutienator.QtGui import QPixmap
 
 from tests.charon_test import CharonTest
 
@@ -207,6 +208,65 @@ class TestQIcon(CharonTest):
     #  QIcon::QIcon(const QString &fileName)
     made = QIcon('Hello World')
     made = QIcon('abcdefgh')
+
+  def test_paint(self) -> None:
+    """What 'paint' answers."""
+    one, other = self.one, self.other
+    #  void QIcon::paint(QPainter *painter, const QRect &rect, Qt::Alignment
+    #      alignment, Mode mode, State state) const
+    painter = QPainter(QPixmap(40, 30))
+    one.paint(
+        painter,
+        QRect(2, 3, 40, 30),
+        Qt.Alignment.AlignLeft,
+        QIcon.Mode.Disabled,
+        QIcon.State.Off)
+    painter2 = QPainter(QPixmap(40, 30))
+    other.paint(
+        painter2,
+        QRect(-5, 10, 25, 15),
+        Qt.Alignment.AlignCenter,
+        QIcon.Mode.Selected,
+        QIcon.State.Off)
+    painter3 = QPainter(QPixmap(40, 30))
+    one.paint(painter3, QRect(2, 3, 40, 30))
+    painter4 = QPainter(QPixmap(40, 30))
+    one.paint(painter4, QRect(2, 3, 40, 30), Qt.Alignment.AlignLeft)
+    painter5 = QPainter(QPixmap(40, 30))
+    one.paint(
+        painter5,
+        QRect(2, 3, 40, 30),
+        Qt.Alignment.AlignLeft,
+        QIcon.Mode.Disabled)
+    #  void QIcon::paint(QPainter *painter, int x, int y, int w, int h,
+    #      Qt::Alignment alignment, Mode mode, State state) const
+    painter6 = QPainter(QPixmap(40, 30))
+    one.paint(
+        painter6,
+        2,
+        3,
+        5,
+        7,
+        Qt.Alignment.AlignLeft,
+        QIcon.Mode.Disabled,
+        QIcon.State.Off)
+    painter7 = QPainter(QPixmap(40, 30))
+    other.paint(
+        painter7,
+        3,
+        5,
+        7,
+        2,
+        Qt.Alignment.AlignCenter,
+        QIcon.Mode.Selected,
+        QIcon.State.Off)
+    painter8 = QPainter(QPixmap(40, 30))
+    one.paint(painter8, 2, 3, 5, 7)
+    painter9 = QPainter(QPixmap(40, 30))
+    one.paint(painter9, 2, 3, 5, 7, Qt.Alignment.AlignLeft)
+    painter10 = QPainter(QPixmap(40, 30))
+    one.paint(
+        painter10, 2, 3, 5, 7, Qt.Alignment.AlignLeft, QIcon.Mode.Disabled)
 
   def test_detach(self) -> None:
     """What 'detach' answers."""

@@ -8,7 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DInput import QAbstractActionInput
+from cutienator.Qt3DInput import QAbstractActionInput, QActionInput
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -19,6 +19,10 @@ class TestQAbstractActionInput(CharonTest):
 
   __needed_application__ = QGuiApplication
 
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QActionInput()
+    self.other = QActionInput()
 
   def test_tr(self) -> None:
     """What 'tr' answers."""
@@ -31,3 +35,10 @@ class TestQAbstractActionInput(CharonTest):
     self.assertAnswer(QAbstractActionInput.tr('Hello World'), 'Hello World')
     self.assertAnswer(
         QAbstractActionInput.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *Qt3DInput::QAbstractActionInput::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())

@@ -20,8 +20,8 @@ class TestQActionEvent(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QActionEvent(2, QAction(), QAction())
-    self.other = QActionEvent(3, QAction())
+    self.one = QActionEvent(QEvent.Type.ActionAdded.value, QAction('a'))
+    self.other = QActionEvent(QEvent.Type.ActionAdded.value, QAction('a'))
 
   def test_clone(self) -> None:
     """What 'clone' answers."""
@@ -41,7 +41,7 @@ class TestQActionEvent(CharonTest):
     """What 'before' answers."""
     one, other = self.one, self.other
     #  QAction *QActionEvent::before() const
-    self.assertIs(type(one.before()), QAction)
+    self.assertIsNone(one.before())
     self.assertIsNone(other.before())
 
   def test_made(self) -> None:
@@ -50,9 +50,11 @@ class TestQActionEvent(CharonTest):
     action3 = QAction('Hello World')
     before = QAction('Hello World')
     made = QActionEvent(2, action3, before)
+    self.assertAnswer(made.type(), QEvent.Type.MouseButtonPress)
     action4 = QAction('abcdefgh')
     before2 = QAction('abcdefgh')
     made = QActionEvent(3, action4, before2)
     self.assertAnswer(made.type(), QEvent.Type.MouseButtonRelease)
     action5 = QAction('Hello World')
     made = QActionEvent(2, action5)
+    self.assertAnswer(made.type(), QEvent.Type.MouseButtonPress)

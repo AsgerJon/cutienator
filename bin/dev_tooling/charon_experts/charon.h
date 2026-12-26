@@ -29,7 +29,10 @@
 #endif
 
 #include <sys/prctl.h>
+#include <sys/syscall.h>
+#include <sys/time.h>
 #include <sys/wait.h>
+#include <time.h>
 #include <unistd.h>
 
 #include <algorithm>
@@ -37,6 +40,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <functional>
 #include <map>
@@ -44,6 +48,25 @@
 #include <type_traits>
 #include <utility>
 #include <vector>
+
+//  The clock of the program, which Qt asks too: the second place a twin runs
+//  in is 400 days later. An answer that holds the day, the month or the year
+//  is another one there, and is left out: a test of it would fail tomorrow.
+extern "C" int clock_gettime(clockid_t clock, timespec *time) noexcept {
+  static const bool isLater = getenv("CHARON_LATER") != nullptr;
+  const int out = int(syscall(SYS_clock_gettime, clock, time));
+  if (!out && isLater &&
+      (clock == CLOCK_REALTIME || clock == CLOCK_REALTIME_COARSE))
+    time->tv_sec += 400 * 24 * 60 * 60;
+  return out;
+}
+
+extern "C" time_t time(time_t *given) noexcept {
+  timespec now;
+  clock_gettime(CLOCK_REALTIME, &now);
+  if (given) *given = now.tv_sec;
+  return now.tv_sec;
+}
 
 namespace charon {
 
@@ -234,7 +257,7 @@ CHARON_SAY(QUuid, v.isNull() ? "QUuid()" : joined("QUuid", {letters(v.toString()
 inline std::string version(const QVersionNumber &v) { return joined("QVersionNumber", {listed(v.segments())}); }
 CHARON_SAY(QVersionNumber, v.isNull() ? "QVersionNumber()" : version(v))
 CHARON_SAY(QLocale, v.numberOptions() != QLocale(v.name()).numberOptions() ? unknown : joined("QLocale", {letters(v.name())}))
-CHARON_SAY(QMetaType, v.isValid() ? joined("QMetaType.fromName", {bytes(v.name())}) : "QMetaType()")
+CHARON_SAY(QMetaType, !v.isValid() ? "QMetaType()" : !(QMetaType::fromName(v.name()) == v) ? unknown : joined("QMetaType.fromName", {bytes(v.name())}))
 CHARON_SAY(QRegularExpression, joined("QRegularExpression", {letters(v.pattern()), "QRegularExpression.PatternOption(" + std::to_string(v.patternOptions().toInt()) + ")"}))
 CHARON_SAY(QMimeType, v.isValid() ? joined("QMimeDatabase().mimeTypeForName", {letters(v.name())}) : "QMimeType()")
 CHARON_SAY(QBitArray, v.isEmpty() ? "QBitArray()" : joined("QBitArray.fromBits", {bytes(QByteArray(v.bits(), (v.size() + 7) / 8)), say(v.size())}))

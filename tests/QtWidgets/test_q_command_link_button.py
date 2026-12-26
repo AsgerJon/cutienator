@@ -9,7 +9,9 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QRect, QSize, Qt
-from cutienator.QtWidgets import QApplication, QCommandLinkButton, QWidget
+from cutienator.QtGui import QPaintEvent
+from cutienator.QtWidgets import QApplication, QCommandLinkButton
+from cutienator.QtWidgets import QStyleOptionButton, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -200,6 +202,16 @@ class TestQCommandLinkButton(CharonTest):
     self.assertAnswer(made.sizeHint(), QSize(172, 60))
     self.assertAnswer(made.text(), 'Hello World')
 
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QCommandLinkButton::initStyleOption(QStyleOptionButton *option)
+    #      const
+    option = QStyleOptionButton()
+    one.initStyleOption(option)
+    option = QStyleOptionButton()
+    other.initStyleOption(option)
+
   def test_event(self) -> None:
     """What 'event' answers."""
     one, other = self.one, self.other
@@ -212,3 +224,12 @@ class TestQCommandLinkButton(CharonTest):
     self.assertAnswer(one.event(e), True)
     e = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(e), True)
+
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QCommandLinkButton::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)

@@ -8,8 +8,9 @@ TestQProgressBar asks each function of QProgressBar what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QRect, QSize, Qt
+from cutienator.QtGui import QPaintEvent
 from cutienator.QtWidgets import QApplication, QProgressBar, QSizePolicy
-from cutienator.QtWidgets import QWidget
+from cutienator.QtWidgets import QStyleOptionProgressBar, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -277,3 +278,22 @@ class TestQProgressBar(CharonTest):
     self.assertAnswer(one.event(e), True)
     e = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(e), True)
+
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QProgressBar::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QProgressBar::initStyleOption(QStyleOptionProgressBar *option)
+    #      const
+    option = QStyleOptionProgressBar()
+    one.initStyleOption(option)
+    option = QStyleOptionProgressBar()
+    other.initStyleOption(option)

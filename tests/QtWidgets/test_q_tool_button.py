@@ -9,8 +9,10 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QPoint, QPointF, QRect, QSize
 from cutienator.QtCore import QTimerEvent, Qt
-from cutienator.QtGui import QAction, QEnterEvent, QMouseEvent
-from cutienator.QtWidgets import QApplication, QMenu, QToolButton, QWidget
+from cutienator.QtGui import QAction, QActionEvent, QEnterEvent, QMouseEvent
+from cutienator.QtGui import QPaintEvent
+from cutienator.QtWidgets import QApplication, QMenu, QStyleOptionToolButton
+from cutienator.QtWidgets import QToolButton, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -272,6 +274,24 @@ class TestQToolButton(CharonTest):
         Qt.KeyboardModifier.ShiftModifier)
     other.mouseReleaseEvent(a0)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QToolButton::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)
+
+  def test_action_event(self) -> None:
+    """What 'actionEvent' answers."""
+    one, other = self.one, self.other
+    #  void QToolButton::actionEvent(QActionEvent *a0)
+    a0 = QActionEvent(QEvent.Type.ActionAdded.value, QAction('a'))
+    one.actionEvent(a0)
+    a0 = QActionEvent(QEvent.Type.ActionAdded.value, QAction('a'))
+    other.actionEvent(a0)
+
   def test_enter_event(self) -> None:
     """What 'enterEvent' answers."""
     one, other = self.one, self.other
@@ -323,3 +343,13 @@ class TestQToolButton(CharonTest):
     #  void QToolButton::nextCheckState()
     one.nextCheckState()
     other.nextCheckState()
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QToolButton::initStyleOption(QStyleOptionToolButton *option)
+    #      const
+    option = QStyleOptionToolButton()
+    one.initStyleOption(option)
+    option = QStyleOptionToolButton()
+    other.initStyleOption(option)

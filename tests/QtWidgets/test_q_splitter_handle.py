@@ -9,7 +9,7 @@ C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QPointF, QRect, QSize, Qt
-from cutienator.QtGui import QMouseEvent, QResizeEvent
+from cutienator.QtGui import QMouseEvent, QPaintEvent, QResizeEvent
 from cutienator.QtWidgets import QApplication, QSplitter, QSplitterHandle
 
 from tests.charon_test import CharonTest
@@ -86,6 +86,15 @@ class TestQSplitterHandle(CharonTest):
     parent4 = QSplitter()
     made = QSplitterHandle(Qt.Orientation.Vertical, parent4)
     self.assertAnswer(made.orientation(), Qt.Orientation.Vertical)
+
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QSplitterHandle::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)
 
   def test_mouse_move_event(self) -> None:
     """What 'mouseMoveEvent' answers."""

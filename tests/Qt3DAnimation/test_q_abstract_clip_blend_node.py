@@ -9,6 +9,7 @@ Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.Qt3DAnimation import QAbstractClipBlendNode
+from cutienator.Qt3DAnimation import QAdditiveClipBlend
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -19,6 +20,10 @@ class TestQAbstractClipBlendNode(CharonTest):
 
   __needed_application__ = QGuiApplication
 
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QAdditiveClipBlend()
+    self.other = QAdditiveClipBlend()
 
   def test_tr(self) -> None:
     """What 'tr' answers."""
@@ -33,3 +38,11 @@ class TestQAbstractClipBlendNode(CharonTest):
         QAbstractClipBlendNode.tr('Hello World'), 'Hello World')
     self.assertAnswer(
         QAbstractClipBlendNode.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *Qt3DAnimation::QAbstractClipBlendNode::metaObject()
+    #      const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())

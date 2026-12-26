@@ -9,7 +9,8 @@ QDesignerIntegration binding of the Qt C++
 #  'setResourceFileWatcherBehaviour', 'updateProperty', 'resetProperty',
 #  'addDynamicProperty', 'removeDynamicProperty', 'updateActiveFormWindow'
 #  and 'updateSelection', written by hand on 2026-12-23, and '__init__',
-#  written by hand on 2026-12-24, and kept by hand; see
+#  written by hand on 2026-12-24, and 'resourceFileWatcherBehaviour',
+#  written by hand on 2026-12-26, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -363,10 +364,7 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
           'ritual_own_ZNK20QDesignerIntegration28resourceFileWatcherBehavio'
           'urEv')
     return QDesignerIntegrationInterface.ResourceFileWatcherBehaviour(
-        self.uglySide.call(
-            'ritual_ZNK20QDesignerIntegration28resourceFileWatcherBehaviour'
-            'Ev',
-        ))
+        self.uglySide.call(ritual))
 
   @overload(QWidget)
   @overload(NoneType)

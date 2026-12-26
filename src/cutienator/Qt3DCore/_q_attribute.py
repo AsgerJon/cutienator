@@ -558,6 +558,10 @@ class QAttribute(Qt3DCore.QNode):
     #  By hand on 2026-12-24 (the ledger's P280): it holds its buffer from
     #  here on, as in a scene Qt reads it without a look.
     self.uglySide.call('ritual_cute_attribute_always')
+    #  One that has none has none already, and tells of no change; what it
+    #  has instead is ours. By hand on 2026-12-26 (the ledger's P333).
+    if buffer is None and QAttribute.buffer(self) is None:
+      return
     #  void Qt3DCore::QAttribute::setBuffer(QBuffer *buffer)
     self.uglySide.call(
         'ritual_ZN8Qt3DCore10QAttribute9setBufferEPNS_7QBufferE',

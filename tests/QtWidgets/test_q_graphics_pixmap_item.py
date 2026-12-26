@@ -9,9 +9,10 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QByteArray, QPointF, QRectF, QVariant, Qt
-from cutienator.QtGui import QImage, QPainterPath, QPixmap
+from cutienator.QtGui import QImage, QPainter, QPainterPath, QPixmap
 from cutienator.QtWidgets import QApplication, QGraphicsPixmapItem
-from cutienator.QtWidgets import QGraphicsRectItem
+from cutienator.QtWidgets import QGraphicsRectItem, QStyleOptionGraphicsItem
+from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
 
@@ -217,3 +218,15 @@ class TestQGraphicsPixmapItem(CharonTest):
                     b'0 50 9 8 7 '))))
     self.assertAnswer(made.boundingRect(), QRectF(0.0, 0.0, 3.0, 2.0))
     self.assertAnswer(made.sceneBoundingRect(), QRectF(0.0, 0.0, 3.0, 2.0))
+
+  def test_paint(self) -> None:
+    """What 'paint' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsPixmapItem::paint(QPainter *painter, const
+    #      QStyleOptionGraphicsItem *option, QWidget *widget)
+    painter = QPainter(QPixmap(40, 30))
+    widget = QWidget()
+    one.paint(painter, QStyleOptionGraphicsItem(), widget)
+    painter2 = QPainter(QPixmap(40, 30))
+    widget2 = QWidget()
+    other.paint(painter2, QStyleOptionGraphicsItem(), widget2)

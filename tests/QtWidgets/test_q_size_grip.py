@@ -7,8 +7,9 @@ TestQSizeGrip asks each function of QSizeGrip what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QObject, QPoint, QPointF, Qt
-from cutienator.QtGui import QHideEvent, QMouseEvent, QMoveEvent, QShowEvent
+from cutienator.QtCore import QEvent, QObject, QPoint, QPointF, QRect, Qt
+from cutienator.QtGui import QHideEvent, QMouseEvent, QMoveEvent, QPaintEvent
+from cutienator.QtGui import QShowEvent
 from cutienator.QtWidgets import QApplication, QSizeGrip, QWidget
 
 from tests.charon_test import CharonTest
@@ -57,6 +58,15 @@ class TestQSizeGrip(CharonTest):
     made = QSizeGrip(parent3)
     parent4 = QWidget()
     made = QSizeGrip(parent4)
+
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QSizeGrip::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)
 
   def test_mouse_press_event(self) -> None:
     """What 'mousePressEvent' answers."""

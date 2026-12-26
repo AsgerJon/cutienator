@@ -8,7 +8,8 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArrayView, QStringConverter, QStringList
+from cutienator.QtCore import QByteArrayView, QStringConverter
+from cutienator.QtCore import QStringDecoder, QStringList
 
 from tests.charon_test import CharonTest
 
@@ -16,6 +17,10 @@ from tests.charon_test import CharonTest
 class TestQStringConverter(CharonTest):
   """The functions of QStringConverter."""
 
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QStringDecoder()
+    self.other = QStringDecoder()
 
   def test_encoding_for_name(self) -> None:
     """What 'encodingForName' answers."""
@@ -295,3 +300,31 @@ class TestQStringConverter(CharonTest):
                 'ibm-12712_P100-1998,swaplfnl',
                 'ibm-16804_X110-1999,swaplfnl',
                 'ebcdic-xml-us']))
+
+  def test_is_valid(self) -> None:
+    """What 'isValid' answers."""
+    one, other = self.one, self.other
+    #  bool QStringConverter::isValid() const
+    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(other.isValid(), False)
+
+  def test_has_error(self) -> None:
+    """What 'hasError' answers."""
+    one, other = self.one, self.other
+    #  bool QStringConverter::hasError() const
+    self.assertAnswer(one.hasError(), False)
+    self.assertAnswer(other.hasError(), False)
+
+  def test_name(self) -> None:
+    """What 'name' answers."""
+    one, other = self.one, self.other
+    #  const char *QStringConverter::name() const
+    one.name()
+    other.name()
+
+  def test_reset_state(self) -> None:
+    """What 'resetState' answers."""
+    one, other = self.one, self.other
+    #  void QStringConverter::resetState()
+    one.resetState()
+    other.resetState()

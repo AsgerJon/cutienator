@@ -9,7 +9,7 @@ what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QObject
-from cutienator.QtGui import QColor
+from cutienator.QtGui import QColor, QPainter, QPixmap
 from cutienator.QtWidgets import QApplication, QGraphicsColorizeEffect
 
 from tests.charon_test import CharonTest
@@ -103,3 +103,12 @@ class TestQGraphicsColorizeEffect(CharonTest):
     #  void QGraphicsColorizeEffect::strengthChanged(qreal strength)
     self.assertEmits(one.strengthChanged, (1.5,), (1.5,))
     self.assertEmits(other.strengthChanged, (0.25,), (0.25,))
+
+  def test_draw(self) -> None:
+    """What 'draw' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsColorizeEffect::draw(QPainter *painter)
+    painter = QPainter(QPixmap(40, 30))
+    one.draw(painter)
+    painter2 = QPainter(QPixmap(40, 30))
+    other.draw(painter2)

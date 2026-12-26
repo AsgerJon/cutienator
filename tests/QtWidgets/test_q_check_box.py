@@ -8,8 +8,9 @@ TestQCheckBox asks each function of QCheckBox what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QPoint, QPointF, QRect, QSize, Qt
-from cutienator.QtGui import QMouseEvent
-from cutienator.QtWidgets import QApplication, QCheckBox, QWidget
+from cutienator.QtGui import QMouseEvent, QPaintEvent
+from cutienator.QtWidgets import QApplication, QCheckBox, QStyleOptionButton
+from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
 
@@ -209,6 +210,15 @@ class TestQCheckBox(CharonTest):
     self.assertAnswer(other.checkState(), Qt.CheckState.Checked)
     self.assertAnswer(other.isChecked(), True)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QCheckBox::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)
+
   def test_mouse_move_event(self) -> None:
     """What 'mouseMoveEvent' answers."""
     one, other = self.one, self.other
@@ -229,3 +239,12 @@ class TestQCheckBox(CharonTest):
         Qt.MouseButton.NoButton,
         Qt.KeyboardModifier.ShiftModifier)
     other.mouseMoveEvent(a0)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QCheckBox::initStyleOption(QStyleOptionButton *option) const
+    option = QStyleOptionButton()
+    one.initStyleOption(option)
+    option = QStyleOptionButton()
+    other.initStyleOption(option)

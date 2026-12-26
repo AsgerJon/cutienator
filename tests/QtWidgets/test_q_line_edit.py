@@ -7,12 +7,15 @@ TestQLineEdit asks each function of QLineEdit what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QMargins, QPoint, QPointF, QRect, QSize
-from cutienator.QtCore import QTimerEvent, QVariant, Qt
-from cutienator.QtGui import QAction, QFocusEvent, QIcon, QIntValidator
-from cutienator.QtGui import QKeyEvent, QMouseEvent, QRegion
+from cutienator.QtCore import QEvent, QMargins, QMimeData, QPoint, QPointF
+from cutienator.QtCore import QRect, QSize, QTimerEvent, QVariant, Qt
+from cutienator.QtGui import QAction, QContextMenuEvent, QDragEnterEvent
+from cutienator.QtGui import QDragLeaveEvent, QDragMoveEvent, QDropEvent
+from cutienator.QtGui import QFocusEvent, QIcon, QInputMethodEvent
+from cutienator.QtGui import QIntValidator, QKeyEvent, QMouseEvent
+from cutienator.QtGui import QPaintEvent, QRegion
 from cutienator.QtWidgets import QApplication, QCompleter, QLineEdit, QMenu
-from cutienator.QtWidgets import QWidget
+from cutienator.QtWidgets import QStyleOptionFrame, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -865,6 +868,81 @@ class TestQLineEdit(CharonTest):
     a0 = QFocusEvent(QEvent.Type.FocusOut, Qt.FocusReason.TabFocusReason)
     other.focusOutEvent(a0)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QLineEdit::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)
+
+  def test_drag_enter_event(self) -> None:
+    """What 'dragEnterEvent' answers."""
+    one, other = self.one, self.other
+    #  void QLineEdit::dragEnterEvent(QDragEnterEvent *a0)
+    a0 = QDragEnterEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dragEnterEvent(a0)
+    a0 = QDragEnterEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dragEnterEvent(a0)
+
+  def test_drag_move_event(self) -> None:
+    """What 'dragMoveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QLineEdit::dragMoveEvent(QDragMoveEvent *e)
+    e = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dragMoveEvent(e)
+    e = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dragMoveEvent(e)
+
+  def test_drag_leave_event(self) -> None:
+    """What 'dragLeaveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QLineEdit::dragLeaveEvent(QDragLeaveEvent *e)
+    e = QDragLeaveEvent()
+    one.dragLeaveEvent(e)
+    e = QDragLeaveEvent()
+    other.dragLeaveEvent(e)
+
+  def test_drop_event(self) -> None:
+    """What 'dropEvent' answers."""
+    one, other = self.one, self.other
+    #  void QLineEdit::dropEvent(QDropEvent *a0)
+    a0 = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dropEvent(a0)
+    a0 = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dropEvent(a0)
+
   def test_change_event(self) -> None:
     """What 'changeEvent' answers."""
     one, other = self.one, self.other
@@ -873,6 +951,37 @@ class TestQLineEdit(CharonTest):
     one.changeEvent(a0)
     a0 = QEvent(QEvent.Type.Leave)
     other.changeEvent(a0)
+
+  def test_context_menu_event(self) -> None:
+    """What 'contextMenuEvent' answers."""
+    one, other = self.one, self.other
+    #  void QLineEdit::contextMenuEvent(QContextMenuEvent *a0)
+    a0 = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    one.contextMenuEvent(a0)
+    self.assertEqual(len(one.children()), 2)
+    a0 = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    other.contextMenuEvent(a0)
+    self.assertEqual(len(other.children()), 2)
+
+  def test_input_method_event(self) -> None:
+    """What 'inputMethodEvent' answers."""
+    one, other = self.one, self.other
+    #  void QLineEdit::inputMethodEvent(QInputMethodEvent *a0)
+    a0 = QInputMethodEvent()
+    one.inputMethodEvent(a0)
+    a0 = QInputMethodEvent()
+    other.inputMethodEvent(a0)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QLineEdit::initStyleOption(QStyleOptionFrame *option) const
+    option = QStyleOptionFrame()
+    one.initStyleOption(option)
+    option = QStyleOptionFrame()
+    other.initStyleOption(option)
 
   def test_timer_event(self) -> None:
     """What 'timerEvent' answers."""

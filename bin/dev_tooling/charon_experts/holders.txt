@@ -1,0 +1,47 @@
+#  Where Charon gets an object of a class that Qt alone makes, or that has no
+#  constructor for everybody: of its holder, as the legend of a QChart. A line:
+#
+#    class of Qt | how the holder is made | what is called on it | what C++
+#    says it gives | how C++ writes it, where that is not the same
+#
+#  Nothing in the second place: the call needs no holder. Read by ObjectExpert.
+Qt3DRender::PropertyReaderInterface | QShaderData() | propertyReader() | PropertyReaderInterface * | *(new Qt3DRender::QShaderData())->propertyReader()
+Qt3DRender::QRenderCaptureReply | QRenderCapture() | requestCapture() | QRenderCaptureReply * | *(new Qt3DRender::QRenderCapture())->requestCapture()
+Qt3DRender::QStencilOperationArguments | QStencilOperation() | front() | QStencilOperationArguments * | *(new Qt3DRender::QStencilOperation())->front()
+Qt3DRender::QStencilTestArguments | QStencilTest() | front() | QStencilTestArguments * | *(new Qt3DRender::QStencilTest())->front()
+Qt3DRender::QTextureImageDataGenerator | QTextureImage() | dataGenerator() | QTextureImageDataGenerator * | *(new Qt3DRender::QTextureImage())->dataGenerator()
+Qt3DRender::QAbstractTexture |  | QTexture2D() | QTexture2D | Qt3DRender::QTexture2D()
+QLegend | QChart() | legend() | QLegend *
+QMetaObject | QTimer() | metaObject() | const QMetaObject *
+QAbstractEventDispatcher |  | QAbstractEventDispatcher.instance() | QAbstractEventDispatcher *
+QTextCodec |  | QTextCodec.codecForName(b'UTF-8') | QTextCodec *
+QGrpcSerializationFormat | QGrpcChannelOptions() | serializationFormat() | QGrpcSerializationFormat
+QAbstractTextDocumentLayout | QTextDocument('Hello World') | documentLayout() | QAbstractTextDocumentLayout *
+QPaintEngine | QPicture() | paintEngine() | QPaintEngine *
+QPlatformNativeInterface |  | QGuiApplication.platformNativeInterface() | QPlatformNativeInterface *
+QPlatformPixmap | QPixmap(20, 10) | handle() | QPlatformPixmap *
+QPlatformScreen |  | QGuiApplication.primaryScreen().handle() | QPlatformScreen *
+QHttpServerRouter | QHttpServer() | router() | QHttpServerRouter *
+QHttpServerWebSocketUpgradeResponse |  | QHttpServerWebSocketUpgradeResponse.accept() | QHttpServerWebSocketUpgradeResponse
+QGeoCameraCapabilities | QGeoMapType() | cameraCapabilities() | QGeoCameraCapabilities
+QPlatformVideoSink | QVideoSink() | platformVideoSink() | QPlatformVideoSink *
+QSGGeometry | QSGSimpleRectNode() | geometry() | QSGGeometry *
+QSGImageNode | QQuickWindow() | createImageNode() | QSGImageNode *
+QSGNinePatchNode | QQuickWindow() | createNinePatchNode() | QSGNinePatchNode *
+QSGRectangleNode | QQuickWindow() | createRectangleNode() | QSGRectangleNode *
+QSGTextNode | QQuickWindow() | createTextNode() | QSGTextNode *
+QtTaskTree::Iterator |  | ForeverIterator() | ForeverIterator | QtTaskTree::ForeverIterator()
+QVirtualKeyboardDictionaryManager |  | QVirtualKeyboardDictionaryManager.instance() | QVirtualKeyboardDictionaryManager *
+QVirtualKeyboardInputEngine | QVirtualKeyboardInputContext() | inputEngine() | QVirtualKeyboardInputEngine *
+QVirtualKeyboardSelectionListModel | QVirtualKeyboardInputContext() | inputEngine().wordCandidateListModel() | QVirtualKeyboardSelectionListModel *
+QWaylandSeat | QWaylandCompositor() | createSeat() | QWaylandSeat *
+QWebEngineClientHints | QWebEngineProfile() | clientHints() | QWebEngineClientHints *
+QWebEngineHistory | QWebEnginePage() | history() | QWebEngineHistory *
+QWebEngineHistoryItem | QWebEnginePage() | history().currentItem() | QWebEngineHistoryItem
+QWebEngineHistoryModel | QWebEnginePage() | history().itemsModel() | QWebEngineHistoryModel *
+QWebEngineScriptCollection | QWebEngineProfile() | scripts() | QWebEngineScriptCollection *
+QWebEngineSettings | QWebEngineProfile() | settings() | QWebEngineSettings *
+QQuickWebEngineScriptCollection | QQuickWebEngineProfile() | userScripts() | QQuickWebEngineScriptCollection *
+QMaskGenerator | QWebSocket() | maskGenerator() | const QMaskGenerator *
+QColormap |  | QColormap.instance() | QColormap
+QScroller | QWidget() | QScroller.scroller(HOLDER) | QScroller * | *QScroller::scroller(new QWidget())

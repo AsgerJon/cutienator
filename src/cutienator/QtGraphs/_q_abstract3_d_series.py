@@ -5,8 +5,8 @@ QAbstract3DSeries binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphs/qabstract3dseries.h, Qt 6.12.0. Changes made here are lost, save
-#  '__stays_in__', written by hand on 2026-12-24, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__stays_in__', written by hand on 2026-12-24, and 'lightingMode', written
+#  by hand on 2026-12-26, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -529,9 +529,12 @@ class QAbstract3DSeries(QObject):
       gives.
     """
     #  LightingMode QAbstract3DSeries::lightingMode() const
-    return QAbstract3DSeries.LightingMode(self.uglySide.call(
+    #  The one enumerating class of Qt's public headers that C++ holds in a
+    #  'bool', which stands for no member: its number does. By hand on
+    #  2026-12-26 (the ledger's P328).
+    return QAbstract3DSeries.LightingMode(int(self.uglySide.call(
         'ritual_ZNK17QAbstract3DSeries12lightingModeEv',
-    ))
+    )))
 
   def name(self) -> str:
     """

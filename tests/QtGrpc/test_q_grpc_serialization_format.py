@@ -1,0 +1,40 @@
+"""
+TestQGrpcSerializationFormat asks each function of QGrpcSerializationFormat
+what Qt answers in C++.
+"""
+#  Apache-2.0 license
+#  Copyright (c) 2026 Asger Jon Vistisen
+#  Written by dev_tooling.Charon: the answers are those of Qt 6.12.0, asked
+#  in C++. Changes made here are lost.
+from __future__ import annotations
+
+from cutienator.QtCore import QByteArrayView
+from cutienator.QtGrpc import QGrpcChannelOptions, QGrpcSerializationFormat
+
+from tests.charon_test import CharonTest
+
+
+class TestQGrpcSerializationFormat(CharonTest):
+  """The functions of QGrpcSerializationFormat."""
+
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    oneHolder = self.oneHolder = QGrpcChannelOptions()
+    otherHolder = self.otherHolder = QGrpcChannelOptions()
+    self.one = oneHolder.serializationFormat()
+    self.other = otherHolder.serializationFormat()
+
+  def test_suffix(self) -> None:
+    """What 'suffix' answers."""
+    one, other = self.one, self.other
+    #  QByteArrayView QGrpcSerializationFormat::suffix() const
+    self.assertAnswer(one.suffix(), QByteArrayView(b''))
+    self.assertAnswer(other.suffix(), QByteArrayView(b''))
+
+  def test_made(self) -> None:
+    """What a new QGrpcSerializationFormat answers."""
+    one, other = self.one, self.other
+    #  QGrpcSerializationFormat::QGrpcSerializationFormat(const
+    #      QGrpcSerializationFormat &a0)
+    made = QGrpcSerializationFormat(other)
+    made = QGrpcSerializationFormat(one)

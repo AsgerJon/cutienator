@@ -7,9 +7,12 @@ TestQStyle asks each function of QStyle what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QPoint, QRect, QSize, Qt
-from cutienator.QtGui import QBrush, QColor, QImage, QPalette, QPixmap
-from cutienator.QtWidgets import QApplication, QCommonStyle, QStyle, QWidget
+from cutienator.QtCore import QByteArray, QPoint, QRect, QSize, QSizeF, Qt
+from cutienator.QtGui import QBrush, QColor, QIcon, QImage, QPainter
+from cutienator.QtGui import QPalette, QPixmap
+from cutienator.QtWidgets import QApplication, QCommonStyle, QSizePolicy
+from cutienator.QtWidgets import QStyle, QStyleOption, QStyleOptionComplex
+from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
 
@@ -211,6 +214,214 @@ class TestQStyle(CharonTest):
         given.accent(), QBrush(QColor(0, 0, 0, 255), Qt.BrushStyle(0)))
     self.assertAnswer(given.resolveMask(), 3765006685730312191)
 
+  def test_sub_element_rect(self) -> None:
+    """What 'subElementRect' answers."""
+    one, other = self.one, self.other
+    #  QRect QStyle::subElementRect(SubElement subElement, const QStyleOption
+    #      *option, const QWidget *widget) const
+    widget = QWidget()
+    self.assertAnswer(
+        one.subElementRect(
+            QStyle.SubElement.SE_PushButtonFocusRect,
+            QStyleOption(),
+            widget),
+        QRect(0, 0, 0, 0))
+    widget2 = QWidget()
+    self.assertAnswer(
+        other.subElementRect(
+            QStyle.SubElement.SE_CustomBase, QStyleOption(), widget2),
+        QRect(0, 0, 0, 0))
+
+  def test_hit_test_complex_control(self) -> None:
+    """What 'hitTestComplexControl' answers."""
+    one, other = self.one, self.other
+    #  SubControl QStyle::hitTestComplexControl(ComplexControl cc, const
+    #      QStyleOptionComplex *opt, const QPoint &pt, const QWidget *widget)
+    #      const
+    widget = QWidget()
+    self.assertAnswer(
+        one.hitTestComplexControl(
+            QStyle.ComplexControl.CC_ComboBox,
+            QStyleOptionComplex(),
+            QPoint(3, -4),
+            widget),
+        QStyle.SubControl.SC_None)
+    widget2 = QWidget()
+    self.assertAnswer(
+        other.hitTestComplexControl(
+            QStyle.ComplexControl.CC_CustomBase,
+            QStyleOptionComplex(),
+            QPoint(-7, 5),
+            widget2),
+        QStyle.SubControl.SC_None)
+
+  def test_sub_control_rect(self) -> None:
+    """What 'subControlRect' answers."""
+    one, other = self.one, self.other
+    #  QRect QStyle::subControlRect(ComplexControl cc, const
+    #      QStyleOptionComplex *opt, SubControl sc, const QWidget *widget)
+    #      const
+    widget = QWidget()
+    self.assertAnswer(
+        one.subControlRect(
+            QStyle.ComplexControl.CC_ComboBox,
+            QStyleOptionComplex(),
+            QStyle.SubControl.SC_ScrollBarAddLine,
+            widget),
+        QRect(0, 0, 0, 0))
+    widget2 = QWidget()
+    self.assertAnswer(
+        other.subControlRect(
+            QStyle.ComplexControl.CC_CustomBase,
+            QStyleOptionComplex(),
+            QStyle.SubControl.SC_All,
+            widget2),
+        QRect(0, 0, 0, 0))
+
+  def test_pixel_metric(self) -> None:
+    """What 'pixelMetric' answers."""
+    one, other = self.one, self.other
+    #  int QStyle::pixelMetric(PixelMetric metric, const QStyleOption
+    #      *option, const QWidget *widget) const
+    widget = QWidget()
+    self.assertAnswer(
+        one.pixelMetric(
+            QStyle.PixelMetric.PM_ButtonDefaultIndicator,
+            QStyleOption(),
+            widget),
+        0)
+    widget2 = QWidget()
+    self.assertAnswer(
+        other.pixelMetric(
+            QStyle.PixelMetric.PM_CustomBase, QStyleOption(), widget2),
+        0)
+
+  def test_size_from_contents(self) -> None:
+    """What 'sizeFromContents' answers."""
+    one, other = self.one, self.other
+    #  QSize QStyle::sizeFromContents(ContentsType ct, const QStyleOption
+    #      *opt, const QSize &contentsSize, const QWidget *w) const
+    w = QWidget()
+    self.assertAnswer(
+        one.sizeFromContents(
+            QStyle.ContentsType.CT_CheckBox,
+            QStyleOption(),
+            QSize(30, 20),
+            w),
+        QSize(30, 20))
+    w2 = QWidget()
+    self.assertAnswer(
+        other.sizeFromContents(
+            QStyle.ContentsType.CT_CustomBase,
+            QStyleOption(),
+            QSize(7, 45),
+            w2),
+        QSize(7, 45))
+
+  def test_standard_pixmap(self) -> None:
+    """What 'standardPixmap' answers."""
+    one, other = self.one, self.other
+    #  QPixmap QStyle::standardPixmap(StandardPixmap standardPixmap, const
+    #      QStyleOption *opt, const QWidget *widget) const
+    widget = QWidget()
+    given = one.standardPixmap(
+        QStyle.StandardPixmap.SP_TitleBarMinButton, QStyleOption(), widget)
+    self.assertIs(type(given), QPixmap)
+    self.assertAnswer(given.isNull(), False)
+    self.assertAnswer(given.depth(), 32)
+    self.assertAnswer(given.deviceIndependentSize(), QSizeF(16.0, 16.0))
+    self.assertAnswer(given.hasAlpha(), True)
+    self.assertAnswer(given.hasAlphaChannel(), True)
+    self.assertAnswer(given.logicalDpiX(), 96)
+    self.assertAnswer(given.logicalDpiY(), 96)
+    self.assertAnswer(given.physicalDpiX(), 96)
+    self.assertAnswer(given.physicalDpiY(), 96)
+    widget2 = QWidget()
+    given = other.standardPixmap(
+        QStyle.StandardPixmap.SP_CustomBase, QStyleOption(), widget2)
+    self.assertIs(type(given), QPixmap)
+
+  def test_standard_icon(self) -> None:
+    """What 'standardIcon' answers."""
+    one, other = self.one, self.other
+    #  QIcon QStyle::standardIcon(StandardPixmap standardIcon, const
+    #      QStyleOption *option, const QWidget *widget) const
+    widget = QWidget()
+    given = one.standardIcon(
+        QStyle.StandardPixmap.SP_TitleBarMinButton, QStyleOption(), widget)
+    self.assertIs(type(given), QIcon)
+    self.assertAnswer(given.isNull(), False)
+    widget2 = QWidget()
+    given = other.standardIcon(
+        QStyle.StandardPixmap.SP_CustomBase, QStyleOption(), widget2)
+    self.assertIs(type(given), QIcon)
+
+  def test_layout_spacing(self) -> None:
+    """What 'layoutSpacing' answers."""
+    one, other = self.one, self.other
+    #  int QStyle::layoutSpacing(QSizePolicy::ControlType control1,
+    #      QSizePolicy::ControlType control2, Qt::Orientation orientation,
+    #      const QStyleOption *option, const QWidget *widget) const
+    widget = QWidget()
+    self.assertAnswer(
+        one.layoutSpacing(
+            QSizePolicy.ControlType.DefaultType,
+            QSizePolicy.ControlType.ToolButton,
+            Qt.Orientation.Horizontal,
+            QStyleOption(),
+            widget),
+        -1)
+    widget2 = QWidget()
+    self.assertAnswer(
+        other.layoutSpacing(
+            QSizePolicy.ControlType.ToolButton,
+            QSizePolicy.ControlType.Line,
+            Qt.Orientation.Vertical,
+            QStyleOption(),
+            widget2),
+        -1)
+
+  def test_combined_layout_spacing(self) -> None:
+    """What 'combinedLayoutSpacing' answers."""
+    one, other = self.one, self.other
+    #  int QStyle::combinedLayoutSpacing(QSizePolicy::ControlTypes controls1,
+    #      QSizePolicy::ControlTypes controls2, Qt::Orientation orientation,
+    #      QStyleOption *option, QWidget *widget) const
+    option = QStyleOption()
+    widget = QWidget()
+    self.assertAnswer(
+        one.combinedLayoutSpacing(
+            QSizePolicy.ControlTypes.DefaultType,
+            QSizePolicy.ControlTypes.ToolButton,
+            Qt.Orientation.Horizontal,
+            option,
+            widget),
+        -1)
+    option = QStyleOption()
+    widget2 = QWidget()
+    self.assertAnswer(
+        other.combinedLayoutSpacing(
+            QSizePolicy.ControlTypes.ToolButton,
+            QSizePolicy.ControlTypes.Line,
+            Qt.Orientation.Vertical,
+            option,
+            widget2),
+        -1)
+    self.assertAnswer(
+        one.combinedLayoutSpacing(
+            QSizePolicy.ControlTypes.DefaultType,
+            QSizePolicy.ControlTypes.ToolButton,
+            Qt.Orientation.Horizontal),
+        -1)
+    option = QStyleOption()
+    self.assertAnswer(
+        one.combinedLayoutSpacing(
+            QSizePolicy.ControlTypes.DefaultType,
+            QSizePolicy.ControlTypes.ToolButton,
+            Qt.Orientation.Horizontal,
+            option),
+        -1)
+
   def test_proxy(self) -> None:
     """What 'proxy' answers."""
     one, other = self.one, self.other
@@ -235,3 +446,74 @@ class TestQStyle(CharonTest):
     one.unpolish(widget)
     widget2 = QWidget()
     other.unpolish(widget2)
+
+  def test_draw_item_pixmap(self) -> None:
+    """What 'drawItemPixmap' answers."""
+    one, other = self.one, self.other
+    #  void QStyle::drawItemPixmap(QPainter *painter, const QRect &rect, int
+    #      alignment, const QPixmap &pixmap) const
+    painter = QPainter(QPixmap(40, 30))
+    one.drawItemPixmap(
+        painter,
+        QRect(2, 3, 40, 30),
+        2,
+        QPixmap.fromImage(
+            QImage.fromData(
+                QByteArray(
+                    b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 10'
+                    b'0 50 9 8 7 '))))
+    painter2 = QPainter(QPixmap(40, 30))
+    other.drawItemPixmap(
+        painter2,
+        QRect(-5, 10, 25, 15),
+        3,
+        QPixmap.fromImage(
+            QImage.fromData(
+                QByteArray(
+                    b'P3 2 2 255 1 2 3 40 50 60 255 255 255 0 0 0 '))))
+
+  def test_draw_primitive(self) -> None:
+    """What 'drawPrimitive' answers."""
+    one, other = self.one, self.other
+    #  void QStyle::drawPrimitive(PrimitiveElement pe, const QStyleOption
+    #      *opt, QPainter *p, const QWidget *w) const
+    p = QPainter(QPixmap(40, 30))
+    w = QWidget()
+    one.drawPrimitive(
+        QStyle.PrimitiveElement.PE_FrameDefaultButton, QStyleOption(), p, w)
+    p2 = QPainter(QPixmap(40, 30))
+    w2 = QWidget()
+    other.drawPrimitive(
+        QStyle.PrimitiveElement.PE_CustomBase, QStyleOption(), p2, w2)
+
+  def test_draw_control(self) -> None:
+    """What 'drawControl' answers."""
+    one, other = self.one, self.other
+    #  void QStyle::drawControl(ControlElement element, const QStyleOption
+    #      *opt, QPainter *p, const QWidget *w) const
+    p = QPainter(QPixmap(40, 30))
+    w = QWidget()
+    one.drawControl(
+        QStyle.ControlElement.CE_PushButtonBevel, QStyleOption(), p, w)
+    p2 = QPainter(QPixmap(40, 30))
+    w2 = QWidget()
+    other.drawControl(
+        QStyle.ControlElement.CE_CustomBase, QStyleOption(), p2, w2)
+
+  def test_draw_complex_control(self) -> None:
+    """What 'drawComplexControl' answers."""
+    one, other = self.one, self.other
+    #  void QStyle::drawComplexControl(ComplexControl cc, const
+    #      QStyleOptionComplex *opt, QPainter *p, const QWidget *widget)
+    #      const
+    p = QPainter(QPixmap(40, 30))
+    widget = QWidget()
+    one.drawComplexControl(
+        QStyle.ComplexControl.CC_ComboBox, QStyleOptionComplex(), p, widget)
+    p2 = QPainter(QPixmap(40, 30))
+    widget2 = QWidget()
+    other.drawComplexControl(
+        QStyle.ComplexControl.CC_CustomBase,
+        QStyleOptionComplex(),
+        p2,
+        widget2)

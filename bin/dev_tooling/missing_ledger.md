@@ -115,7 +115,7 @@ Untested:
 
 | #  | What                                                         | Count | Needs |
 |----|--------------------------------------------------------------|------:|-------|
-| P8 | Functions and constructors of Qt that no test calls; 1,423 more are called by the test of every class alone, which checks that they come back and not what they answer. Of both, 15,359 are QtOpenGL's, 2,715 are C++ forms no class file uses, 11,368 are the rest | 28,019 of 55,282 | tests of everything: every line and branch of the core (cute, occult, native, trial) is reached since 2026-12-25; the class files are next |
+| P8 | Functions and constructors of Qt that Python can call and no test does; 1,179 more are called by the test of every class alone, which checks that they come back and not what they answer. Of both, 2,482 are QtOpenGL's, 9,838 are the rest | 11,141 of 55,282 | tests of everything: every line and branch of the core (cute, occult, native, trial) is reached since 2026-12-25; the class files are next |
 | P9 | The C++ check of the test of every class ran on Linux alone; nothing compiled on macOS or run on Windows since 2026-12-14 | - | the four horsemen |
 
 Deferred by him, or by me under his rule for outside systems:
@@ -570,17 +570,19 @@ calls). Neither has a name from him yet.
   'CuteMixin._cuteOfLent'). 'QueuedConnection' is refused there with
   ValueError: Qt warned and never called the function. Connecting an ordinary
   signal takes a twentieth longer, sending one the same.
-- P8. What no test reaches. Measured 2026-12-25, 22:29, on gcheap, each test
+- P8. What no test reaches. Measured 2026-12-26, 04:53, on gcheap, each test
   program noting every ritual it calls, with a screen and without one. Of the
   55,282 functions and constructors of Qt that cutienator has, tests that
-  check the answer call 24,048 (7,171 on the morning of that day, before
-  Charon); the test of every class alone calls 1,423 more; no test calls
-  28,019, and 1,792 are not on gcheap (QtOpcUa, QtMqtt, QtCoap, ActiveX).
-  Of the 29,442 no answer is checked of, 15,359 are QtOpenGL's, some 1,600
-  functions once for each version of OpenGL; 2,715 are forms of C++ no class
-  file uses, as what moves a value or assigns it; 11,368 are the rest, in
-  1,500 ritual files. Of the 16,883 functions Qt calls in a class of a
-  program, one for each Cute++ class, tests meet 430.
+  check the answer call 38,342 (24,048 on the evening before, 7,171 on the
+  morning before that, when there was no Charon); the test of every class
+  alone calls 1,179 more; no test calls 11,141; 2,828 are forms of C++ no
+  class file uses, as what moves a value or the same for each type of
+  number; 1,792 are not on gcheap (QtOpcUa, QtMqtt, QtCoap, ActiveX).
+  Of the 12,320 no answer is checked of, 2,482 are QtOpenGL's: 485 of them
+  work on histograms, convolutions and tables of colours, which the driver
+  there has not. 1,637 are QtWidgets', 1,388 QtGui's and 1,225 QtCore's. Of
+  the functions Qt calls in a class of a program, one for each Cute++ class,
+  tests meet 1,951 (430 on the evening before).
   His word of 2026-12-25: "get ready to create tests for *everything*".
 - P9. The C++ check ran on Linux alone. On macOS and Windows the list
   of calls Qt ends itself may differ; the four horsemen do not run it.
@@ -1329,6 +1331,59 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P332. Found by Charon and mended 2026-12-26, by hand: 'QClipBlendValue(clip)'
+  took the clip for the parent. Of two forms that both take an object C++
+  takes the closer, and Python the first, which was the wider: a clip is a
+  QNode. All 21,946 names with several forms were looked at (a wider form
+  before a closer one): 45 have one. In the 44 others the right one is
+  taken: the class itself is matched first (17), both do the same (13), the
+  class's own form hides that of its base, as in C++ (9), or it is refused,
+  as in C++ (5: a 'Q3DBars' and three like it of an OpenGL context, and a
+  tuple handed to 'qmlInfo').
+- P335. Found and mended 2026-12-26, by hand: a program's class built on
+  'QDesignerIntegration' that wrote 'resourceFileWatcherBehaviour' and asked
+  Qt's own in it called itself without end: the ritual was worked out and
+  another one called. Every test file Charon wrote was run once more with its
+  objects of a class that takes every function Qt calls itself and hands it
+  on; no other answer changed, and no other class file has such a line.
+- P334. Found by a test by hand and mended 2026-12-26, by hand; the target
+  file of QtWidgets is to be summoned anew. A program's 'QGraphicsLineItem'
+  (or ellipse, path or polygon) that wrote 'boundingRect' and 'shape', the
+  first asking Qt, was told to be at a place that is none, as 6.9e-310: C++
+  read what the first had given after the second had taken its place, freed
+  memory (since P281). It is copied first now, in the eleven classes of items
+  that note their rectangle. See 'tests/QtWidgets/test_drawn_handed_on.py'.
+- P333. Found by Charon and mended 2026-12-26, by hand; the target files of
+  Qt3DCore and Qt3DRender are to be summoned anew. A program was handed
+  objects nobody made: where a part is None, what draws has a stand-in of
+  ours (P260, P277, P280), and the signal told of it. In six places:
+  'QArmature.skeletonChanged', 'QSkeleton.rootJointChanged',
+  'QAttribute.bufferChanged', 'QGeometryView.geometryChanged',
+  'QRenderSettings.activeFrameGraphChanged' and
+  'QRenderTargetOutput.textureChanged'. 'armature.setSkeleton(None)' called
+  a function twice, once with that skeleton, and None given again called it
+  again. Now it is called once with None, and not at all for no change, as
+  by Qt. See 'tests/Qt3DCore/test_nobody_is_told.py'.
+- P331. Found by a test of every version of OpenGL, and mended 2026-12-26, by
+  hand: in the 22 classes for the versions 1.0 to 4.3, 778 functions, as
+  'glBufferData', 'glTexImage2D', 'glReadPixels' and 'glVertexAttribPointer',
+  and four of QOpenGLFunctions
+  took an address as a number and no memory of Python. Their headers say
+  'GLvoid' where those of 4.4 and 4.5 say 'void', and ClassGenerator took that
+  for a class cutienator has not. They take bytes, a bytearray, an array now,
+  and refuse one that is too small, by the text of the class for 4.5.
+- P330. Found by Charon and mended 2026-12-26, by hand: a 'QTextInlineObject()'
+  that stands for no object in a line, handed to 'positionInlineObject' of a
+  QAbstractTextDocumentLayout, ended Python. ValueError, by all three
+  functions that take one.
+- P329. Found by Charon and mended 2026-12-26, by hand: an engine nobody
+  paints with, as 'QPicture().paintEngine()', ended Python as it drew or was
+  ended (17 calls). RuntimeError now, for an engine of Qt's own; one of a
+  program is left alone. 'begin' takes the device the engine is of, and no
+  other: Qt takes any for one of its own.
+- P328. Found by Charon and mended 2026-12-26, by hand: 'lightingMode()' of
+  each series of QtGraphs raised. Qt holds that enumerating class in a 'bool',
+  the only one of its public headers, and False stands for no member.
 - P327. Found by a test of web sockets, and mended 2026-12-25, by hand:
   'QWebSocket.error()' and 'QAudioDecoder.error()' could not be called: Qt has
   a signal of the same name beside the function, and the signal stood there

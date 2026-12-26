@@ -9,8 +9,8 @@ in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QObject, QPoint, QPointF, QVariant, Qt
-from cutienator.QtGui import QGuiApplication, QKeyEvent, QMouseEvent
-from cutienator.QtGui import QWheelEvent
+from cutienator.QtGui import QGuiApplication, QHoverEvent, QInputMethodEvent
+from cutienator.QtGui import QKeyEvent, QMouseEvent, QWheelEvent
 from cutienator.QtQuick import QQuickItem
 from cutienator.QtWaylandCompositor import QWaylandOutput, QWaylandQuickItem
 from cutienator.QtWaylandCompositor import QWaylandSurface, QWaylandView
@@ -339,6 +339,57 @@ class TestQWaylandQuickItem(CharonTest):
         Qt.KeyboardModifier.ShiftModifier)
     other.mouseReleaseEvent(event)
 
+  def test_hover_enter_event(self) -> None:
+    """What 'hoverEnterEvent' answers."""
+    one, other = self.one, self.other
+    #  void QWaylandQuickItem::hoverEnterEvent(QHoverEvent *event)
+    event = QHoverEvent(
+        QEvent.Type.HoverMove,
+        QPointF(1.5, 2.0),
+        QPointF(11.5, 12.0),
+        QPointF(3.0, 4.5))
+    one.hoverEnterEvent(event)
+    event = QHoverEvent(
+        QEvent.Type.HoverMove,
+        QPointF(1.5, 2.0),
+        QPointF(11.5, 12.0),
+        QPointF(3.0, 4.5))
+    other.hoverEnterEvent(event)
+
+  def test_hover_move_event(self) -> None:
+    """What 'hoverMoveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QWaylandQuickItem::hoverMoveEvent(QHoverEvent *event)
+    event = QHoverEvent(
+        QEvent.Type.HoverMove,
+        QPointF(1.5, 2.0),
+        QPointF(11.5, 12.0),
+        QPointF(3.0, 4.5))
+    one.hoverMoveEvent(event)
+    event = QHoverEvent(
+        QEvent.Type.HoverMove,
+        QPointF(1.5, 2.0),
+        QPointF(11.5, 12.0),
+        QPointF(3.0, 4.5))
+    other.hoverMoveEvent(event)
+
+  def test_hover_leave_event(self) -> None:
+    """What 'hoverLeaveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QWaylandQuickItem::hoverLeaveEvent(QHoverEvent *event)
+    event = QHoverEvent(
+        QEvent.Type.HoverMove,
+        QPointF(1.5, 2.0),
+        QPointF(11.5, 12.0),
+        QPointF(3.0, 4.5))
+    one.hoverLeaveEvent(event)
+    event = QHoverEvent(
+        QEvent.Type.HoverMove,
+        QPointF(1.5, 2.0),
+        QPointF(11.5, 12.0),
+        QPointF(3.0, 4.5))
+    other.hoverLeaveEvent(event)
+
   def test_wheel_event(self) -> None:
     """What 'wheelEvent' answers."""
     one, other = self.one, self.other
@@ -392,6 +443,15 @@ class TestQWaylandQuickItem(CharonTest):
     #  void QWaylandQuickItem::touchUngrabEvent()
     one.touchUngrabEvent()
     other.touchUngrabEvent()
+
+  def test_input_method_event(self) -> None:
+    """What 'inputMethodEvent' answers."""
+    one, other = self.one, self.other
+    #  void QWaylandQuickItem::inputMethodEvent(QInputMethodEvent *event)
+    event = QInputMethodEvent()
+    one.inputMethodEvent(event)
+    event = QInputMethodEvent()
+    other.inputMethodEvent(event)
 
   def test_surface_changed_event(self) -> None:
     """What 'surfaceChangedEvent' answers."""

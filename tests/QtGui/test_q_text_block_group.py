@@ -8,7 +8,8 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtGui import QGuiApplication, QTextBlockGroup
+from cutienator.QtGui import QGuiApplication, QTextBlock, QTextBlockGroup
+from cutienator.QtGui import QTextDocument, QTextList
 
 from tests.charon_test import CharonTest
 
@@ -18,6 +19,10 @@ class TestQTextBlockGroup(CharonTest):
 
   __needed_application__ = QGuiApplication
 
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QTextList(QTextDocument())
+    self.other = QTextList(QTextDocument())
 
   def test_tr(self) -> None:
     """What 'tr' answers."""
@@ -29,3 +34,31 @@ class TestQTextBlockGroup(CharonTest):
     self.assertAnswer(QTextBlockGroup.tr('Hello World'), 'Hello World')
     self.assertAnswer(
         QTextBlockGroup.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QTextBlockGroup::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
+
+  def test_block_list(self) -> None:
+    """What 'blockList' answers."""
+    one, other = self.one, self.other
+    #  QList<QTextBlock> QTextBlockGroup::blockList() const
+    self.assertEqual(len(one.blockList()), 0)
+    self.assertEqual(len(other.blockList()), 0)
+
+  def test_block_inserted(self) -> None:
+    """What 'blockInserted' answers."""
+    one, other = self.one, self.other
+    #  void QTextBlockGroup::blockInserted(const QTextBlock &block)
+    one.blockInserted(QTextBlock())
+    other.blockInserted(QTextBlock())
+
+  def test_block_format_changed(self) -> None:
+    """What 'blockFormatChanged' answers."""
+    one, other = self.one, self.other
+    #  void QTextBlockGroup::blockFormatChanged(const QTextBlock &block)
+    one.blockFormatChanged(QTextBlock())
+    other.blockFormatChanged(QTextBlock())

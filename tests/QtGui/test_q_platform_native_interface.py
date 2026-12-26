@@ -8,6 +8,7 @@ what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.QtCore import QByteArray
 from cutienator.QtGui import QGuiApplication, QPlatformNativeInterface
 
 from tests.charon_test import CharonTest
@@ -18,6 +19,10 @@ class TestQPlatformNativeInterface(CharonTest):
 
   __needed_application__ = QGuiApplication
 
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QGuiApplication.platformNativeInterface()
+    self.other = QGuiApplication.platformNativeInterface()
 
   def test_tr(self) -> None:
     """What 'tr' answers."""
@@ -33,3 +38,56 @@ class TestQPlatformNativeInterface(CharonTest):
     self.assertAnswer(
         QPlatformNativeInterface.tr('Hello World', 'abcdefgh'),
         'Hello World')
+
+  def test_native_resource_for_integration(self) -> None:
+    """What 'nativeResourceForIntegration' answers."""
+    one, other = self.one, self.other
+    #  void *QPlatformNativeInterface::nativeResourceForIntegration(const
+    #      QByteArray &resource)
+    one.nativeResourceForIntegration(QByteArray(b'Hello World'))
+    other.nativeResourceForIntegration(QByteArray(b'abcdefgh'))
+
+  def test_native_resource_function_for_integration(self) -> None:
+    """What 'nativeResourceFunctionForIntegration' answers."""
+    one, other = self.one, self.other
+    #  NativeResourceForIntegrationFunction
+    #      QPlatformNativeInterface::nativeResourceFunctionForIntegration(
+    #      const QByteArray &resource)
+    one.nativeResourceFunctionForIntegration(QByteArray(b'Hello World'))
+    other.nativeResourceFunctionForIntegration(QByteArray(b'abcdefgh'))
+
+  def test_native_resource_function_for_context(self) -> None:
+    """What 'nativeResourceFunctionForContext' answers."""
+    one, other = self.one, self.other
+    #  NativeResourceForContextFunction
+    #      QPlatformNativeInterface::nativeResourceFunctionForContext(const
+    #      QByteArray &resource)
+    one.nativeResourceFunctionForContext(QByteArray(b'Hello World'))
+    other.nativeResourceFunctionForContext(QByteArray(b'abcdefgh'))
+
+  def test_native_resource_function_for_screen(self) -> None:
+    """What 'nativeResourceFunctionForScreen' answers."""
+    one, other = self.one, self.other
+    #  NativeResourceForScreenFunction
+    #      QPlatformNativeInterface::nativeResourceFunctionForScreen(const
+    #      QByteArray &resource)
+    one.nativeResourceFunctionForScreen(QByteArray(b'Hello World'))
+    other.nativeResourceFunctionForScreen(QByteArray(b'abcdefgh'))
+
+  def test_native_resource_function_for_window(self) -> None:
+    """What 'nativeResourceFunctionForWindow' answers."""
+    one, other = self.one, self.other
+    #  NativeResourceForWindowFunction
+    #      QPlatformNativeInterface::nativeResourceFunctionForWindow(const
+    #      QByteArray &resource)
+    one.nativeResourceFunctionForWindow(QByteArray(b'Hello World'))
+    other.nativeResourceFunctionForWindow(QByteArray(b'abcdefgh'))
+
+  def test_native_resource_function_for_backing_store(self) -> None:
+    """What 'nativeResourceFunctionForBackingStore' answers."""
+    one, other = self.one, self.other
+    #  NativeResourceForBackingStoreFunction
+    #      QPlatformNativeInterface::nativeResourceFunctionForBackingStore(
+    #      const QByteArray &resource)
+    one.nativeResourceFunctionForBackingStore(QByteArray(b'Hello World'))
+    other.nativeResourceFunctionForBackingStore(QByteArray(b'abcdefgh'))

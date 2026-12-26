@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QPointF, QRect, QSize, Qt
 from cutienator.QtGui import QMouseEvent, QResizeEvent
-from cutienator.QtWidgets import QApplication, QDial, QWidget
+from cutienator.QtWidgets import QApplication, QDial, QStyleOptionSlider
+from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
 
@@ -238,3 +239,12 @@ class TestQDial(CharonTest):
         Qt.MouseButton.NoButton,
         Qt.KeyboardModifier.ShiftModifier)
     other.mouseMoveEvent(me)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QDial::initStyleOption(QStyleOptionSlider *option) const
+    option = QStyleOptionSlider()
+    one.initStyleOption(option)
+    option = QStyleOptionSlider()
+    other.initStyleOption(option)

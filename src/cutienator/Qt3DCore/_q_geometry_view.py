@@ -580,6 +580,10 @@ class QGeometryView(Qt3DCore.QNode):
     """
     had = QGeometryView.geometry(self)
     self.uglySide.call('ritual_cute_view_always')
+    #  One that has none has none already, and tells of no change; what it
+    #  has instead is ours. By hand on 2026-12-26 (the ledger's P333).
+    if geometry is None and had is None:
+      return
     #  void Qt3DCore::QGeometryView::setGeometry(QGeometry *geometry)
     self.uglySide.call(
         'ritual_ZN8Qt3DCore13QGeometryView11setGeometryEPNS_9QGeometryE',

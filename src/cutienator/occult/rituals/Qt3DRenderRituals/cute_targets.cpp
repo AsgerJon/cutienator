@@ -57,9 +57,11 @@ public:
   explicit CuteOutput(QRenderTargetOutput *output)
       : m_output(output), m_wanted(output->texture()) {
     connect(output, &QRenderTargetOutput::textureChanged, this,
-            [this](QAbstractTexture *texture) {
-              //  What is given below; all else is the program's, which may
-              //  hear of a change below and make another.
+            [this] {
+              //  What it has, whatever a program says as it emits the signal
+              //  itself: what is given below, or one of the program's, which
+              //  may hear of a change below and make another.
+              QAbstractTexture *texture = m_output->texture();
               if (texture && texture == m_given) return;
               m_wanted = texture;
               look();
@@ -100,7 +102,13 @@ private:
     if (m_isToLook) return;
     if (!isFit && !m_none) m_none = new CuteNoTexture(m_output);
     m_given = isFit ? texture.data() : m_none.data();
-    m_output->setTexture(m_given);
+    if (m_output->texture() != m_given) {
+      //  A program that heard of changes was handed the texture of none. By
+      //  hand on 2026-12-26 (the ledger's P333).
+      const QSignalBlocker quiet(m_output);
+      m_output->setTexture(m_given);
+      QNodePrivate::get(m_output)->update();
+    }
     if (isFit && !m_isToLook) delete m_none.data();
   }
 

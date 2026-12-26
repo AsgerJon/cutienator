@@ -9,9 +9,11 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QObject, QPoint, QPointF, QRect, QSize
 from cutienator.QtCore import QTimerEvent, Qt
-from cutienator.QtGui import QAction, QFocusEvent, QIcon, QKeyEvent
-from cutienator.QtGui import QMouseEvent, QRegion, QResizeEvent
-from cutienator.QtWidgets import QApplication, QMenu, QMenuBar, QWidget
+from cutienator.QtGui import QAction, QActionEvent, QFocusEvent, QIcon
+from cutienator.QtGui import QKeyEvent, QMouseEvent, QPaintEvent, QRegion
+from cutienator.QtGui import QResizeEvent
+from cutienator.QtWidgets import QApplication, QMenu, QMenuBar
+from cutienator.QtWidgets import QStyleOptionMenuItem, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -389,6 +391,15 @@ class TestQMenuBar(CharonTest):
     a0 = QEvent(QEvent.Type.Leave)
     other.leaveEvent(a0)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QMenuBar::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)
+
   def test_resize_event(self) -> None:
     """What 'resizeEvent' answers."""
     one, other = self.one, self.other
@@ -397,6 +408,15 @@ class TestQMenuBar(CharonTest):
     one.resizeEvent(a0)
     a0 = QResizeEvent(QSize(25, 15), QSize(40, 30))
     other.resizeEvent(a0)
+
+  def test_action_event(self) -> None:
+    """What 'actionEvent' answers."""
+    one, other = self.one, self.other
+    #  void QMenuBar::actionEvent(QActionEvent *a0)
+    a0 = QActionEvent(QEvent.Type.ActionAdded.value, QAction('a'))
+    one.actionEvent(a0)
+    a0 = QActionEvent(QEvent.Type.ActionAdded.value, QAction('a'))
+    other.actionEvent(a0)
 
   def test_focus_out_event(self) -> None:
     """What 'focusOutEvent' answers."""
@@ -454,3 +474,15 @@ class TestQMenuBar(CharonTest):
     self.assertAnswer(one.event(a0), True)
     a0 = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(a0), True)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QMenuBar::initStyleOption(QStyleOptionMenuItem *option, const
+    #      QAction *action) const
+    option = QStyleOptionMenuItem()
+    action = QAction('Hello World')
+    one.initStyleOption(option, action)
+    option = QStyleOptionMenuItem()
+    action2 = QAction('abcdefgh')
+    other.initStyleOption(option, action2)

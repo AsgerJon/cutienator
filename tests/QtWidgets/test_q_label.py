@@ -7,9 +7,11 @@ TestQLabel asks each function of QLabel what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QEvent, QPointF, QRect, QSize, Qt
-from cutienator.QtGui import QFocusEvent, QImage, QKeyEvent, QMouseEvent
-from cutienator.QtGui import QPicture, QPixmap
+from cutienator.QtCore import QByteArray, QEvent, QPoint, QPointF, QRect
+from cutienator.QtCore import QSize, Qt
+from cutienator.QtGui import QContextMenuEvent, QFocusEvent, QImage
+from cutienator.QtGui import QKeyEvent, QMouseEvent, QPaintEvent, QPicture
+from cutienator.QtGui import QPixmap
 from cutienator.QtWidgets import QApplication, QLabel, QWidget
 
 from tests.charon_test import CharonTest
@@ -452,6 +454,15 @@ class TestQLabel(CharonTest):
         QEvent.Type.KeyRelease, 65, Qt.KeyboardModifier.ShiftModifier, 'A')
     other.keyPressEvent(ev)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QLabel::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)
+
   def test_change_event(self) -> None:
     """What 'changeEvent' answers."""
     one, other = self.one, self.other
@@ -523,6 +534,17 @@ class TestQLabel(CharonTest):
         Qt.MouseButton.NoButton,
         Qt.KeyboardModifier.ShiftModifier)
     other.mouseReleaseEvent(ev)
+
+  def test_context_menu_event(self) -> None:
+    """What 'contextMenuEvent' answers."""
+    one, other = self.one, self.other
+    #  void QLabel::contextMenuEvent(QContextMenuEvent *ev)
+    ev = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    one.contextMenuEvent(ev)
+    ev = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    other.contextMenuEvent(ev)
 
   def test_focus_in_event(self) -> None:
     """What 'focusInEvent' answers."""

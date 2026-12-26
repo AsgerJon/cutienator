@@ -8,7 +8,9 @@ TestQFocusFrame asks each function of QFocusFrame what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QObject, QRect, QSize, Qt
-from cutienator.QtWidgets import QApplication, QFocusFrame, QWidget
+from cutienator.QtGui import QPaintEvent
+from cutienator.QtWidgets import QApplication, QFocusFrame, QStyleOption
+from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
 
@@ -122,3 +124,21 @@ class TestQFocusFrame(CharonTest):
     a04 = QObject()
     a1 = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.eventFilter(a04, a1), False)
+
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QFocusFrame::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QFocusFrame::initStyleOption(QStyleOption *option) const
+    option = QStyleOption()
+    one.initStyleOption(option)
+    option = QStyleOption()
+    other.initStyleOption(option)

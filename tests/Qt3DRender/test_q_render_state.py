@@ -7,7 +7,7 @@ TestQRenderState asks each function of QRenderState what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DRender import QRenderState
+from cutienator.Qt3DRender import QAlphaCoverage, QRenderState
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -18,6 +18,10 @@ class TestQRenderState(CharonTest):
 
   __needed_application__ = QGuiApplication
 
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QAlphaCoverage()
+    self.other = QAlphaCoverage()
 
   def test_tr(self) -> None:
     """What 'tr' answers."""
@@ -29,3 +33,10 @@ class TestQRenderState(CharonTest):
     self.assertAnswer(QRenderState.tr('Hello World'), 'Hello World')
     self.assertAnswer(
         QRenderState.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *Qt3DRender::QRenderState::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())

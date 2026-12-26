@@ -7,7 +7,7 @@ TestQClipAnimator asks each function of QClipAnimator what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DAnimation import QClipAnimator
+from cutienator.Qt3DAnimation import QAnimationClip, QClipAnimator
 from cutienator.Qt3DCore import QNode
 from cutienator.QtGui import QGuiApplication
 
@@ -51,6 +51,20 @@ class TestQClipAnimator(CharonTest):
     self.assertIsNone(one.clip())
     self.assertIsNone(other.clip())
 
+  def test_set_clip(self) -> None:
+    """What 'setClip' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QClipAnimator::setClip(Qt3DAnimation::QAbstractAni
+    #      mationClip *clip)
+    clip = QAnimationClip()
+    one.setClip(clip)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    clip2 = QAnimationClip()
+    other.setClip(clip2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
   def test_made(self) -> None:
     """What a new QClipAnimator answers."""
     #  Qt3DAnimation::QClipAnimator::QClipAnimator(Qt3DCore::QNode *parent)
@@ -59,3 +73,13 @@ class TestQClipAnimator(CharonTest):
     parent2 = QNode()
     made = QClipAnimator(parent2)
     made = QClipAnimator()
+
+  def test_clip_changed(self) -> None:
+    """What 'clipChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QClipAnimator::clipChanged(Qt3DAnimation::QAbstrac
+    #      tAnimationClip *clip)
+    clip = QAnimationClip()
+    self.assertEmits(one.clipChanged, (clip,), (clip,))
+    clip2 = QAnimationClip()
+    self.assertEmits(other.clipChanged, (clip2,), (clip2,))

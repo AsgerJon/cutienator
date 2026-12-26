@@ -11,9 +11,10 @@ from cutienator.QtCore import QByteArray, QEvent, QItemSelection
 from cutienator.QtCore import QItemSelectionModel, QList, QModelIndex, QPoint
 from cutienator.QtCore import QPointF, QRect, QSize, QStringList
 from cutienator.QtCore import QStringListModel, Qt
-from cutienator.QtGui import QMouseEvent, QRegion
+from cutienator.QtGui import QMouseEvent, QPaintEvent, QPainter, QPixmap
+from cutienator.QtGui import QRegion
 from cutienator.QtWidgets import QAbstractItemView, QApplication, QHeaderView
-from cutienator.QtWidgets import QWidget
+from cutienator.QtWidgets import QStyleOptionHeader, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -1146,6 +1147,19 @@ class TestQHeaderView(CharonTest):
     e = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(e), True)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QHeaderView::paintEvent(QPaintEvent *e)
+    e = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(e)
+    self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
+    self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    e = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(e)
+    self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
+    self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+
   def test_mouse_press_event(self) -> None:
     """What 'mousePressEvent' answers."""
     one, other = self.one, self.other
@@ -1255,6 +1269,16 @@ class TestQHeaderView(CharonTest):
     e = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.viewportEvent(e), False)
 
+  def test_paint_section(self) -> None:
+    """What 'paintSection' answers."""
+    one, other = self.one, self.other
+    #  void QHeaderView::paintSection(QPainter *painter, const QRect &rect,
+    #      int logicalIndex) const
+    painter = QPainter(QPixmap(40, 30))
+    one.paintSection(painter, QRect(2, 3, 40, 30), 2)
+    painter2 = QPainter(QPixmap(40, 30))
+    other.paintSection(painter2, QRect(-5, 10, 25, 15), 3)
+
   def test_update_geometries(self) -> None:
     """What 'updateGeometries' answers."""
     one, other = self.one, self.other
@@ -1299,3 +1323,13 @@ class TestQHeaderView(CharonTest):
     one.scrollTo(QModelIndex(), QAbstractItemView.ScrollHint.PositionAtTop)
     other.scrollTo(
         QModelIndex(), QAbstractItemView.ScrollHint.PositionAtCenter)
+
+  def test_init_style_option_for_index(self) -> None:
+    """What 'initStyleOptionForIndex' answers."""
+    one, other = self.one, self.other
+    #  void QHeaderView::initStyleOptionForIndex(QStyleOptionHeader *option,
+    #      int logicalIndex) const
+    option = QStyleOptionHeader()
+    one.initStyleOptionForIndex(option, 2)
+    option = QStyleOptionHeader()
+    other.initStyleOptionForIndex(option, 3)

@@ -7,9 +7,9 @@ TestQDialog asks each function of QDialog what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QObject, QRect, QSize, Qt
-from cutienator.QtGui import QCloseEvent, QKeyEvent, QRegion, QResizeEvent
-from cutienator.QtGui import QShowEvent
+from cutienator.QtCore import QEvent, QObject, QPoint, QRect, QSize, Qt
+from cutienator.QtGui import QCloseEvent, QContextMenuEvent, QKeyEvent
+from cutienator.QtGui import QRegion, QResizeEvent, QShowEvent
 from cutienator.QtWidgets import QApplication, QDialog, QWidget
 
 from tests.charon_test import CharonTest
@@ -248,6 +248,17 @@ class TestQDialog(CharonTest):
     one.resizeEvent(a0)
     a0 = QResizeEvent(QSize(25, 15), QSize(40, 30))
     other.resizeEvent(a0)
+
+  def test_context_menu_event(self) -> None:
+    """What 'contextMenuEvent' answers."""
+    one, other = self.one, self.other
+    #  void QDialog::contextMenuEvent(QContextMenuEvent *a0)
+    a0 = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    one.contextMenuEvent(a0)
+    a0 = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    other.contextMenuEvent(a0)
 
   def test_event_filter(self) -> None:
     """What 'eventFilter' answers."""

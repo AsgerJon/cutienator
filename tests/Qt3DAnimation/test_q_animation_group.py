@@ -113,6 +113,26 @@ class TestQAnimationGroup(CharonTest):
     self.assertEqual(len(one.animationList()), 0)
     self.assertEqual(len(other.animationList()), 0)
 
+  def test_add_animation(self) -> None:
+    """What 'addAnimation' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QAnimationGroup::addAnimation(Qt3DAnimation::QAbst
+    #      ractAnimation *animation)
+    animation = QKeyframeAnimation()
+    one.addAnimation(animation)
+    animation2 = QKeyframeAnimation()
+    other.addAnimation(animation2)
+
+  def test_remove_animation(self) -> None:
+    """What 'removeAnimation' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QAnimationGroup::removeAnimation(Qt3DAnimation::QA
+    #      bstractAnimation *animation)
+    animation = QKeyframeAnimation()
+    one.removeAnimation(animation)
+    animation2 = QKeyframeAnimation()
+    other.removeAnimation(animation2)
+
   def test_name_changed(self) -> None:
     """What 'nameChanged' answers."""
     one, other = self.one, self.other

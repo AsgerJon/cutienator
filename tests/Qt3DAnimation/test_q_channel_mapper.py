@@ -8,7 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DAnimation import QChannelMapper
+from cutienator.Qt3DAnimation import QCallbackMapping, QChannelMapper
 from cutienator.Qt3DCore import QNode
 from cutienator.QtGui import QGuiApplication
 
@@ -60,3 +60,29 @@ class TestQChannelMapper(CharonTest):
     parent2 = QNode()
     made = QChannelMapper(parent2)
     made = QChannelMapper()
+
+  def test_add_mapping(self) -> None:
+    """What 'addMapping' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QChannelMapper::addMapping(QAbstractChannelMapping
+    #      *mapping)
+    mapping = QCallbackMapping()
+    one.addMapping(mapping)
+    self.assertEqual(len(one.mappings()), 1)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    mapping2 = QCallbackMapping()
+    other.addMapping(mapping2)
+    self.assertEqual(len(other.mappings()), 1)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_remove_mapping(self) -> None:
+    """What 'removeMapping' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QChannelMapper::removeMapping(
+    #      QAbstractChannelMapping *mapping)
+    mapping = QCallbackMapping()
+    one.removeMapping(mapping)
+    mapping2 = QCallbackMapping()
+    other.removeMapping(mapping2)

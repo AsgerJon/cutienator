@@ -8,8 +8,9 @@ TestQToolBar asks each function of QToolBar what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QPoint, QRect, QSize, Qt
-from cutienator.QtGui import QAction
-from cutienator.QtWidgets import QApplication, QSizePolicy, QToolBar, QWidget
+from cutienator.QtGui import QAction, QActionEvent, QPaintEvent
+from cutienator.QtWidgets import QApplication, QSizePolicy
+from cutienator.QtWidgets import QStyleOptionToolBar, QToolBar, QWidget
 from cutienator.QtWidgets import QWidgetAction
 
 from tests.charon_test import CharonTest
@@ -411,6 +412,17 @@ class TestQToolBar(CharonTest):
     self.assertEmits(one.visibilityChanged, (True,), (True,))
     self.assertEmits(other.visibilityChanged, (False,), (False,))
 
+  def test_action_event(self) -> None:
+    """What 'actionEvent' answers."""
+    one, other = self.one, self.other
+    #  void QToolBar::actionEvent(QActionEvent *event)
+    event = QActionEvent(QEvent.Type.ActionAdded.value, QAction('a'))
+    one.actionEvent(event)
+    self.assertEqual(len(one.children()), 4)
+    event = QActionEvent(QEvent.Type.ActionAdded.value, QAction('a'))
+    other.actionEvent(event)
+    self.assertEqual(len(other.children()), 4)
+
   def test_change_event(self) -> None:
     """What 'changeEvent' answers."""
     one, other = self.one, self.other
@@ -419,6 +431,15 @@ class TestQToolBar(CharonTest):
     one.changeEvent(event)
     event = QEvent(QEvent.Type.Leave)
     other.changeEvent(event)
+
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QToolBar::paintEvent(QPaintEvent *event)
+    event = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(event)
+    event = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(event)
 
   def test_event(self) -> None:
     """What 'event' answers."""
@@ -432,3 +453,12 @@ class TestQToolBar(CharonTest):
     self.assertAnswer(one.event(event), True)
     event = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(event), True)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QToolBar::initStyleOption(QStyleOptionToolBar *option) const
+    option = QStyleOptionToolBar()
+    one.initStyleOption(option)
+    option = QStyleOptionToolBar()
+    other.initStyleOption(option)

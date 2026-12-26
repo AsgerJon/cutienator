@@ -8,9 +8,10 @@ TestQScrollBar asks each function of QScrollBar what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QPoint, QPointF, QRect, QSize, Qt
-from cutienator.QtGui import QHideEvent, QMouseEvent, QWheelEvent
+from cutienator.QtGui import QContextMenuEvent, QHideEvent, QMouseEvent
+from cutienator.QtGui import QPaintEvent, QWheelEvent
 from cutienator.QtWidgets import QApplication, QMenu, QScrollBar, QSizePolicy
-from cutienator.QtWidgets import QWidget
+from cutienator.QtWidgets import QStyleOptionSlider, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -177,6 +178,15 @@ class TestQScrollBar(CharonTest):
     self.assertAnswer(other.sliderPosition(), 6)
     self.assertAnswer(other.value(), 6)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QScrollBar::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)
+
   def test_mouse_press_event(self) -> None:
     """What 'mousePressEvent' answers."""
     one, other = self.one, self.other
@@ -248,3 +258,25 @@ class TestQScrollBar(CharonTest):
     one.hideEvent(a0)
     a0 = QHideEvent()
     other.hideEvent(a0)
+
+  def test_context_menu_event(self) -> None:
+    """What 'contextMenuEvent' answers."""
+    one, other = self.one, self.other
+    #  void QScrollBar::contextMenuEvent(QContextMenuEvent *a0)
+    a0 = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    one.contextMenuEvent(a0)
+    self.assertEqual(len(one.children()), 1)
+    a0 = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    other.contextMenuEvent(a0)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QScrollBar::initStyleOption(QStyleOptionSlider *option) const
+    option = QStyleOptionSlider()
+    one.initStyleOption(option)
+    option = QStyleOptionSlider()
+    other.initStyleOption(option)

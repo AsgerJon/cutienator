@@ -7,7 +7,8 @@ TestQLayout asks each function of QLayout what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QMargins, QRect, QSize, Qt
+from cutienator.QtCore import QChildEvent, QEvent, QMargins, QObject, QRect
+from cutienator.QtCore import QSize, Qt
 from cutienator.QtWidgets import QApplication, QHBoxLayout, QLayout
 from cutienator.QtWidgets import QSizePolicy, QSpacerItem, QWidget
 
@@ -553,6 +554,15 @@ class TestQLayout(CharonTest):
     one.widgetEvent(a0)
     a0 = QEvent(QEvent.Type.Leave)
     other.widgetEvent(a0)
+
+  def test_child_event(self) -> None:
+    """What 'childEvent' answers."""
+    one, other = self.one, self.other
+    #  void QLayout::childEvent(QChildEvent *e)
+    e = QChildEvent(QEvent.Type.ChildAdded, QObject())
+    one.childEvent(e)
+    e = QChildEvent(QEvent.Type.ChildAdded, QObject())
+    other.childEvent(e)
 
   def test_add_child_layout(self) -> None:
     """What 'addChildLayout' answers."""

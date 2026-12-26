@@ -9,9 +9,11 @@ in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QLineF, QPointF, QRectF, QVariant, Qt
-from cutienator.QtGui import QBrush, QColor, QPainterPath, QPen
+from cutienator.QtGui import QBrush, QColor, QPainter, QPainterPath, QPen
+from cutienator.QtGui import QPixmap
 from cutienator.QtWidgets import QApplication, QGraphicsLineItem
-from cutienator.QtWidgets import QGraphicsRectItem
+from cutienator.QtWidgets import QGraphicsRectItem, QStyleOptionGraphicsItem
+from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
 
@@ -322,3 +324,17 @@ class TestQGraphicsLineItem(CharonTest):
             -3.178373851797479,
             2.8567477035949573,
             4.106747703594958))
+
+  def test_paint(self) -> None:
+    """What 'paint' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsLineItem::paint(QPainter *painter, const
+    #      QStyleOptionGraphicsItem *option, QWidget *widget)
+    painter = QPainter(QPixmap(40, 30))
+    widget = QWidget()
+    one.paint(painter, QStyleOptionGraphicsItem(), widget)
+    painter2 = QPainter(QPixmap(40, 30))
+    widget2 = QWidget()
+    other.paint(painter2, QStyleOptionGraphicsItem(), widget2)
+    painter3 = QPainter(QPixmap(40, 30))
+    one.paint(painter3, QStyleOptionGraphicsItem())

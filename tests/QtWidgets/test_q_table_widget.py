@@ -8,9 +8,9 @@ TestQTableWidget asks each function of QTableWidget what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QItemSelectionModel, QList, QMimeData
-from cutienator.QtCore import QModelIndex, QPoint, QRect, QSize, QStringList
-from cutienator.QtCore import Qt
-from cutienator.QtGui import QRegion
+from cutienator.QtCore import QModelIndex, QPoint, QPointF, QRect, QSize
+from cutienator.QtCore import QStringList, Qt
+from cutienator.QtGui import QDropEvent, QRegion
 from cutienator.QtWidgets import QAbstractItemView, QApplication
 from cutienator.QtWidgets import QTableWidget, QTableWidgetItem
 from cutienator.QtWidgets import QTableWidgetSelectionRange, QWidget
@@ -785,3 +785,22 @@ class TestQTableWidget(CharonTest):
     data4 = QMimeData()
     self.assertAnswer(
         other.dropMimeData(7, 2, data4, Qt.DropAction.MoveAction), False)
+
+  def test_drop_event(self) -> None:
+    """What 'dropEvent' answers."""
+    one, other = self.one, self.other
+    #  void QTableWidget::dropEvent(QDropEvent *event)
+    event = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dropEvent(event)
+    event = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dropEvent(event)

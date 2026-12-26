@@ -8,8 +8,9 @@ TestQTextLayout asks each function of QTextLayout what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QPointF, QRectF, Qt
-from cutienator.QtGui import QFont, QGuiApplication, QPicture, QTextBlock
-from cutienator.QtGui import QTextLayout, QTextLine, QTextOption
+from cutienator.QtGui import QFont, QGuiApplication, QPainter, QPicture
+from cutienator.QtGui import QPixmap, QTextBlock, QTextLayout, QTextLine
+from cutienator.QtGui import QTextOption
 
 from tests.charon_test import CharonTest
 
@@ -320,3 +321,19 @@ class TestQTextLayout(CharonTest):
     #  void QTextLayout::clearLayout()
     one.clearLayout()
     other.clearLayout()
+
+  def test_draw_cursor(self) -> None:
+    """What 'drawCursor' answers."""
+    one, other = self.one, self.other
+    #  void QTextLayout::drawCursor(QPainter *p, const QPointF &pos, int
+    #      cursorPosition) const
+    p = QPainter(QPixmap(40, 30))
+    one.drawCursor(p, QPointF(1.5, -2.0), 2)
+    p2 = QPainter(QPixmap(40, 30))
+    other.drawCursor(p2, QPointF(-0.75, 3.25), 3)
+    #  void QTextLayout::drawCursor(QPainter *p, const QPointF &pos, int
+    #      cursorPosition, int width) const
+    p3 = QPainter(QPixmap(40, 30))
+    one.drawCursor(p3, QPointF(1.5, -2.0), 2, 3)
+    p4 = QPainter(QPixmap(40, 30))
+    other.drawCursor(p4, QPointF(-0.75, 3.25), 3, 5)

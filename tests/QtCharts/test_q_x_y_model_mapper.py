@@ -8,7 +8,8 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCharts import QXYModelMapper
+from cutienator.QtCharts import QHXYModelMapper, QLineSeries, QXYModelMapper
+from cutienator.QtCore import QStringList, QStringListModel, Qt
 from cutienator.QtWidgets import QApplication
 
 from tests.charon_test import CharonTest
@@ -19,6 +20,10 @@ class TestQXYModelMapper(CharonTest):
 
   __needed_application__ = QApplication
 
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QHXYModelMapper()
+    self.other = QHXYModelMapper()
 
   def test_tr(self) -> None:
     """What 'tr' answers."""
@@ -30,3 +35,112 @@ class TestQXYModelMapper(CharonTest):
     self.assertAnswer(QXYModelMapper.tr('Hello World'), 'Hello World')
     self.assertAnswer(
         QXYModelMapper.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QXYModelMapper::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
+
+  def test_model(self) -> None:
+    """What 'model' answers."""
+    one, other = self.one, self.other
+    #  QAbstractItemModel *QXYModelMapper::model() const
+    self.assertIsNone(one.model())
+    self.assertIsNone(other.model())
+
+  def test_series(self) -> None:
+    """What 'series' answers."""
+    one, other = self.one, self.other
+    #  QXYSeries *QXYModelMapper::series() const
+    self.assertIsNone(one.series())
+    self.assertIsNone(other.series())
+
+  def test_first(self) -> None:
+    """What 'first' answers."""
+    one, other = self.one, self.other
+    #  int QXYModelMapper::first() const
+    self.assertAnswer(one.first(), 0)
+    self.assertAnswer(other.first(), 0)
+
+  def test_count(self) -> None:
+    """What 'count' answers."""
+    one, other = self.one, self.other
+    #  int QXYModelMapper::count() const
+    self.assertAnswer(one.count(), -1)
+    self.assertAnswer(other.count(), -1)
+
+  def test_orientation(self) -> None:
+    """What 'orientation' answers."""
+    one, other = self.one, self.other
+    #  Qt::Orientation QXYModelMapper::orientation() const
+    self.assertAnswer(one.orientation(), Qt.Orientation.Horizontal)
+    self.assertAnswer(other.orientation(), Qt.Orientation.Horizontal)
+
+  def test_x_section(self) -> None:
+    """What 'xSection' answers."""
+    one, other = self.one, self.other
+    #  int QXYModelMapper::xSection() const
+    self.assertAnswer(one.xSection(), -1)
+    self.assertAnswer(other.xSection(), -1)
+
+  def test_y_section(self) -> None:
+    """What 'ySection' answers."""
+    one, other = self.one, self.other
+    #  int QXYModelMapper::ySection() const
+    self.assertAnswer(one.ySection(), -1)
+    self.assertAnswer(other.ySection(), -1)
+
+  def test_set_model(self) -> None:
+    """What 'setModel' answers."""
+    one, other = self.one, self.other
+    #  void QXYModelMapper::setModel(QAbstractItemModel *model)
+    model = QStringListModel(QStringList(['a', 'bc', 'def']))
+    one.setModel(model)
+    model2 = QStringListModel(QStringList(['x', 'gh']))
+    other.setModel(model2)
+
+  def test_set_series(self) -> None:
+    """What 'setSeries' answers."""
+    one, other = self.one, self.other
+    #  void QXYModelMapper::setSeries(QXYSeries *series)
+    series = QLineSeries()
+    one.setSeries(series)
+    series2 = QLineSeries()
+    other.setSeries(series2)
+
+  def test_set_first(self) -> None:
+    """What 'setFirst' answers."""
+    one, other = self.one, self.other
+    #  void QXYModelMapper::setFirst(int first)
+    one.setFirst(2)
+    other.setFirst(3)
+
+  def test_set_count(self) -> None:
+    """What 'setCount' answers."""
+    one, other = self.one, self.other
+    #  void QXYModelMapper::setCount(int count)
+    one.setCount(2)
+    other.setCount(3)
+
+  def test_set_orientation(self) -> None:
+    """What 'setOrientation' answers."""
+    one, other = self.one, self.other
+    #  void QXYModelMapper::setOrientation(Qt::Orientation orientation)
+    one.setOrientation(Qt.Orientation.Horizontal)
+    other.setOrientation(Qt.Orientation.Vertical)
+
+  def test_set_xsection(self) -> None:
+    """What 'setXSection' answers."""
+    one, other = self.one, self.other
+    #  void QXYModelMapper::setXSection(int xSection)
+    one.setXSection(2)
+    other.setXSection(3)
+
+  def test_set_ysection(self) -> None:
+    """What 'setYSection' answers."""
+    one, other = self.one, self.other
+    #  void QXYModelMapper::setYSection(int ySection)
+    one.setYSection(2)
+    other.setYSection(3)

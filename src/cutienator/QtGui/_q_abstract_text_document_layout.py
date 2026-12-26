@@ -7,7 +7,8 @@ QAbstractTextDocumentLayout binding of the Qt C++
 #  QtGui/qabstracttextdocumentlayout.h, Qt 6.12.0. Changes made here are
 #  lost, save 'PaintContext.selections', written by hand on 2026-12-22, and
 #  'registerHandler', 'unregisterHandler', 'handlerForObject', written by
-#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-23, and '_needInlineObject' and where it is asked, written
+#  by hand on 2026-12-26, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1660,6 +1661,16 @@ class QAbstractTextDocumentLayout(QObject):
         from_, charsRemoved, charsAdded,
     )
 
+  @staticmethod
+  def _needInlineObject(item: QTextInlineObject) -> None:
+    """Refuses a 'QTextInlineObject()' that stands for no object in a line,
+    which Qt reads without a look. Written by hand on 2026-12-26 (the
+    ledger's P330)."""
+    if not item.isValid():
+      infoSpec = """This QTextInlineObject stands for no object in a line of
+      text: Qt hands one that does to these functions as it lays out."""
+      raise ValueError(' '.join(infoSpec.split()))
+
   @overload(QTextInlineObject, int, QTextFormat)
   def resizeInlineObject(
       self,
@@ -1691,6 +1702,7 @@ class QAbstractTextDocumentLayout(QObject):
     """
     #  void QAbstractTextDocumentLayout::resizeInlineObject(QTextInlineObject
     #      item, int posInDocument, const QTextFormat &format)
+    self._needInlineObject(item)
     ritual = (
         'ritual_ZN27QAbstractTextDocumentLayout18resizeInlineObjectE17QText'
         'InlineObjectiRK11QTextFormat')
@@ -1734,6 +1746,7 @@ class QAbstractTextDocumentLayout(QObject):
     #  void QAbstractTextDocumentLayout::positionInlineObject(
     #      QTextInlineObject item, int posInDocument, const QTextFormat
     #      &format)
+    self._needInlineObject(item)
     ritual = (
         'ritual_ZN27QAbstractTextDocumentLayout20positionInlineObjectE17QTe'
         'xtInlineObjectiRK11QTextFormat')
@@ -1786,6 +1799,7 @@ class QAbstractTextDocumentLayout(QObject):
     #  void QAbstractTextDocumentLayout::drawInlineObject(QPainter *painter,
     #      const QRectF &rect, QTextInlineObject object, int posInDocument,
     #      const QTextFormat &format)
+    self._needInlineObject(object)
     ritual = (
         'ritual_ZN27QAbstractTextDocumentLayout16drawInlineObjectEP8QPainte'
         'rRK6QRectF17QTextInlineObjectiRK11QTextFormat')

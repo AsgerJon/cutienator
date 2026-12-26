@@ -8,9 +8,10 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QPoint, QPointF, QSize, QTimerEvent, Qt
+from cutienator.QtCore import QEvent, QPoint, QPointF, QRect, QSize
+from cutienator.QtCore import QTimerEvent, Qt
 from cutienator.QtGui import QFocusEvent, QIcon, QKeyEvent, QKeySequence
-from cutienator.QtGui import QMouseEvent
+from cutienator.QtGui import QMouseEvent, QPaintEvent
 from cutienator.QtWidgets import QAbstractButton, QApplication, QPushButton
 
 from tests.charon_test import CharonTest
@@ -280,6 +281,15 @@ class TestQAbstractButton(CharonTest):
     #  void QAbstractButton::toggled(bool checked)
     self.assertEmits(one.toggled, (True,), (True,))
     self.assertEmits(other.toggled, (False,), (False,))
+
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractButton::paintEvent(QPaintEvent *e)
+    e = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(e)
+    e = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(e)
 
   def test_check_state_set(self) -> None:
     """What 'checkStateSet' answers."""

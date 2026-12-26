@@ -11,11 +11,13 @@ from __future__ import annotations
 from cutienator.QtCore import QEvent, QList, QMarginsF, QPointF, QRectF
 from cutienator.QtCore import QSizeF, QVariant, Qt
 from cutienator.QtGui import QAction, QCloseEvent, QColor, QFocusEvent, QFont
-from cutienator.QtGui import QHideEvent, QKeySequence, QPainterPath, QPalette
-from cutienator.QtGui import QShowEvent, QTransform
+from cutienator.QtGui import QHideEvent, QKeySequence, QPainter, QPainterPath
+from cutienator.QtGui import QPalette, QPixmap, QShowEvent, QTransform
 from cutienator.QtWidgets import QApplication, QCommonStyle, QGraphicsItem
 from cutienator.QtWidgets import QGraphicsLinearLayout, QGraphicsRectItem
 from cutienator.QtWidgets import QGraphicsSceneHoverEvent, QGraphicsWidget
+from cutienator.QtWidgets import QStyleOption, QStyleOptionGraphicsItem
+from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
 
@@ -687,6 +689,34 @@ class TestQGraphicsWidget(CharonTest):
     action2 = QAction('abcdefgh')
     other.removeAction(action2)
 
+  def test_paint(self) -> None:
+    """What 'paint' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsWidget::paint(QPainter *painter, const
+    #      QStyleOptionGraphicsItem *option, QWidget *widget)
+    painter = QPainter(QPixmap(40, 30))
+    widget = QWidget()
+    one.paint(painter, QStyleOptionGraphicsItem(), widget)
+    painter2 = QPainter(QPixmap(40, 30))
+    widget2 = QWidget()
+    other.paint(painter2, QStyleOptionGraphicsItem(), widget2)
+    painter3 = QPainter(QPixmap(40, 30))
+    one.paint(painter3, QStyleOptionGraphicsItem())
+
+  def test_paint_window_frame(self) -> None:
+    """What 'paintWindowFrame' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsWidget::paintWindowFrame(QPainter *painter, const
+    #      QStyleOptionGraphicsItem *option, QWidget *widget)
+    painter = QPainter(QPixmap(40, 30))
+    widget = QWidget()
+    one.paintWindowFrame(painter, QStyleOptionGraphicsItem(), widget)
+    painter2 = QPainter(QPixmap(40, 30))
+    widget2 = QWidget()
+    other.paintWindowFrame(painter2, QStyleOptionGraphicsItem(), widget2)
+    painter3 = QPainter(QPixmap(40, 30))
+    one.paintWindowFrame(painter3, QStyleOptionGraphicsItem())
+
   def test_geometry_changed(self) -> None:
     """What 'geometryChanged' answers."""
     one, other = self.one, self.other
@@ -711,6 +741,15 @@ class TestQGraphicsWidget(CharonTest):
     self.assertAnswer(other.close(), True)
     self.assertAnswer(other.isVisible(), False)
     self.assertAnswer(other.isEmpty(), True)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsWidget::initStyleOption(QStyleOption *option) const
+    option = QStyleOption()
+    one.initStyleOption(option)
+    option = QStyleOption()
+    other.initStyleOption(option)
 
   def test_update_geometry(self) -> None:
     """What 'updateGeometry' answers."""

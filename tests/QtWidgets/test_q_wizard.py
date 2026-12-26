@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from cutienator.QtCore import QByteArray, QEvent, QList, QRect, QSize
 from cutienator.QtCore import QVariant, Qt
-from cutienator.QtGui import QImage, QPixmap, QRegion, QResizeEvent
+from cutienator.QtGui import QImage, QPaintEvent, QPixmap, QRegion
+from cutienator.QtGui import QResizeEvent
 from cutienator.QtWidgets import QApplication, QPushButton, QWidget, QWizard
 from cutienator.QtWidgets import QWizardPage
 
@@ -497,6 +498,15 @@ class TestQWizard(CharonTest):
     other.resizeEvent(event)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 25, 15))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 25, 15)))
+
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QWizard::paintEvent(QPaintEvent *event)
+    event = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(event)
+    event = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(event)
 
   def test_done(self) -> None:
     """What 'done' answers."""

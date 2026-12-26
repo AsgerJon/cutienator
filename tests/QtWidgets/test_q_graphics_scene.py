@@ -11,11 +11,13 @@ from __future__ import annotations
 from cutienator.QtCore import QByteArray, QEvent, QLineF, QList, QObject
 from cutienator.QtCore import QPointF, QRectF, QVariant, Qt
 from cutienator.QtGui import QBrush, QColor, QFocusEvent, QFont, QImage
-from cutienator.QtGui import QKeyEvent, QPainterPath, QPalette, QPen, QPixmap
-from cutienator.QtGui import QPolygonF, QTransform
+from cutienator.QtGui import QInputMethodEvent, QKeyEvent, QPainter
+from cutienator.QtGui import QPainterPath, QPalette, QPen, QPixmap, QPolygonF
+from cutienator.QtGui import QTransform
 from cutienator.QtWidgets import QApplication, QCommonStyle, QGraphicsItem
 from cutienator.QtWidgets import QGraphicsItemGroup, QGraphicsProxyWidget
 from cutienator.QtWidgets import QGraphicsRectItem, QGraphicsScene
+from cutienator.QtWidgets import QGraphicsSceneDragDropEvent
 from cutienator.QtWidgets import QGraphicsSceneMouseEvent, QGraphicsTextItem
 from cutienator.QtWidgets import QGraphicsWidget, QWidget
 
@@ -701,6 +703,33 @@ class TestQGraphicsScene(CharonTest):
     self.assertAnswer(made.width(), 3.0)
     self.assertAnswer(made.height(), -2.5)
 
+  def test_render(self) -> None:
+    """What 'render' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsScene::render(QPainter *painter, const QRectF &target,
+    #      const QRectF &source, Qt::AspectRatioMode aspectRatioMode)
+    painter = QPainter(QPixmap(40, 30))
+    one.render(
+        painter,
+        QRectF(1.5, 2.0, 40.0, 30.5),
+        QRectF(-5.25, 10.0, 25.0, 15.0),
+        Qt.AspectRatioMode.KeepAspectRatio)
+    painter2 = QPainter(QPixmap(40, 30))
+    other.render(
+        painter2,
+        QRectF(-5.25, 10.0, 25.0, 15.0),
+        QRectF(20.0, 8.5, 12.25, 60.0),
+        Qt.AspectRatioMode.KeepAspectRatioByExpanding)
+    painter3 = QPainter(QPixmap(40, 30))
+    one.render(painter3)
+    painter4 = QPainter(QPixmap(40, 30))
+    one.render(painter4, QRectF(1.5, 2.0, 40.0, 30.5))
+    painter5 = QPainter(QPixmap(40, 30))
+    one.render(
+        painter5,
+        QRectF(1.5, 2.0, 40.0, 30.5),
+        QRectF(-5.25, 10.0, 25.0, 15.0))
+
   def test_create_item_group(self) -> None:
     """What 'createItemGroup' answers."""
     one, other = self.one, self.other
@@ -1210,6 +1239,44 @@ class TestQGraphicsScene(CharonTest):
     event = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.eventFilter(watched4, event), False)
 
+  def test_drag_enter_event(self) -> None:
+    """What 'dragEnterEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsScene::dragEnterEvent(QGraphicsSceneDragDropEvent
+    #      *event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    one.dragEnterEvent(event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    other.dragEnterEvent(event)
+
+  def test_drag_move_event(self) -> None:
+    """What 'dragMoveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsScene::dragMoveEvent(QGraphicsSceneDragDropEvent *event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    one.dragMoveEvent(event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    other.dragMoveEvent(event)
+
+  def test_drag_leave_event(self) -> None:
+    """What 'dragLeaveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsScene::dragLeaveEvent(QGraphicsSceneDragDropEvent
+    #      *event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    one.dragLeaveEvent(event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    other.dragLeaveEvent(event)
+
+  def test_drop_event(self) -> None:
+    """What 'dropEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsScene::dropEvent(QGraphicsSceneDragDropEvent *event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    one.dropEvent(event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    other.dropEvent(event)
+
   def test_focus_in_event(self) -> None:
     """What 'focusInEvent' answers."""
     one, other = self.one, self.other
@@ -1289,6 +1356,35 @@ class TestQGraphicsScene(CharonTest):
     one.mouseDoubleClickEvent(event)
     event = QGraphicsSceneMouseEvent(QEvent.Type.GraphicsSceneMouseRelease)
     other.mouseDoubleClickEvent(event)
+
+  def test_input_method_event(self) -> None:
+    """What 'inputMethodEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsScene::inputMethodEvent(QInputMethodEvent *event)
+    event = QInputMethodEvent()
+    one.inputMethodEvent(event)
+    event = QInputMethodEvent()
+    other.inputMethodEvent(event)
+
+  def test_draw_background(self) -> None:
+    """What 'drawBackground' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsScene::drawBackground(QPainter *painter, const QRectF
+    #      &rect)
+    painter = QPainter(QPixmap(40, 30))
+    one.drawBackground(painter, QRectF(1.5, 2.0, 40.0, 30.5))
+    painter2 = QPainter(QPixmap(40, 30))
+    other.drawBackground(painter2, QRectF(-5.25, 10.0, 25.0, 15.0))
+
+  def test_draw_foreground(self) -> None:
+    """What 'drawForeground' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsScene::drawForeground(QPainter *painter, const QRectF
+    #      &rect)
+    painter = QPainter(QPixmap(40, 30))
+    one.drawForeground(painter, QRectF(1.5, 2.0, 40.0, 30.5))
+    painter2 = QPainter(QPixmap(40, 30))
+    other.drawForeground(painter2, QRectF(-5.25, 10.0, 25.0, 15.0))
 
   def test_focus_next_prev_child(self) -> None:
     """What 'focusNextPrevChild' answers."""

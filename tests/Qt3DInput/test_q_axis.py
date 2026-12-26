@@ -8,7 +8,7 @@ TestQAxis asks each function of QAxis what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.Qt3DCore import QNode
-from cutienator.Qt3DInput import QAxis
+from cutienator.Qt3DInput import QAnalogAxisInput, QAxis
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -61,6 +61,30 @@ class TestQAxis(CharonTest):
     parent2 = QNode()
     made = QAxis(parent2)
     made = QAxis()
+
+  def test_add_input(self) -> None:
+    """What 'addInput' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QAxis::addInput(QAbstractAxisInput *input)
+    input = QAnalogAxisInput()
+    one.addInput(input)
+    self.assertEqual(len(one.inputs()), 1)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    input2 = QAnalogAxisInput()
+    other.addInput(input2)
+    self.assertEqual(len(other.inputs()), 1)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_remove_input(self) -> None:
+    """What 'removeInput' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QAxis::removeInput(QAbstractAxisInput *input)
+    input = QAnalogAxisInput()
+    one.removeInput(input)
+    input2 = QAnalogAxisInput()
+    other.removeInput(input2)
 
   def test_value_changed(self) -> None:
     """What 'valueChanged' answers."""

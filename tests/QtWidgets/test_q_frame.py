@@ -8,7 +8,9 @@ TestQFrame asks each function of QFrame what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QMargins, QRect, QSize, Qt
-from cutienator.QtWidgets import QApplication, QFrame, QSizePolicy, QWidget
+from cutienator.QtGui import QPaintEvent, QPainter, QPixmap
+from cutienator.QtWidgets import QApplication, QFrame, QSizePolicy
+from cutienator.QtWidgets import QStyleOptionFrame, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -267,6 +269,15 @@ class TestQFrame(CharonTest):
     e = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(e), True)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QFrame::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)
+
   def test_change_event(self) -> None:
     """What 'changeEvent' answers."""
     one, other = self.one, self.other
@@ -275,3 +286,21 @@ class TestQFrame(CharonTest):
     one.changeEvent(a0)
     a0 = QEvent(QEvent.Type.Leave)
     other.changeEvent(a0)
+
+  def test_draw_frame(self) -> None:
+    """What 'drawFrame' answers."""
+    one, other = self.one, self.other
+    #  void QFrame::drawFrame(QPainter *a0)
+    a0 = QPainter(QPixmap(40, 30))
+    one.drawFrame(a0)
+    a02 = QPainter(QPixmap(40, 30))
+    other.drawFrame(a02)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QFrame::initStyleOption(QStyleOptionFrame *option) const
+    option = QStyleOptionFrame()
+    one.initStyleOption(option)
+    option = QStyleOptionFrame()
+    other.initStyleOption(option)

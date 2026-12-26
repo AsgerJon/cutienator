@@ -9,7 +9,9 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QPoint, QPointF, QRect, QSize, Qt
 from cutienator.QtGui import QFocusEvent, QIcon, QKeyEvent, QMouseEvent
-from cutienator.QtWidgets import QApplication, QMenu, QPushButton, QWidget
+from cutienator.QtGui import QPaintEvent
+from cutienator.QtWidgets import QApplication, QMenu, QPushButton
+from cutienator.QtWidgets import QStyleOptionButton, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -245,6 +247,15 @@ class TestQPushButton(CharonTest):
     e = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(e), True)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QPushButton::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)
+
   def test_key_press_event(self) -> None:
     """What 'keyPressEvent' answers."""
     one, other = self.one, self.other
@@ -295,3 +306,12 @@ class TestQPushButton(CharonTest):
         Qt.MouseButton.NoButton,
         Qt.KeyboardModifier.ShiftModifier)
     other.mouseMoveEvent(a0)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QPushButton::initStyleOption(QStyleOptionButton *option) const
+    option = QStyleOptionButton()
+    one.initStyleOption(option)
+    option = QStyleOptionButton()
+    other.initStyleOption(option)

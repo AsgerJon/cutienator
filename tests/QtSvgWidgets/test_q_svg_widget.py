@@ -8,6 +8,7 @@ TestQSvgWidget asks each function of QSvgWidget what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QRect, QSize, Qt
+from cutienator.QtGui import QPaintEvent
 from cutienator.QtSvg import QSvgRenderer
 from cutienator.QtSvgWidgets import QSvgWidget
 from cutienator.QtWidgets import QApplication, QWidget
@@ -126,3 +127,12 @@ class TestQSvgWidget(CharonTest):
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
     made = QSvgWidget('Hello World')
+
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QSvgWidget::paintEvent(QPaintEvent *event)
+    event = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(event)
+    event = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(event)

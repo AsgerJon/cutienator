@@ -8,7 +8,8 @@ TestQPaintDevice asks each function of QPaintDevice what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QPoint
-from cutienator.QtGui import QGuiApplication, QPaintDevice, QPicture
+from cutienator.QtGui import QGuiApplication, QPaintDevice, QPainter
+from cutienator.QtGui import QPicture, QPixmap
 
 from tests.charon_test import CharonTest
 
@@ -185,3 +186,12 @@ class TestQPaintDevice(CharonTest):
             QPaintDevice.PaintDeviceMetric.PdmWidth,
             QPaintDevice.PaintDeviceMetric.PdmDevicePixelRatioF_EncodedB),
         0.0)
+
+  def test_init_painter(self) -> None:
+    """What 'initPainter' answers."""
+    one, other = self.one, self.other
+    #  void QPaintDevice::initPainter(QPainter *painter) const
+    painter = QPainter(QPixmap(40, 30))
+    one.initPainter(painter)
+    painter2 = QPainter(QPixmap(40, 30))
+    other.initPainter(painter2)

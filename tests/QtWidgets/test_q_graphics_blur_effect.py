@@ -9,6 +9,7 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QObject, QRectF
+from cutienator.QtGui import QPainter, QPixmap
 from cutienator.QtWidgets import QApplication, QGraphicsBlurEffect
 
 from tests.charon_test import CharonTest
@@ -117,3 +118,12 @@ class TestQGraphicsBlurEffect(CharonTest):
         other.blurHintsChanged,
         (QGraphicsBlurEffect.BlurHints.AnimationHint,),
         (QGraphicsBlurEffect.BlurHints.AnimationHint,))
+
+  def test_draw(self) -> None:
+    """What 'draw' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsBlurEffect::draw(QPainter *painter)
+    painter = QPainter(QPixmap(40, 30))
+    one.draw(painter)
+    painter2 = QPainter(QPixmap(40, 30))
+    other.draw(painter2)

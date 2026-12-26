@@ -9,9 +9,10 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QPointF, QRectF, QVariant, Qt
-from cutienator.QtGui import QPainterPath, QPolygonF
+from cutienator.QtGui import QPainter, QPainterPath, QPixmap, QPolygonF
 from cutienator.QtWidgets import QApplication, QGraphicsPolygonItem
-from cutienator.QtWidgets import QGraphicsRectItem
+from cutienator.QtWidgets import QGraphicsRectItem, QStyleOptionGraphicsItem
+from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
 
@@ -232,3 +233,17 @@ class TestQGraphicsPolygonItem(CharonTest):
             1.458220764167967,
             29.451842712982625,
             25.237933510994665))
+
+  def test_paint(self) -> None:
+    """What 'paint' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsPolygonItem::paint(QPainter *painter, const
+    #      QStyleOptionGraphicsItem *option, QWidget *widget)
+    painter = QPainter(QPixmap(40, 30))
+    widget = QWidget()
+    one.paint(painter, QStyleOptionGraphicsItem(), widget)
+    painter2 = QPainter(QPixmap(40, 30))
+    widget2 = QWidget()
+    other.paint(painter2, QStyleOptionGraphicsItem(), widget2)
+    painter3 = QPainter(QPixmap(40, 30))
+    one.paint(painter3, QStyleOptionGraphicsItem())

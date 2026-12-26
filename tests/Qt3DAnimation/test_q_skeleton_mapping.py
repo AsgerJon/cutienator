@@ -9,7 +9,7 @@ in C++.
 from __future__ import annotations
 
 from cutienator.Qt3DAnimation import QSkeletonMapping
-from cutienator.Qt3DCore import QNode
+from cutienator.Qt3DCore import QNode, QSkeleton
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -52,6 +52,20 @@ class TestQSkeletonMapping(CharonTest):
     self.assertIsNone(one.skeleton())
     self.assertIsNone(other.skeleton())
 
+  def test_set_skeleton(self) -> None:
+    """What 'setSkeleton' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QSkeletonMapping::setSkeleton(Qt3DCore::QAbstractS
+    #      keleton *skeleton)
+    skeleton = QSkeleton()
+    one.setSkeleton(skeleton)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    skeleton2 = QSkeleton()
+    other.setSkeleton(skeleton2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
   def test_made(self) -> None:
     """What a new QSkeletonMapping answers."""
     #  Qt3DAnimation::QSkeletonMapping::QSkeletonMapping(Qt3DCore::QNode
@@ -61,3 +75,13 @@ class TestQSkeletonMapping(CharonTest):
     parent2 = QNode()
     made = QSkeletonMapping(parent2)
     made = QSkeletonMapping()
+
+  def test_skeleton_changed(self) -> None:
+    """What 'skeletonChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QSkeletonMapping::skeletonChanged(Qt3DCore::QAbstr
+    #      actSkeleton *skeleton)
+    skeleton = QSkeleton()
+    self.assertEmits(one.skeletonChanged, (skeleton,), (skeleton,))
+    skeleton2 = QSkeleton()
+    self.assertEmits(other.skeletonChanged, (skeleton2,), (skeleton2,))

@@ -358,9 +358,13 @@ public:
       int cuteHandled = 0;
       CuteQGraphicsItemGroupCall0 cuteCall = reinterpret_cast<CuteQGraphicsItemGroupCall0>(taken[0]);
       const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled && cuteGiven)
-        return cuteBounds(
-            this, *cuteGiven, QGraphicsItemGroup::boundingRect());
+      if (cuteHandled && cuteGiven) {
+        //  A copy: what Qt asks below may be the program's as well, and its
+        //  answer takes the place of this one. By hand on 2026-12-26 (the
+        //  ledger's P334).
+        const QRectF cuteOne = *cuteGiven;
+        return cuteBounds(this, cuteOne, QGraphicsItemGroup::boundingRect());
+      }
     }
     return QGraphicsItemGroup::boundingRect();
   }

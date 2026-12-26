@@ -88,6 +88,17 @@ class TestQt3DQuickWindow(CharonTest):
         other.cameraAspectRatioMode(),
         Qt3DQuickWindow.CameraAspectRatioMode.UserAspectRatio)
 
+  def test_made(self) -> None:
+    """What a new Qt3DQuickWindow answers."""
+    #  Qt3DExtras::Quick::Qt3DQuickWindow::Qt3DQuickWindow(QWindow *parent)
+    parent = Qt3DQuickWindow()
+    made = Qt3DQuickWindow(parent)
+    self.assertAnswer(made.isTopLevel(), False)
+    parent2 = Qt3DQuickWindow()
+    made = Qt3DQuickWindow(parent2)
+    self.assertAnswer(made.isTopLevel(), False)
+    made = Qt3DQuickWindow()
+
   def test_register_aspect(self) -> None:
     """What 'registerAspect' answers."""
     one, other = self.one, self.other

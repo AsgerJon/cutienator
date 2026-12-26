@@ -8,8 +8,9 @@ TestQSlider asks each function of QSlider what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QPointF, QRect, QSize, Qt
-from cutienator.QtGui import QMouseEvent
-from cutienator.QtWidgets import QApplication, QSizePolicy, QSlider, QWidget
+from cutienator.QtGui import QMouseEvent, QPaintEvent
+from cutienator.QtWidgets import QApplication, QSizePolicy, QSlider
+from cutienator.QtWidgets import QStyleOptionSlider, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -171,6 +172,15 @@ class TestQSlider(CharonTest):
     event = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(event), True)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QSlider::paintEvent(QPaintEvent *ev)
+    ev = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(ev)
+    ev = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(ev)
+
   def test_mouse_press_event(self) -> None:
     """What 'mousePressEvent' answers."""
     one, other = self.one, self.other
@@ -233,3 +243,12 @@ class TestQSlider(CharonTest):
         Qt.MouseButton.NoButton,
         Qt.KeyboardModifier.ShiftModifier)
     other.mouseMoveEvent(ev)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QSlider::initStyleOption(QStyleOptionSlider *option) const
+    option = QStyleOptionSlider()
+    one.initStyleOption(option)
+    option = QStyleOptionSlider()
+    other.initStyleOption(option)

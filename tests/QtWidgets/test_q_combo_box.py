@@ -10,12 +10,14 @@ from __future__ import annotations
 from cutienator.QtCore import QEvent, QModelIndex, QPoint, QPointF, QRect
 from cutienator.QtCore import QSize, QStringList, QStringListModel, QVariant
 from cutienator.QtCore import Qt
-from cutienator.QtGui import QFocusEvent, QHideEvent, QIcon, QIntValidator
-from cutienator.QtGui import QKeyEvent, QMouseEvent, QResizeEvent, QShowEvent
-from cutienator.QtGui import QStandardItemModel, QWheelEvent
+from cutienator.QtGui import QContextMenuEvent, QFocusEvent, QHideEvent
+from cutienator.QtGui import QIcon, QInputMethodEvent, QIntValidator
+from cutienator.QtGui import QKeyEvent, QMouseEvent, QPaintEvent
+from cutienator.QtGui import QResizeEvent, QShowEvent, QStandardItemModel
+from cutienator.QtGui import QWheelEvent
 from cutienator.QtWidgets import QApplication, QComboBox, QCompleter
-from cutienator.QtWidgets import QLineEdit, QListView, QStyledItemDelegate
-from cutienator.QtWidgets import QWidget
+from cutienator.QtWidgets import QLineEdit, QListView, QStyleOptionComboBox
+from cutienator.QtWidgets import QStyledItemDelegate, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -802,6 +804,17 @@ class TestQComboBox(CharonTest):
     e = QResizeEvent(QSize(25, 15), QSize(40, 30))
     other.resizeEvent(e)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QComboBox::paintEvent(QPaintEvent *e)
+    e = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(e)
+    self.assertEqual(len(one.children()), 2)
+    e = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(e)
+    self.assertEqual(len(other.children()), 2)
+
   def test_show_event(self) -> None:
     """What 'showEvent' answers."""
     one, other = self.one, self.other
@@ -913,3 +926,32 @@ class TestQComboBox(CharonTest):
         False)
     other.wheelEvent(e)
     self.assertEqual(len(other.children()), 2)
+
+  def test_context_menu_event(self) -> None:
+    """What 'contextMenuEvent' answers."""
+    one, other = self.one, self.other
+    #  void QComboBox::contextMenuEvent(QContextMenuEvent *e)
+    e = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    one.contextMenuEvent(e)
+    e = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    other.contextMenuEvent(e)
+
+  def test_input_method_event(self) -> None:
+    """What 'inputMethodEvent' answers."""
+    one, other = self.one, self.other
+    #  void QComboBox::inputMethodEvent(QInputMethodEvent *a0)
+    a0 = QInputMethodEvent()
+    one.inputMethodEvent(a0)
+    a0 = QInputMethodEvent()
+    other.inputMethodEvent(a0)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QComboBox::initStyleOption(QStyleOptionComboBox *option) const
+    option = QStyleOptionComboBox()
+    one.initStyleOption(option)
+    option = QStyleOptionComboBox()
+    other.initStyleOption(option)

@@ -35,7 +35,6 @@ QtCore/_q_shared_memory.py | * | it works on what programs share
 QtCore/_q_system_semaphore.py | * | it works on what programs share
 QtCore/_q_translator.py | * | it works on files
 QtCore/_q_meta_object.py | bool QMetaObject::checkConnectArgs(const char *signal, const char *method) | Qt reads behind a text with no brackets, which is refused
-QtCore/_q_meta_object.py | objects | one a program makes holds no class, which each function says
 QtCore/_q_message_authentication_code.py | readings | to read the result ends the code
 QtGui/_q_polygon.py | other.putPoints(3, 5, one, 7) | Qt reads points the other polygon has not
 QtGui/_q_region.py | void QRegion::setRects(const QRect *rect, int num) | Qt reads a row of them, and one is one
@@ -487,3 +486,21 @@ QtCore/_q_deadline_timer.py | qint64 QDeadlineTimer::deadlineNSecs() const | the
 QtCore/_q_deadline_timer.py | std::chrono::nanoseconds QDeadlineTimer::remainingTimeAsDuration() const | the time goes on
 QtCore/_q_cbor_map.py | QCborMap QCborMap::fromVariantHash(const QVariantHash &hash) | its order is one of chance
 QtQml/_q_qml_engine.py | QStringList QQmlEngine::importPathList() const | it tells of the machine
+QtGui/_q_platform_pixmap.py | void QPlatformPixmap::setMask(const QBitmap &mask) | Python refuses a mask of another size, which Qt reads past its end
+QtGui/_q_platform_screen.py | QPlatformCursor *QPlatformScreen::cursor() const | C++ itself has no name for the class of it, which is a QPlatformCursor
+Qt3DRender/_q_render_capture_reply.py | int Qt3DRender::QRenderCaptureReply::captureId() const | it counts the captures of the whole program
+QtCore/_q_operating_system_version_base.py | OSType QOperatingSystemVersionBase::type() const | a class built on it has a member of the same name, of an enumerating class of its own
+QtDataVisualization/_q_abstract3_d_input_handler.py | void QAbstract3DInputHandler::mouseMoveEvent(QMouseEvent *event, const QPoint &mousePos) | Python refuses it on a handler with no scene, which Qt reads without a look
+QtGui/_q_abstract_text_document_layout.py | void QAbstractTextDocumentLayout::registerHandler(int objectType, QObject *component) | Python refuses a component that is no QTextObjectInterface
+QtGui/_q_paint_engine.py | void QPaintEngine::drawPoints(const QPointF *points, int pointCount) | Python refuses a count that is more than what was handed over
+QtGui/_q_paint_engine.py | void QPaintEngine::drawPoints(const QPoint *points, int pointCount) | Python refuses a count that is more than what was handed over
+QtQuick/_q_s_g_geometry.py | void QSGGeometry::setIndexCount(int count) | Python refuses more than there is memory for
+QtQuick/_q_s_g_geometry.py | void QSGGeometry::setVertexCount(int count) | Python refuses more than there is memory for
+QtVirtualKeyboard/_q_virtual_keyboard_dictionary_manager.py | QVirtualKeyboardDictionary *QVirtualKeyboardDictionaryManager::createDictionary(const QString &name) | it changes what the whole program shares
+QtHttpServer/_q_http_server_router.py | const QHash<QMetaType, QString> &QHttpServerRouter::converters() const | a QMetaType is no key of a dictionary: '__hash__' is deferred
+QtHttpServer/_q_http_server_router.py | void QHttpServerRouter::addConverter(QMetaType metaType, QAnyStringView regexp) | a QMetaType is no key of a dictionary: '__hash__' is deferred
+QtWidgets/_q_tree_view.py | void QTreeView::drawRow(QPainter *painter, const QStyleOptionViewItem &options, const QModelIndex &index) const | Python refuses it on a view that shows no rows
+QtGui/_q_paint_engine.py | bool QPaintEngine::begin(QPaintDevice *pdev) | Python refuses a device that is not the one of the engine
+QtGui/_q_abstract_text_document_layout.py | void QAbstractTextDocumentLayout::resizeInlineObject(QTextInlineObject item, int posInDocument, const QTextFormat &format) | Python refuses one that stands for no object in a line
+QtGui/_q_abstract_text_document_layout.py | void QAbstractTextDocumentLayout::drawInlineObject(QPainter *painter, const QRectF &rect, QTextInlineObject object, int posInDocument, const QTextFormat &format) | Python refuses one that stands for no object in a line
+QtCore/_q_meta_object.py | QMetaObject::QMetaObject() | one a program makes holds no class, which each function says

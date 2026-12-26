@@ -8,14 +8,17 @@ TestQWidget asks each function of QWidget what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QByteArray, QEvent, QList, QLocale, QMargins
-from cutienator.QtCore import QObject, QPoint, QPointF, QRect, QSize, QSizeF
-from cutienator.QtCore import QVariant, Qt
-from cutienator.QtGui import QAction, QBitmap, QCloseEvent, QColor, QCursor
-from cutienator.QtGui import QEnterEvent, QFocusEvent, QFont, QFontInfo
-from cutienator.QtGui import QFontMetrics, QHideEvent, QIcon, QKeyEvent
-from cutienator.QtGui import QKeySequence, QMouseEvent, QMoveEvent, QPalette
-from cutienator.QtGui import QPicture, QPixmap, QRegion, QResizeEvent
-from cutienator.QtGui import QScreen, QShowEvent, QWheelEvent
+from cutienator.QtCore import QMimeData, QObject, QPoint, QPointF, QRect
+from cutienator.QtCore import QSize, QSizeF, QVariant, Qt
+from cutienator.QtGui import QAction, QActionEvent, QBitmap, QCloseEvent
+from cutienator.QtGui import QColor, QContextMenuEvent, QCursor
+from cutienator.QtGui import QDragEnterEvent, QDragLeaveEvent, QDragMoveEvent
+from cutienator.QtGui import QDropEvent, QEnterEvent, QFocusEvent, QFont
+from cutienator.QtGui import QFontInfo, QFontMetrics, QHideEvent, QIcon
+from cutienator.QtGui import QInputMethodEvent, QKeyEvent, QKeySequence
+from cutienator.QtGui import QMouseEvent, QMoveEvent, QPaintEvent, QPainter
+from cutienator.QtGui import QPalette, QPicture, QPixmap, QRegion
+from cutienator.QtGui import QResizeEvent, QScreen, QShowEvent, QWheelEvent
 from cutienator.QtWidgets import QApplication, QCommonStyle
 from cutienator.QtWidgets import QGraphicsBlurEffect, QHBoxLayout
 from cutienator.QtWidgets import QSizePolicy, QWidget
@@ -1894,6 +1897,26 @@ class TestQWidget(CharonTest):
     one.render(target4, QPoint(3, -4))
     target5 = QPicture()
     one.render(target5, QPoint(3, -4), QRegion(QRect(2, 3, 40, 30)))
+    #  void QWidget::render(QPainter *painter, const QPoint &targetOffset,
+    #      const QRegion &sourceRegion, RenderFlags renderFlags)
+    painter = QPainter(QPixmap(40, 30))
+    one.render(
+        painter,
+        QPoint(3, -4),
+        QRegion(QRect(2, 3, 40, 30)),
+        QWidget.RenderFlags.DrawWindowBackground)
+    painter2 = QPainter(QPixmap(40, 30))
+    other.render(
+        painter2,
+        QPoint(-7, 5),
+        QRegion(QRect(-5, 10, 25, 15)),
+        QWidget.RenderFlags.IgnoreMask)
+    painter3 = QPainter(QPixmap(40, 30))
+    one.render(painter3)
+    painter4 = QPainter(QPixmap(40, 30))
+    one.render(painter4, QPoint(3, -4))
+    painter5 = QPainter(QPixmap(40, 30))
+    one.render(painter5, QPoint(3, -4), QRegion(QRect(2, 3, 40, 30)))
 
   def test_grab(self) -> None:
     """What 'grab' answers."""
@@ -2744,6 +2767,15 @@ class TestQWidget(CharonTest):
     event = QEvent(QEvent.Type.Leave)
     other.leaveEvent(event)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QWidget::paintEvent(QPaintEvent *event)
+    event = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(event)
+    event = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(event)
+
   def test_move_event(self) -> None:
     """What 'moveEvent' answers."""
     one, other = self.one, self.other
@@ -2771,6 +2803,92 @@ class TestQWidget(CharonTest):
     event = QCloseEvent()
     other.closeEvent(event)
 
+  def test_context_menu_event(self) -> None:
+    """What 'contextMenuEvent' answers."""
+    one, other = self.one, self.other
+    #  void QWidget::contextMenuEvent(QContextMenuEvent *event)
+    event = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    one.contextMenuEvent(event)
+    event = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    other.contextMenuEvent(event)
+
+  def test_action_event(self) -> None:
+    """What 'actionEvent' answers."""
+    one, other = self.one, self.other
+    #  void QWidget::actionEvent(QActionEvent *event)
+    event = QActionEvent(QEvent.Type.ActionAdded.value, QAction('a'))
+    one.actionEvent(event)
+    event = QActionEvent(QEvent.Type.ActionAdded.value, QAction('a'))
+    other.actionEvent(event)
+
+  def test_drag_enter_event(self) -> None:
+    """What 'dragEnterEvent' answers."""
+    one, other = self.one, self.other
+    #  void QWidget::dragEnterEvent(QDragEnterEvent *event)
+    event = QDragEnterEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dragEnterEvent(event)
+    event = QDragEnterEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dragEnterEvent(event)
+
+  def test_drag_move_event(self) -> None:
+    """What 'dragMoveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QWidget::dragMoveEvent(QDragMoveEvent *event)
+    event = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dragMoveEvent(event)
+    event = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dragMoveEvent(event)
+
+  def test_drag_leave_event(self) -> None:
+    """What 'dragLeaveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QWidget::dragLeaveEvent(QDragLeaveEvent *event)
+    event = QDragLeaveEvent()
+    one.dragLeaveEvent(event)
+    event = QDragLeaveEvent()
+    other.dragLeaveEvent(event)
+
+  def test_drop_event(self) -> None:
+    """What 'dropEvent' answers."""
+    one, other = self.one, self.other
+    #  void QWidget::dropEvent(QDropEvent *event)
+    event = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dropEvent(event)
+    event = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dropEvent(event)
+
   def test_show_event(self) -> None:
     """What 'showEvent' answers."""
     one, other = self.one, self.other
@@ -2797,6 +2915,24 @@ class TestQWidget(CharonTest):
     one.changeEvent(a0)
     a0 = QEvent(QEvent.Type.Leave)
     other.changeEvent(a0)
+
+  def test_init_painter(self) -> None:
+    """What 'initPainter' answers."""
+    one, other = self.one, self.other
+    #  void QWidget::initPainter(QPainter *painter) const
+    painter = QPainter(QPixmap(40, 30))
+    one.initPainter(painter)
+    painter2 = QPainter(QPixmap(40, 30))
+    other.initPainter(painter2)
+
+  def test_input_method_event(self) -> None:
+    """What 'inputMethodEvent' answers."""
+    one, other = self.one, self.other
+    #  void QWidget::inputMethodEvent(QInputMethodEvent *a0)
+    a0 = QInputMethodEvent()
+    one.inputMethodEvent(a0)
+    a0 = QInputMethodEvent()
+    other.inputMethodEvent(a0)
 
   def test_update_micro_focus(self) -> None:
     """What 'updateMicroFocus' answers."""

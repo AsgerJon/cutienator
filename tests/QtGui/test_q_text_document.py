@@ -7,12 +7,12 @@ TestQTextDocument asks each function of QTextDocument what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QChar, QObject, QRegularExpression, QSizeF
-from cutienator.QtCore import QUrl, QVariant, Qt
+from cutienator.QtCore import QChar, QObject, QRectF, QRegularExpression
+from cutienator.QtCore import QSizeF, QUrl, QVariant, Qt
 from cutienator.QtGui import QAbstractTextDocumentLayout, QFont
-from cutienator.QtGui import QGuiApplication, QTextBlock, QTextCursor
-from cutienator.QtGui import QTextDocument, QTextFormat, QTextFrame
-from cutienator.QtGui import QTextOption
+from cutienator.QtGui import QGuiApplication, QPainter, QPixmap, QTextBlock
+from cutienator.QtGui import QTextCursor, QTextDocument, QTextFormat
+from cutienator.QtGui import QTextFrame, QTextOption
 
 from tests.charon_test import CharonTest
 
@@ -864,6 +864,22 @@ class TestQTextDocument(CharonTest):
     #  void QTextDocument::markContentsDirty(int from, int length)
     one.markContentsDirty(2, 3)
     other.markContentsDirty(3, 5)
+
+  def test_draw_contents(self) -> None:
+    """What 'drawContents' answers."""
+    one, other = self.one, self.other
+    #  void QTextDocument::drawContents(QPainter *painter, const QRectF
+    #      &rect)
+    painter = QPainter(QPixmap(40, 30))
+    one.drawContents(painter, QRectF(1.5, 2.0, 40.0, 30.5))
+    self.assertEqual(len(one.allFormats()), 3)
+    self.assertEqual(len(one.children()), 2)
+    painter2 = QPainter(QPixmap(40, 30))
+    other.drawContents(painter2, QRectF(-5.25, 10.0, 25.0, 15.0))
+    self.assertEqual(len(other.allFormats()), 3)
+    self.assertEqual(len(other.children()), 2)
+    painter3 = QPainter(QPixmap(40, 30))
+    one.drawContents(painter3)
 
   def test_adjust_size(self) -> None:
     """What 'adjustSize' answers."""

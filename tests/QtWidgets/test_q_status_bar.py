@@ -8,7 +8,7 @@ TestQStatusBar asks each function of QStatusBar what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QRect, QSize, Qt
-from cutienator.QtGui import QRegion, QResizeEvent, QShowEvent
+from cutienator.QtGui import QPaintEvent, QRegion, QResizeEvent, QShowEvent
 from cutienator.QtWidgets import QApplication, QStatusBar, QWidget
 
 from tests.charon_test import CharonTest
@@ -241,6 +241,15 @@ class TestQStatusBar(CharonTest):
     other.showEvent(a0)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QStatusBar::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)
 
   def test_resize_event(self) -> None:
     """What 'resizeEvent' answers."""

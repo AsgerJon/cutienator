@@ -145,6 +145,9 @@ class TestFileExpert:
     name, code = about['class'], '\n'.join(body)
     setup = ['  def setUp(self) -> None:',
              '    """The objects the calls are made on."""']
+    for word, text in about['holders'].items():
+      setup.extend(LineExpert.breakLine(
+          '%s = self.%s = %s' % (word, word, text), 4))
     for word, text in about['objects'].items():
       setup.extend(LineExpert.breakLine('self.%s = %s' % (word, text), 4))
     if not about['objects']:

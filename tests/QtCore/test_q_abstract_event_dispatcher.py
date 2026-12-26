@@ -16,6 +16,10 @@ from tests.charon_test import CharonTest
 class TestQAbstractEventDispatcher(CharonTest):
   """The functions of QAbstractEventDispatcher."""
 
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QAbstractEventDispatcher.instance()
+    self.other = QAbstractEventDispatcher.instance()
 
   def test_tr(self) -> None:
     """What 'tr' answers."""

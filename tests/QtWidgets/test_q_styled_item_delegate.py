@@ -8,9 +8,11 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QLocale, QModelIndex, QObject
+from cutienator.QtCore import QEvent, QLocale, QModelIndex, QObject, QSize
 from cutienator.QtCore import QStringList, QStringListModel, QVariant
-from cutienator.QtWidgets import QApplication, QStyledItemDelegate, QWidget
+from cutienator.QtGui import QPainter, QPixmap
+from cutienator.QtWidgets import QApplication, QStyleOptionViewItem
+from cutienator.QtWidgets import QStyledItemDelegate, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -42,6 +44,28 @@ class TestQStyledItemDelegate(CharonTest):
     #  const QMetaObject *QStyledItemDelegate::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_size_hint(self) -> None:
+    """What 'sizeHint' answers."""
+    one, other = self.one, self.other
+    #  QSize QStyledItemDelegate::sizeHint(const QStyleOptionViewItem
+    #      &option, const QModelIndex &index) const
+    self.assertAnswer(
+        one.sizeHint(QStyleOptionViewItem(), QModelIndex()), QSize(0, 12))
+    self.assertAnswer(
+        other.sizeHint(QStyleOptionViewItem(), QModelIndex()), QSize(0, 12))
+
+  def test_create_editor(self) -> None:
+    """What 'createEditor' answers."""
+    one, other = self.one, self.other
+    #  QWidget *QStyledItemDelegate::createEditor(QWidget *parent, const
+    #      QStyleOptionViewItem &option, const QModelIndex &index) const
+    parent = QWidget()
+    self.assertIsNone(
+        one.createEditor(parent, QStyleOptionViewItem(), QModelIndex()))
+    parent2 = QWidget()
+    self.assertIsNone(
+        other.createEditor(parent2, QStyleOptionViewItem(), QModelIndex()))
 
   def test_item_editor_factory(self) -> None:
     """What 'itemEditorFactory' answers."""
@@ -97,6 +121,37 @@ class TestQStyledItemDelegate(CharonTest):
     made = QStyledItemDelegate(parent2)
     made = QStyledItemDelegate()
 
+  def test_paint(self) -> None:
+    """What 'paint' answers."""
+    one, other = self.one, self.other
+    #  void QStyledItemDelegate::paint(QPainter *painter, const
+    #      QStyleOptionViewItem &option, const QModelIndex &index) const
+    painter = QPainter(QPixmap(40, 30))
+    one.paint(painter, QStyleOptionViewItem(), QModelIndex())
+    painter2 = QPainter(QPixmap(40, 30))
+    other.paint(painter2, QStyleOptionViewItem(), QModelIndex())
+
+  def test_update_editor_geometry(self) -> None:
+    """What 'updateEditorGeometry' answers."""
+    one, other = self.one, self.other
+    #  void QStyledItemDelegate::updateEditorGeometry(QWidget *editor, const
+    #      QStyleOptionViewItem &option, const QModelIndex &index) const
+    editor = QWidget()
+    one.updateEditorGeometry(editor, QStyleOptionViewItem(), QModelIndex())
+    editor2 = QWidget()
+    other.updateEditorGeometry(
+        editor2, QStyleOptionViewItem(), QModelIndex())
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QStyledItemDelegate::initStyleOption(QStyleOptionViewItem
+    #      *option, const QModelIndex &index) const
+    option = QStyleOptionViewItem()
+    one.initStyleOption(option, QModelIndex())
+    option = QStyleOptionViewItem()
+    other.initStyleOption(option, QModelIndex())
+
   def test_event_filter(self) -> None:
     """What 'eventFilter' answers."""
     one, other = self.one, self.other
@@ -113,3 +168,33 @@ class TestQStyledItemDelegate(CharonTest):
     object4 = QObject()
     event = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.eventFilter(object4, event), False)
+
+  def test_editor_event(self) -> None:
+    """What 'editorEvent' answers."""
+    one, other = self.one, self.other
+    #  bool QStyledItemDelegate::editorEvent(QEvent *event,
+    #      QAbstractItemModel *model, const QStyleOptionViewItem &option,
+    #      const QModelIndex &index)
+    event = QEvent(QEvent.Type.EnabledChange)
+    model = QStringListModel(QStringList(['a', 'bc', 'def']))
+    self.assertAnswer(
+        one.editorEvent(event, model, QStyleOptionViewItem(), QModelIndex()),
+        False)
+    event = QEvent(QEvent.Type.Leave)
+    model2 = QStringListModel(QStringList(['x', 'gh']))
+    self.assertAnswer(
+        other.editorEvent(
+            event, model2, QStyleOptionViewItem(), QModelIndex()),
+        False)
+    event = QEvent(QEvent.Type.EnabledChange)
+    model3 = QStringListModel(QStringList(['a', 'bc', 'def']))
+    self.assertAnswer(
+        one.editorEvent(
+            event, model3, QStyleOptionViewItem(), QModelIndex()),
+        False)
+    event = QEvent(QEvent.Type.Leave)
+    model4 = QStringListModel(QStringList(['x', 'gh']))
+    self.assertAnswer(
+        other.editorEvent(
+            event, model4, QStyleOptionViewItem(), QModelIndex()),
+        False)

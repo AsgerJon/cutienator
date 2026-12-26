@@ -9,13 +9,15 @@ in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QItemSelection, QItemSelectionModel
-from cutienator.QtCore import QList, QModelIndex, QObject, QPoint, QPointF
-from cutienator.QtCore import QRect, QSize, QStringList, QStringListModel
-from cutienator.QtCore import QTimerEvent, QVariant, Qt
-from cutienator.QtGui import QFocusEvent, QKeyEvent, QMouseEvent, QRegion
-from cutienator.QtGui import QResizeEvent
+from cutienator.QtCore import QList, QMimeData, QModelIndex, QObject, QPoint
+from cutienator.QtCore import QPointF, QRect, QSize, QStringList
+from cutienator.QtCore import QStringListModel, QTimerEvent, QVariant, Qt
+from cutienator.QtGui import QDragEnterEvent, QDragLeaveEvent, QDragMoveEvent
+from cutienator.QtGui import QDropEvent, QFocusEvent, QInputMethodEvent
+from cutienator.QtGui import QKeyEvent, QMouseEvent, QRegion, QResizeEvent
 from cutienator.QtWidgets import QAbstractItemDelegate, QAbstractItemView
-from cutienator.QtWidgets import QApplication, QListView, QStyledItemDelegate
+from cutienator.QtWidgets import QApplication, QListView
+from cutienator.QtWidgets import QStyleOptionViewItem, QStyledItemDelegate
 from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
@@ -1017,6 +1019,16 @@ class TestQAbstractItemView(CharonTest):
     one.startDrag(Qt.DropActions.CopyAction)
     other.startDrag(Qt.DropActions.TargetMoveAction)
 
+  def test_init_view_item_option(self) -> None:
+    """What 'initViewItemOption' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemView::initViewItemOption(QStyleOptionViewItem
+    #      *option) const
+    option = QStyleOptionViewItem()
+    one.initViewItemOption(option)
+    option = QStyleOptionViewItem()
+    other.initViewItemOption(option)
+
   def test_schedule_delayed_items_layout(self) -> None:
     """What 'scheduleDelayedItemsLayout' answers."""
     one, other = self.one, self.other
@@ -1178,6 +1190,72 @@ class TestQAbstractItemView(CharonTest):
         Qt.KeyboardModifier.ShiftModifier)
     other.mouseDoubleClickEvent(event)
 
+  def test_drag_enter_event(self) -> None:
+    """What 'dragEnterEvent' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemView::dragEnterEvent(QDragEnterEvent *event)
+    event = QDragEnterEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dragEnterEvent(event)
+    event = QDragEnterEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dragEnterEvent(event)
+
+  def test_drag_move_event(self) -> None:
+    """What 'dragMoveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemView::dragMoveEvent(QDragMoveEvent *event)
+    event = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dragMoveEvent(event)
+    event = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dragMoveEvent(event)
+
+  def test_drag_leave_event(self) -> None:
+    """What 'dragLeaveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemView::dragLeaveEvent(QDragLeaveEvent *event)
+    event = QDragLeaveEvent()
+    one.dragLeaveEvent(event)
+    event = QDragLeaveEvent()
+    other.dragLeaveEvent(event)
+
+  def test_drop_event(self) -> None:
+    """What 'dropEvent' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemView::dropEvent(QDropEvent *event)
+    event = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dropEvent(event)
+    event = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dropEvent(event)
+
   def test_focus_in_event(self) -> None:
     """What 'focusInEvent' answers."""
     one, other = self.one, self.other
@@ -1224,6 +1302,15 @@ class TestQAbstractItemView(CharonTest):
     one.timerEvent(event)
     event = QTimerEvent(5)
     other.timerEvent(event)
+
+  def test_input_method_event(self) -> None:
+    """What 'inputMethodEvent' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemView::inputMethodEvent(QInputMethodEvent *event)
+    event = QInputMethodEvent()
+    one.inputMethodEvent(event)
+    event = QInputMethodEvent()
+    other.inputMethodEvent(event)
 
   def test_event_filter(self) -> None:
     """What 'eventFilter' answers."""

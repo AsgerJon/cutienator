@@ -29,6 +29,7 @@
 #include <Qt3DCore/qgeometryview.h>
 #include <Qt3DCore/qnode.h>
 #include <Qt3DCore/private/qnode_p.h>
+#include <memory>
 #include <utility>
 
 //  Hears for the tables of these files what a node says. It is no node
@@ -189,23 +190,30 @@ void ritual_cute_attribute_always(Qt3DCore::QAttribute *attribute) {
   known->insert(attribute);
   QObject::connect(attribute, &QNode::nodeDestroyed, cuteHearsNodes(),
                    [attribute] { known->remove(attribute); });
-  QPointer<Qt3DCore::QBuffer> had;
-  const auto look = [attribute, had](Qt3DCore::QBuffer *buffer) mutable {
-    if (had && had != buffer) {
-      if (dynamic_cast<CuteNoBuffer *>(had.data())) had->deleteLater();
-      else ritual_cute_let_part(attribute, had);
+  //  By hand on 2026-12-26 (the ledger's P333): what nobody is told of is
+  //  set with the signals blocked, and what draws is told alone.
+  const auto had = std::make_shared<QPointer<Qt3DCore::QBuffer>>();
+  const auto look = [attribute, had] {
+    //  What it has, whatever a program says as it emits the signal itself.
+    Qt3DCore::QBuffer *buffer = attribute->buffer();
+    if (*had && *had != buffer) {
+      if (dynamic_cast<CuteNoBuffer *>(had->data())) (*had)->deleteLater();
+      else ritual_cute_let_part(attribute, *had);
     }
-    had = buffer;
-    if (!buffer) attribute->setBuffer(new CuteNoBuffer(attribute));
-    else if (!dynamic_cast<CuteNoBuffer *>(buffer))
+    if (!buffer) {
+      buffer = new CuteNoBuffer(attribute);
+      const QSignalBlocker quiet(attribute);
+      attribute->setBuffer(buffer);
+      Qt3DCore::QNodePrivate::get(attribute)->update();
+    }
+    *had = buffer;
+    if (!dynamic_cast<CuteNoBuffer *>(buffer))
       ritual_cute_hold_part(attribute, buffer);
   };
   QObject::connect(
       attribute, &Qt3DCore::QAttribute::bufferChanged, cuteHearsNodes(),
       look);
-  const bool isBlocked = attribute->blockNotifications(true);
-  emit attribute->bufferChanged(attribute->buffer());
-  attribute->blockNotifications(isBlocked);
+  look();
 }
 
 //  The geometry of a view that has none.
@@ -221,17 +229,20 @@ void ritual_cute_view_always(Qt3DCore::QGeometryView *view) {
   known->insert(view);
   QObject::connect(view, &QNode::nodeDestroyed, cuteHearsNodes(),
                    [view] { known->remove(view); });
-  QPointer<Qt3DCore::QGeometry> none;
-  const auto look = [view, none](Qt3DCore::QGeometry *geometry) mutable {
-    if (none && none != geometry) none->deleteLater();
+  const auto none = std::make_shared<QPointer<Qt3DCore::QGeometry>>();
+  const auto look = [view, none] {
+    const Qt3DCore::QGeometry *geometry = view->geometry();
+    if (*none && *none != geometry) (*none)->deleteLater();
     if (geometry) return;
-    none = new CuteNoGeometry(view);
-    view->setGeometry(none);
+    *none = new CuteNoGeometry(view);
+    const QSignalBlocker quiet(view);
+    view->setGeometry(*none);
+    Qt3DCore::QNodePrivate::get(view)->update();
   };
   QObject::connect(
       view, &Qt3DCore::QGeometryView::geometryChanged, cuteHearsNodes(),
       look);
-  if (!view->geometry()) emit view->geometryChanged(nullptr);
+  look();
 }
 
 extern "C" Q_DECL_EXPORT

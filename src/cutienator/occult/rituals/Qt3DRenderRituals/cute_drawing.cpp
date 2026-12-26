@@ -212,16 +212,22 @@ void ritual_cute_frame_graph_always(
     Qt3DRender::QRenderSettings *settings, QWindow *window) {
   QPointer<CuteDrawsNothing> nothing;
   const auto way = std::make_shared<CuteWayUp>(CuteWayUp{settings, {}});
-  const auto fill = [settings, window, nothing, way](
-      Qt3DRender::QFrameGraphNode *node) mutable {
-    if (node) {
-      cutePutUnderSurface(node, window);
-      cuteBringIntoScene(settings);
-      cuteWatchWayUp(way);
-      return;
+  const auto fill = [settings, window, nothing, way]() mutable {
+    //  What they have, whatever a program says as it emits the signal
+    //  itself.
+    Qt3DRender::QFrameGraphNode *node = settings->activeFrameGraph();
+    if (!node) {
+      if (!nothing) nothing = new CuteDrawsNothing(settings);
+      node = nothing;
+      //  A program that heard of changes was handed that one. By hand on
+      //  2026-12-26 (the ledger's P333).
+      const QSignalBlocker quiet(settings);
+      settings->setActiveFrameGraph(node);
+      Qt3DCore::QNodePrivate::get(settings)->update();
     }
-    if (!nothing) nothing = new CuteDrawsNothing(settings);
-    settings->setActiveFrameGraph(nothing);
+    cutePutUnderSurface(node, window);
+    cuteBringIntoScene(settings);
+    cuteWatchWayUp(way);
   };
   QObject::connect(
       settings, &Qt3DRender::QRenderSettings::activeFrameGraphChanged,

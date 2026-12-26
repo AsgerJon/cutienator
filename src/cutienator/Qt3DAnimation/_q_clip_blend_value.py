@@ -4,7 +4,9 @@ Qt3DAnimation::QClipBlendValue binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DAnimation/qclipblendvalue.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DAnimation/qclipblendvalue.h, Qt 6.12.0. Changes made here are lost,
+#  save the order of the two '__init__', by hand on 2026-12-26, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -241,33 +243,8 @@ class QClipBlendValue(Qt3DAnimation.QAbstractClipBlendNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  @overload(Qt3DCore.QNode)
-  @overload(NoneType)
-  def __init__(self, parent: Optional[Qt3DCore.QNode] = None) -> None:
-    """
-    Calls Qt's
-    'Qt3DAnimation::QClipBlendValue::QClipBlendValue(Qt3DCore::QNode
-    *parent)' at once: Qt watches the object from then on.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qclipblendvalue.html#QClipBlendValue
-
-    Parameters
-    ----------
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DAnimation::QClipBlendValue::QClipBlendValue(Qt3DCore::QNode
-    #      *parent)
-    self._noteCreation(QClipBlendValue, lambda: Rituals.callFrom(
-        'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation15QClipBlendValueC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
-
+  #  Before the form for a parent alone: a clip is a node too, and C++ takes
+  #  the closer of the two. By hand on 2026-12-26 (the ledger's P332).
   @overload(WAIT['Qt3DAnimation.QAbstractAnimationClip'])
   @overload(WAIT['Qt3DAnimation.QAbstractAnimationClip'], Qt3DCore.QNode)
   @overload(WAIT['Qt3DAnimation.QAbstractAnimationClip'], NoneType)
@@ -305,6 +282,33 @@ class QClipBlendValue(Qt3DAnimation.QAbstractClipBlendNode):
         'ritual_ZN13Qt3DAnimation15QClipBlendValueC1EPNS_22QAbstractAnimati'
         'onClipEPN8Qt3DCore5QNodeE',
         self._addressOf(clip), self._addressOf(parent),
+    ))
+
+  @overload()
+  @overload(Qt3DCore.QNode)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[Qt3DCore.QNode] = None) -> None:
+    """
+    Calls Qt's
+    'Qt3DAnimation::QClipBlendValue::QClipBlendValue(Qt3DCore::QNode
+    *parent)' at once: Qt watches the object from then on.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qclipblendvalue.html#QClipBlendValue
+
+    Parameters
+    ----------
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DAnimation::QClipBlendValue::QClipBlendValue(Qt3DCore::QNode
+    #      *parent)
+    self._noteCreation(QClipBlendValue, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation15QClipBlendValueC1EPN8Qt3DCore5QNodeE',
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

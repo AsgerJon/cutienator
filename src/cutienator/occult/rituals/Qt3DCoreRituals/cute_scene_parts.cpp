@@ -7,6 +7,10 @@
 //    component that goes before that takes itself off the list, but only
 //    where it is in the scene itself; one whose parent is outside of it is
 //    read after it went.
+//
+//  Changed by hand on 2026-12-26 (the ledger's P333): what nobody is told of
+//  is set with the signals blocked, and what draws is told alone. A program
+//  that heard of changes was handed the joint and the skeleton of none.
 #include <QtCore/qobject.h>
 #include <QtCore/qpointer.h>
 #include <Qt3DCore/qabstractskeleton.h>
@@ -17,6 +21,7 @@
 #include <Qt3DCore/qskeleton.h>
 #include <Qt3DCore/private/qchangearbiter_p.h>
 #include <Qt3DCore/private/qnode_p.h>
+#include <memory>
 
 //  See cute_held_parts.cpp.
 QObject *cuteHearsNodes();
@@ -38,42 +43,48 @@ public:
 
 extern "C" Q_DECL_EXPORT
 void ritual_cute_skeleton_always(Qt3DCore::QSkeleton *skeleton) {
-  QPointer<CuteNoJoint> none;
-  const auto fill = [skeleton, none](Qt3DCore::QJoint *joint) mutable {
+  const auto none = std::make_shared<QPointer<CuteNoJoint>>();
+  const auto fill = [skeleton, none] {
     //  Qt reads the root joint once, as the skeleton comes into a scene. One
     //  put there later is a joint of no skeleton to it.
     if (Qt3DCore::QNodePrivate::get(skeleton)->m_hasBackendNode) return;
+    //  What it has, whatever a program says as it emits the signal itself.
+    const Qt3DCore::QJoint *joint = skeleton->rootJoint();
     if (!joint) {
-      none = new CuteNoJoint(skeleton);
-      skeleton->setRootJoint(none);
-    } else if (none && none != joint) {
+      *none = new CuteNoJoint(skeleton);
+      const QSignalBlocker quiet(skeleton);
+      skeleton->setRootJoint(*none);
+      Qt3DCore::QNodePrivate::get(skeleton)->update();
+    } else if (*none && *none != joint) {
       //  Qt reads the skeleton of every joint of a scene, which one that is
       //  the root of none has not.
-      delete none.data();
+      delete none->data();
     }
   };
   QObject::connect(
       skeleton, &Qt3DCore::QSkeleton::rootJointChanged, cuteHearsNodes(),
       fill);
-  if (!skeleton->rootJoint()) emit skeleton->rootJointChanged(nullptr);
+  fill();
 }
 
 extern "C" Q_DECL_EXPORT
 void ritual_cute_armature_always(Qt3DCore::QArmature *armature) {
-  QPointer<CuteNoSkeleton> none;
-  const auto fill = [armature, none](
-      Qt3DCore::QAbstractSkeleton *skeleton) mutable {
+  const auto none = std::make_shared<QPointer<CuteNoSkeleton>>();
+  const auto fill = [armature, none] {
+    const Qt3DCore::QAbstractSkeleton *skeleton = armature->skeleton();
     if (!skeleton) {
-      none = new CuteNoSkeleton(armature);
-      armature->setSkeleton(none);
-    } else if (none && none != skeleton) {
-      delete none.data();
+      *none = new CuteNoSkeleton(armature);
+      const QSignalBlocker quiet(armature);
+      armature->setSkeleton(*none);
+      Qt3DCore::QNodePrivate::get(armature)->update();
+    } else if (*none && *none != skeleton) {
+      delete none->data();
     }
   };
   QObject::connect(
       armature, &Qt3DCore::QArmature::skeletonChanged, cuteHearsNodes(),
       fill);
-  if (!armature->skeleton()) emit armature->skeletonChanged(nullptr);
+  fill();
 }
 
 //  Whether a part of a scene was read by the engine that draws it.

@@ -234,6 +234,10 @@ class QSkeleton(Qt3DCore.QAbstractSkeleton):
       skeleton comes into a scene, and this one is in a scene that was drawn:
       make another QSkeleton, and give it the joint first."""
       raise RuntimeError(' '.join(infoSpec.split()))
+    #  One that has none has none already, and tells of no change; what it
+    #  has instead is ours. By hand on 2026-12-26 (the ledger's P333).
+    if rootJoint is None and QSkeleton.rootJoint(self) is None:
+      return
     #  void Qt3DCore::QSkeleton::setRootJoint(Qt3DCore::QJoint *rootJoint)
     self.uglySide.call(
         'ritual_ZN8Qt3DCore9QSkeleton12setRootJointEPNS_6QJointE',

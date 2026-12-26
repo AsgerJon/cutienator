@@ -9,6 +9,7 @@ C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QPoint, QRectF, Qt
+from cutienator.QtGui import QPainter, QPixmap
 from cutienator.QtWidgets import QApplication, QGraphicsBlurEffect
 from cutienator.QtWidgets import QGraphicsEffect
 
@@ -139,6 +140,15 @@ class TestQGraphicsEffect(CharonTest):
     self.assertEmits(one.enabledChanged, (True,), (True,))
     self.assertEmits(other.enabledChanged, (False,), (False,))
 
+  def test_draw(self) -> None:
+    """What 'draw' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsEffect::draw(QPainter *painter)
+    painter = QPainter(QPixmap(40, 30))
+    one.draw(painter)
+    painter2 = QPainter(QPixmap(40, 30))
+    other.draw(painter2)
+
   def test_source_changed(self) -> None:
     """What 'sourceChanged' answers."""
     one, other = self.one, self.other
@@ -152,3 +162,12 @@ class TestQGraphicsEffect(CharonTest):
     #  void QGraphicsEffect::updateBoundingRect()
     one.updateBoundingRect()
     other.updateBoundingRect()
+
+  def test_draw_source(self) -> None:
+    """What 'drawSource' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsEffect::drawSource(QPainter *painter)
+    painter = QPainter(QPixmap(40, 30))
+    one.drawSource(painter)
+    painter2 = QPainter(QPixmap(40, 30))
+    other.drawSource(painter2)

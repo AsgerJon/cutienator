@@ -7,10 +7,13 @@ TestQGraphicsView asks each function of QGraphicsView what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QList, QPoint, QPointF, QRect, QRectF
-from cutienator.QtCore import QSize, QVariant, Qt
-from cutienator.QtGui import QBrush, QColor, QFocusEvent, QKeyEvent
-from cutienator.QtGui import QMouseEvent, QPainterPath, QPolygon, QPolygonF
+from cutienator.QtCore import QEvent, QList, QMimeData, QPoint, QPointF
+from cutienator.QtCore import QRect, QRectF, QSize, QVariant, Qt
+from cutienator.QtGui import QBrush, QColor, QContextMenuEvent
+from cutienator.QtGui import QDragEnterEvent, QDragLeaveEvent, QDragMoveEvent
+from cutienator.QtGui import QDropEvent, QFocusEvent, QInputMethodEvent
+from cutienator.QtGui import QKeyEvent, QMouseEvent, QPaintEvent, QPainter
+from cutienator.QtGui import QPainterPath, QPixmap, QPolygon, QPolygonF
 from cutienator.QtGui import QResizeEvent, QShowEvent, QTransform
 from cutienator.QtGui import QWheelEvent
 from cutienator.QtWidgets import QApplication, QGraphicsRectItem
@@ -918,6 +921,30 @@ class TestQGraphicsView(CharonTest):
     item3 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
     one.fitInView(item3)
 
+  def test_render(self) -> None:
+    """What 'render' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsView::render(QPainter *painter, const QRectF &target,
+    #      const QRect &source, Qt::AspectRatioMode aspectRatioMode)
+    painter = QPainter(QPixmap(40, 30))
+    one.render(
+        painter,
+        QRectF(1.5, 2.0, 40.0, 30.5),
+        QRect(2, 3, 40, 30),
+        Qt.AspectRatioMode.KeepAspectRatio)
+    painter2 = QPainter(QPixmap(40, 30))
+    other.render(
+        painter2,
+        QRectF(-5.25, 10.0, 25.0, 15.0),
+        QRect(-5, 10, 25, 15),
+        Qt.AspectRatioMode.KeepAspectRatioByExpanding)
+    painter3 = QPainter(QPixmap(40, 30))
+    one.render(painter3)
+    painter4 = QPainter(QPixmap(40, 30))
+    one.render(painter4, QRectF(1.5, 2.0, 40.0, 30.5))
+    painter5 = QPainter(QPixmap(40, 30))
+    one.render(painter5, QRectF(1.5, 2.0, 40.0, 30.5), QRect(2, 3, 40, 30))
+
   def test_update_scene(self) -> None:
     """What 'updateScene' answers."""
     one, other = self.one, self.other
@@ -1005,6 +1032,83 @@ class TestQGraphicsView(CharonTest):
     self.assertAnswer(one.viewportEvent(event), False)
     event = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.viewportEvent(event), False)
+
+  def test_context_menu_event(self) -> None:
+    """What 'contextMenuEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsView::contextMenuEvent(QContextMenuEvent *event)
+    event = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    one.contextMenuEvent(event)
+    event = QContextMenuEvent(
+        QContextMenuEvent.Reason.Keyboard, QPoint(4, 3), QPoint(14, 13))
+    other.contextMenuEvent(event)
+
+  def test_drag_enter_event(self) -> None:
+    """What 'dragEnterEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsView::dragEnterEvent(QDragEnterEvent *event)
+    event = QDragEnterEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dragEnterEvent(event)
+    event = QDragEnterEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dragEnterEvent(event)
+
+  def test_drag_leave_event(self) -> None:
+    """What 'dragLeaveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsView::dragLeaveEvent(QDragLeaveEvent *event)
+    event = QDragLeaveEvent()
+    one.dragLeaveEvent(event)
+    event = QDragLeaveEvent()
+    other.dragLeaveEvent(event)
+
+  def test_drag_move_event(self) -> None:
+    """What 'dragMoveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsView::dragMoveEvent(QDragMoveEvent *event)
+    event = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dragMoveEvent(event)
+    event = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dragMoveEvent(event)
+
+  def test_drop_event(self) -> None:
+    """What 'dropEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsView::dropEvent(QDropEvent *event)
+    event = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dropEvent(event)
+    event = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dropEvent(event)
 
   def test_focus_in_event(self) -> None:
     """What 'focusInEvent' answers."""
@@ -1164,6 +1268,15 @@ class TestQGraphicsView(CharonTest):
         False)
     other.wheelEvent(event)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsView::paintEvent(QPaintEvent *event)
+    event = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(event)
+    event = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(event)
+
   def test_resize_event(self) -> None:
     """What 'resizeEvent' answers."""
     one, other = self.one, self.other
@@ -1192,3 +1305,32 @@ class TestQGraphicsView(CharonTest):
     event = QShowEvent()
     other.showEvent(event)
     self.assertAnswer(other.isTransformed(), True)
+
+  def test_input_method_event(self) -> None:
+    """What 'inputMethodEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsView::inputMethodEvent(QInputMethodEvent *event)
+    event = QInputMethodEvent()
+    one.inputMethodEvent(event)
+    event = QInputMethodEvent()
+    other.inputMethodEvent(event)
+
+  def test_draw_background(self) -> None:
+    """What 'drawBackground' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsView::drawBackground(QPainter *painter, const QRectF
+    #      &rect)
+    painter = QPainter(QPixmap(40, 30))
+    one.drawBackground(painter, QRectF(1.5, 2.0, 40.0, 30.5))
+    painter2 = QPainter(QPixmap(40, 30))
+    other.drawBackground(painter2, QRectF(-5.25, 10.0, 25.0, 15.0))
+
+  def test_draw_foreground(self) -> None:
+    """What 'drawForeground' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsView::drawForeground(QPainter *painter, const QRectF
+    #      &rect)
+    painter = QPainter(QPixmap(40, 30))
+    one.drawForeground(painter, QRectF(1.5, 2.0, 40.0, 30.5))
+    painter2 = QPainter(QPixmap(40, 30))
+    other.drawForeground(painter2, QRectF(-5.25, 10.0, 25.0, 15.0))

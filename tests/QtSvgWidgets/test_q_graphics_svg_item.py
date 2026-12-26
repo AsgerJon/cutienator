@@ -9,10 +9,12 @@ in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QRectF, QSize
+from cutienator.QtGui import QPainter, QPixmap
 from cutienator.QtSvg import QSvgRenderer
 from cutienator.QtSvgWidgets import QGraphicsSvgItem
 from cutienator.QtWidgets import QApplication, QGraphicsItem
-from cutienator.QtWidgets import QGraphicsRectItem
+from cutienator.QtWidgets import QGraphicsRectItem, QStyleOptionGraphicsItem
+from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
 
@@ -151,3 +153,17 @@ class TestQGraphicsSvgItem(CharonTest):
     made = QGraphicsSvgItem('Hello World')
     self.assertAnswer(made.boundingRect(), QRectF(0.0, 0.0, -1.0, -1.0))
     self.assertAnswer(made.sceneBoundingRect(), QRectF(0.0, 0.0, -1.0, -1.0))
+
+  def test_paint(self) -> None:
+    """What 'paint' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsSvgItem::paint(QPainter *painter, const
+    #      QStyleOptionGraphicsItem *option, QWidget *widget)
+    painter = QPainter(QPixmap(40, 30))
+    widget = QWidget()
+    one.paint(painter, QStyleOptionGraphicsItem(), widget)
+    painter2 = QPainter(QPixmap(40, 30))
+    widget2 = QWidget()
+    other.paint(painter2, QStyleOptionGraphicsItem(), widget2)
+    painter3 = QPainter(QPixmap(40, 30))
+    one.paint(painter3, QStyleOptionGraphicsItem())

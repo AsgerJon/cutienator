@@ -11,10 +11,10 @@ from __future__ import annotations
 from cutienator.QtCore import QEvent, QPoint, QPointF, QRect, QSize
 from cutienator.QtCore import QTimerEvent, QVariant, Qt
 from cutienator.QtGui import QCloseEvent, QFocusEvent, QHideEvent, QKeyEvent
-from cutienator.QtGui import QMouseEvent, QResizeEvent, QShowEvent
-from cutienator.QtGui import QWheelEvent
+from cutienator.QtGui import QMouseEvent, QPaintEvent, QResizeEvent
+from cutienator.QtGui import QShowEvent, QWheelEvent
 from cutienator.QtWidgets import QAbstractSpinBox, QApplication, QLineEdit
-from cutienator.QtWidgets import QWidget
+from cutienator.QtWidgets import QStyleOptionSpinBox, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -534,6 +534,15 @@ class TestQAbstractSpinBox(CharonTest):
     event = QTimerEvent(5)
     other.timerEvent(event)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractSpinBox::paintEvent(QPaintEvent *event)
+    event = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(event)
+    event = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(event)
+
   def test_show_event(self) -> None:
     """What 'showEvent' answers."""
     one, other = self.one, self.other
@@ -542,6 +551,16 @@ class TestQAbstractSpinBox(CharonTest):
     one.showEvent(event)
     event = QShowEvent()
     other.showEvent(event)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractSpinBox::initStyleOption(QStyleOptionSpinBox *option)
+    #      const
+    option = QStyleOptionSpinBox()
+    one.initStyleOption(option)
+    option = QStyleOptionSpinBox()
+    other.initStyleOption(option)
 
   def test_editing_finished(self) -> None:
     """What 'editingFinished' answers."""

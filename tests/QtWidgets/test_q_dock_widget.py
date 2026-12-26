@@ -8,8 +8,9 @@ TestQDockWidget asks each function of QDockWidget what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QRect, QSize, Qt
-from cutienator.QtGui import QAction, QCloseEvent, QRegion
-from cutienator.QtWidgets import QApplication, QDockWidget, QWidget
+from cutienator.QtGui import QAction, QCloseEvent, QPaintEvent, QRegion
+from cutienator.QtWidgets import QApplication, QDockWidget
+from cutienator.QtWidgets import QStyleOptionDockWidget, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -358,6 +359,15 @@ class TestQDockWidget(CharonTest):
     event = QCloseEvent()
     other.closeEvent(event)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QDockWidget::paintEvent(QPaintEvent *event)
+    event = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(event)
+    event = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(event)
+
   def test_event(self) -> None:
     """What 'event' answers."""
     one, other = self.one, self.other
@@ -370,3 +380,13 @@ class TestQDockWidget(CharonTest):
     self.assertAnswer(one.event(event), True)
     event = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(event), True)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QDockWidget::initStyleOption(QStyleOptionDockWidget *option)
+    #      const
+    option = QStyleOptionDockWidget()
+    one.initStyleOption(option)
+    option = QStyleOptionDockWidget()
+    other.initStyleOption(option)

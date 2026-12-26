@@ -8,9 +8,10 @@ TestQTabWidget asks each function of QTabWidget what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QRect, QSize, Qt
-from cutienator.QtGui import QIcon, QKeyEvent, QRegion, QResizeEvent
-from cutienator.QtGui import QShowEvent
-from cutienator.QtWidgets import QApplication, QTabBar, QTabWidget, QWidget
+from cutienator.QtGui import QIcon, QKeyEvent, QPaintEvent, QRegion
+from cutienator.QtGui import QResizeEvent, QShowEvent
+from cutienator.QtWidgets import QApplication, QStyleOptionTabWidgetFrame
+from cutienator.QtWidgets import QTabBar, QTabWidget, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -555,6 +556,15 @@ class TestQTabWidget(CharonTest):
         QEvent.Type.KeyRelease, 65, Qt.KeyboardModifier.ShiftModifier, 'A')
     other.keyPressEvent(a0)
 
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QTabWidget::paintEvent(QPaintEvent *a0)
+    a0 = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(a0)
+    a0 = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(a0)
+
   def test_change_event(self) -> None:
     """What 'changeEvent' answers."""
     one, other = self.one, self.other
@@ -576,3 +586,13 @@ class TestQTabWidget(CharonTest):
     self.assertAnswer(one.event(a0), True)
     a0 = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(a0), True)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QTabWidget::initStyleOption(QStyleOptionTabWidgetFrame *option)
+    #      const
+    option = QStyleOptionTabWidgetFrame()
+    one.initStyleOption(option)
+    option = QStyleOptionTabWidgetFrame()
+    other.initStyleOption(option)

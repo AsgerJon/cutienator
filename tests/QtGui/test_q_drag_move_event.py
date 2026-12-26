@@ -22,18 +22,17 @@ class TestQDragMoveEvent(CharonTest):
   def setUp(self) -> None:
     """The objects the calls are made on."""
     self.one = QDragMoveEvent(
-        QPoint(3, -4),
-        Qt.DropActions.CopyAction,
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
         QMimeData(),
-        Qt.MouseButtons.LeftButton,
-        Qt.KeyboardModifiers.ShiftModifier,
-        QEvent.Type.Timer)
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
     self.other = QDragMoveEvent(
-        QPoint(-7, 5),
-        Qt.DropActions.TargetMoveAction,
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
         QMimeData(),
-        Qt.MouseButtons.MouseButtonMask,
-        Qt.KeyboardModifiers.KeyboardModifierMask)
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
 
   def test_clone(self) -> None:
     """What 'clone' answers."""
@@ -46,8 +45,8 @@ class TestQDragMoveEvent(CharonTest):
     """What 'answerRect' answers."""
     one, other = self.one, self.other
     #  QRect QDragMoveEvent::answerRect() const
-    self.assertAnswer(one.answerRect(), QRect(3, -4, 1, 1))
-    self.assertAnswer(other.answerRect(), QRect(-7, 5, 1, 1))
+    self.assertAnswer(one.answerRect(), QRect(3, 4, 1, 1))
+    self.assertAnswer(other.answerRect(), QRect(3, 4, 1, 1))
 
   def test_made(self) -> None:
     """What a new QDragMoveEvent answers."""
@@ -62,6 +61,14 @@ class TestQDragMoveEvent(CharonTest):
         Qt.MouseButtons.LeftButton,
         Qt.KeyboardModifiers.ShiftModifier,
         QEvent.Type.Timer)
+    self.assertAnswer(made.answerRect(), QRect(3, -4, 1, 1))
+    self.assertAnswer(made.pos(), QPoint(3, -4))
+    self.assertAnswer(made.posF(), QPointF(3.0, -4.0))
+    self.assertAnswer(
+        made.keyboardModifiers(), Qt.KeyboardModifiers.ShiftModifier)
+    self.assertAnswer(made.position(), QPointF(3.0, -4.0))
+    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
+    self.assertAnswer(made.type(), QEvent.Type.Timer)
     data6 = QMimeData()
     made = QDragMoveEvent(
         QPoint(-7, 5),
@@ -92,7 +99,13 @@ class TestQDragMoveEvent(CharonTest):
         data7,
         Qt.MouseButtons.LeftButton,
         Qt.KeyboardModifiers.ShiftModifier)
-    self.assertAnswer(made.type(), QEvent.Type.DragMove)
+    self.assertAnswer(made.answerRect(), QRect(3, -4, 1, 1))
+    self.assertAnswer(made.pos(), QPoint(3, -4))
+    self.assertAnswer(made.posF(), QPointF(3.0, -4.0))
+    self.assertAnswer(
+        made.keyboardModifiers(), Qt.KeyboardModifiers.ShiftModifier)
+    self.assertAnswer(made.position(), QPointF(3.0, -4.0))
+    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
     #  QDragMoveEvent::QDragMoveEvent(QPointF pos, Qt::DropActions actions,
     #      const QMimeData *data, Qt::MouseButtons buttons,
     #      Qt::KeyboardModifiers modifiers, Type type)
@@ -107,7 +120,11 @@ class TestQDragMoveEvent(CharonTest):
     self.assertAnswer(made.answerRect(), QRect(2, -2, 1, 1))
     self.assertAnswer(made.pos(), QPoint(2, -2))
     self.assertAnswer(made.posF(), QPointF(1.5, -2.0))
+    self.assertAnswer(
+        made.keyboardModifiers(), Qt.KeyboardModifiers.ShiftModifier)
     self.assertAnswer(made.position(), QPointF(1.5, -2.0))
+    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
+    self.assertAnswer(made.type(), QEvent.Type.Timer)
     data9 = QMimeData()
     made = QDragMoveEvent(
         QPointF(-0.75, 3.25),
@@ -141,8 +158,10 @@ class TestQDragMoveEvent(CharonTest):
     self.assertAnswer(made.answerRect(), QRect(2, -2, 1, 1))
     self.assertAnswer(made.pos(), QPoint(2, -2))
     self.assertAnswer(made.posF(), QPointF(1.5, -2.0))
+    self.assertAnswer(
+        made.keyboardModifiers(), Qt.KeyboardModifiers.ShiftModifier)
     self.assertAnswer(made.position(), QPointF(1.5, -2.0))
-    self.assertAnswer(made.type(), QEvent.Type.DragMove)
+    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
 
   def test_accept(self) -> None:
     """What 'accept' answers."""

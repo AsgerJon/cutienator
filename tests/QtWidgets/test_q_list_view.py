@@ -8,11 +8,13 @@ TestQListView asks each function of QListView what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QItemSelection, QItemSelectionModel
-from cutienator.QtCore import QList, QModelIndex, QPoint, QPointF, QRect
-from cutienator.QtCore import QSize, QTimerEvent, Qt
-from cutienator.QtGui import QMouseEvent, QRegion, QResizeEvent, QWheelEvent
+from cutienator.QtCore import QList, QMimeData, QModelIndex, QPoint, QPointF
+from cutienator.QtCore import QRect, QSize, QTimerEvent, Qt
+from cutienator.QtGui import QDragLeaveEvent, QDragMoveEvent, QDropEvent
+from cutienator.QtGui import QMouseEvent, QPaintEvent, QRegion, QResizeEvent
+from cutienator.QtGui import QWheelEvent
 from cutienator.QtWidgets import QAbstractItemView, QApplication, QListView
-from cutienator.QtWidgets import QWidget
+from cutienator.QtWidgets import QStyleOptionViewItem, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -661,12 +663,77 @@ class TestQListView(CharonTest):
     e = QResizeEvent(QSize(25, 15), QSize(40, 30))
     other.resizeEvent(e)
 
+  def test_drag_move_event(self) -> None:
+    """What 'dragMoveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QListView::dragMoveEvent(QDragMoveEvent *e)
+    e = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dragMoveEvent(e)
+    e = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dragMoveEvent(e)
+
+  def test_drag_leave_event(self) -> None:
+    """What 'dragLeaveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QListView::dragLeaveEvent(QDragLeaveEvent *e)
+    e = QDragLeaveEvent()
+    one.dragLeaveEvent(e)
+    e = QDragLeaveEvent()
+    other.dragLeaveEvent(e)
+
+  def test_drop_event(self) -> None:
+    """What 'dropEvent' answers."""
+    one, other = self.one, self.other
+    #  void QListView::dropEvent(QDropEvent *e)
+    e = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dropEvent(e)
+    e = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dropEvent(e)
+
   def test_start_drag(self) -> None:
     """What 'startDrag' answers."""
     one, other = self.one, self.other
     #  void QListView::startDrag(Qt::DropActions supportedActions)
     one.startDrag(Qt.DropActions.CopyAction)
     other.startDrag(Qt.DropActions.TargetMoveAction)
+
+  def test_init_view_item_option(self) -> None:
+    """What 'initViewItemOption' answers."""
+    one, other = self.one, self.other
+    #  void QListView::initViewItemOption(QStyleOptionViewItem *option) const
+    option = QStyleOptionViewItem()
+    one.initViewItemOption(option)
+    option = QStyleOptionViewItem()
+    other.initViewItemOption(option)
+
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QListView::paintEvent(QPaintEvent *e)
+    e = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(e)
+    e = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(e)
 
   def test_update_geometries(self) -> None:
     """What 'updateGeometries' answers."""

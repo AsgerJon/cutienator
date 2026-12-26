@@ -8,8 +8,9 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.QtCore import QByteArray
 from cutienator.QtGui import QGuiApplication
-from cutienator.QtWaylandCompositor import QWaylandObject
+from cutienator.QtWaylandCompositor import QWaylandObject, QWaylandOutput
 
 from tests.charon_test import CharonTest
 
@@ -19,6 +20,10 @@ class TestQWaylandObject(CharonTest):
 
   __needed_application__ = QGuiApplication
 
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QWaylandOutput()
+    self.other = QWaylandOutput()
 
   def test_tr(self) -> None:
     """What 'tr' answers."""
@@ -30,3 +35,26 @@ class TestQWaylandObject(CharonTest):
     self.assertAnswer(QWaylandObject.tr('Hello World'), 'Hello World')
     self.assertAnswer(
         QWaylandObject.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QWaylandObject::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
+
+  def test_extensions(self) -> None:
+    """What 'extensions' answers."""
+    one, other = self.one, self.other
+    #  QList<QWaylandCompositorExtension *> QWaylandObject::extensions()
+    #      const
+    self.assertEqual(len(one.extensions()), 0)
+    self.assertEqual(len(other.extensions()), 0)
+
+  def test_extension(self) -> None:
+    """What 'extension' answers."""
+    one, other = self.one, self.other
+    #  QWaylandCompositorExtension *QWaylandObject::extension(const
+    #      QByteArray &name)
+    self.assertIsNone(one.extension(QByteArray(b'Hello World')))
+    self.assertIsNone(other.extension(QByteArray(b'abcdefgh')))

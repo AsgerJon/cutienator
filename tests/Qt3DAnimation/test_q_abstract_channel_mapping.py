@@ -9,6 +9,7 @@ what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.Qt3DAnimation import QAbstractChannelMapping
+from cutienator.Qt3DAnimation import QCallbackMapping
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -19,6 +20,10 @@ class TestQAbstractChannelMapping(CharonTest):
 
   __needed_application__ = QGuiApplication
 
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QCallbackMapping()
+    self.other = QCallbackMapping()
 
   def test_tr(self) -> None:
     """What 'tr' answers."""
@@ -33,3 +38,11 @@ class TestQAbstractChannelMapping(CharonTest):
         QAbstractChannelMapping.tr('Hello World'), 'Hello World')
     self.assertAnswer(
         QAbstractChannelMapping.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject
+    #      *Qt3DAnimation::QAbstractChannelMapping::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())

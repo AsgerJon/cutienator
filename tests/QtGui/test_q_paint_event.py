@@ -20,8 +20,8 @@ class TestQPaintEvent(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QPaintEvent(QRegion(QRect(2, 3, 40, 30)))
-    self.other = QPaintEvent(QRegion(QRect(-5, 10, 25, 15)))
+    self.one = QPaintEvent(QRect(1, 2, 30, 20))
+    self.other = QPaintEvent(QRect(0, 0, 5, 4))
 
   def test_clone(self) -> None:
     """What 'clone' answers."""
@@ -34,25 +34,29 @@ class TestQPaintEvent(CharonTest):
     """What 'rect' answers."""
     one, other = self.one, self.other
     #  const QRect &QPaintEvent::rect() const
-    self.assertAnswer(one.rect(), QRect(2, 3, 40, 30))
-    self.assertAnswer(other.rect(), QRect(-5, 10, 25, 15))
+    self.assertAnswer(one.rect(), QRect(1, 2, 30, 20))
+    self.assertAnswer(other.rect(), QRect(0, 0, 5, 4))
 
   def test_region(self) -> None:
     """What 'region' answers."""
     one, other = self.one, self.other
     #  const QRegion &QPaintEvent::region() const
-    self.assertAnswer(one.region(), QRegion(QRect(2, 3, 40, 30)))
-    self.assertAnswer(other.region(), QRegion(QRect(-5, 10, 25, 15)))
+    self.assertAnswer(one.region(), QRegion(QRect(1, 2, 30, 20)))
+    self.assertAnswer(other.region(), QRegion(QRect(0, 0, 5, 4)))
 
   def test_made(self) -> None:
     """What a new QPaintEvent answers."""
     #  QPaintEvent::QPaintEvent(const QRegion &paintRegion)
     made = QPaintEvent(QRegion(QRect(2, 3, 40, 30)))
+    self.assertAnswer(made.rect(), QRect(2, 3, 40, 30))
+    self.assertAnswer(made.region(), QRegion(QRect(2, 3, 40, 30)))
     made = QPaintEvent(QRegion(QRect(-5, 10, 25, 15)))
     self.assertAnswer(made.rect(), QRect(-5, 10, 25, 15))
     self.assertAnswer(made.region(), QRegion(QRect(-5, 10, 25, 15)))
     #  QPaintEvent::QPaintEvent(const QRect &paintRect)
     made = QPaintEvent(QRect(2, 3, 40, 30))
+    self.assertAnswer(made.rect(), QRect(2, 3, 40, 30))
+    self.assertAnswer(made.region(), QRegion(QRect(2, 3, 40, 30)))
     made = QPaintEvent(QRect(-5, 10, 25, 15))
     self.assertAnswer(made.rect(), QRect(-5, 10, 25, 15))
     self.assertAnswer(made.region(), QRegion(QRect(-5, 10, 25, 15)))

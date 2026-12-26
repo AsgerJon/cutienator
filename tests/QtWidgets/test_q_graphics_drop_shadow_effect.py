@@ -9,7 +9,7 @@ what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QObject, QPointF, QRectF
-from cutienator.QtGui import QColor
+from cutienator.QtGui import QColor, QPainter, QPixmap
 from cutienator.QtWidgets import QApplication, QGraphicsDropShadowEffect
 
 from tests.charon_test import CharonTest
@@ -199,3 +199,12 @@ class TestQGraphicsDropShadowEffect(CharonTest):
         other.colorChanged,
         (QColor(200, 100, 50, 128),),
         (QColor(200, 100, 50, 128),))
+
+  def test_draw(self) -> None:
+    """What 'draw' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsDropShadowEffect::draw(QPainter *painter)
+    painter = QPainter(QPixmap(40, 30))
+    one.draw(painter)
+    painter2 = QPainter(QPixmap(40, 30))
+    other.draw(painter2)

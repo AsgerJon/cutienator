@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QPointF, QRect, QSize, QStringList
 from cutienator.QtCore import QUrl, Qt
-from cutienator.QtGui import QFocusEvent, QKeyEvent, QMouseEvent
+from cutienator.QtGui import QFocusEvent, QKeyEvent, QMouseEvent, QPaintEvent
 from cutienator.QtWidgets import QApplication, QTextBrowser, QWidget
 
 from tests.charon_test import CharonTest
@@ -379,3 +379,12 @@ class TestQTextBrowser(CharonTest):
     self.assertAnswer(other.focusNextPrevChild(False), False)
     self.assertAnswer(one.focusNextPrevChild(True), False)
     self.assertAnswer(other.focusNextPrevChild(False), False)
+
+  def test_paint_event(self) -> None:
+    """What 'paintEvent' answers."""
+    one, other = self.one, self.other
+    #  void QTextBrowser::paintEvent(QPaintEvent *e)
+    e = QPaintEvent(QRect(1, 2, 30, 20))
+    one.paintEvent(e)
+    e = QPaintEvent(QRect(0, 0, 5, 4))
+    other.paintEvent(e)

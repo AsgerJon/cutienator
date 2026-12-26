@@ -8,7 +8,7 @@ TestQAction asks each function of QAction what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.Qt3DCore import QNode
-from cutienator.Qt3DInput import QAction
+from cutienator.Qt3DInput import QAction, QActionInput
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -62,6 +62,30 @@ class TestQAction(CharonTest):
     parent2 = QNode()
     made = QAction(parent2)
     made = QAction()
+
+  def test_add_input(self) -> None:
+    """What 'addInput' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QAction::addInput(QAbstractActionInput *input)
+    input = QActionInput()
+    one.addInput(input)
+    self.assertEqual(len(one.inputs()), 1)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    input2 = QActionInput()
+    other.addInput(input2)
+    self.assertEqual(len(other.inputs()), 1)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_remove_input(self) -> None:
+    """What 'removeInput' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QAction::removeInput(QAbstractActionInput *input)
+    input = QActionInput()
+    one.removeInput(input)
+    input2 = QActionInput()
+    other.removeInput(input2)
 
   def test_active_changed(self) -> None:
     """What 'activeChanged' answers."""

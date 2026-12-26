@@ -61,7 +61,9 @@ QOpenGLFunctions_1_5 binding of the Qt C++
 #  'glSecondaryColor3sv', 'glSecondaryColor3iv', 'glSecondaryColor3fv',
 #  'glSecondaryColor3dv', 'glSecondaryColor3bv', 'glFogCoorddv',
 #  'glFogCoordfv', written by hand on 2026-12-18, and 'glGetString', written
-#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-24, and the functions of OpenGL that take a 'GLvoid *',
+#  written by hand on 2026-12-26 (the ledger's P331), and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -624,15 +626,14 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         target, pname, params[0],
     )
 
-  @overload(int, int, int, int, int)
-  @overload(int, int, int, int, NoneType)
+  @overload(int, int, int, int, object)
   def glGetTexImage(
       self,
       target: int,
       level: int,
       format: int,
       type: int,
-      pixels: Optional[int],
+      pixels: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glGetTexImage(GLenum target, GLint
@@ -656,15 +657,33 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    pixels : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pixels : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least the
+      picture of the level of the texture, as large as GL says it is, in
+      'format' and 'type', its rows as GL's pack state lays them out: GL
+      writes up to so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is refused where GL writes
+      anything. Where a pixel pack buffer is bound, GL takes an offset into
+      it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glGetTexImage(GLenum target, GLint level,
     #      GLenum format, GLenum type, GLvoid *pixels)
+    pixels = self._memoryOf(pixels, None, True)
+    self._glTexImageFits(
+        pixels, 'glGetTexImage', target, level, format, type)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_513glGetTexImageEjijjPv',
-        target, level, format, type, pixels,
+        target, level, format, type, pixels[0],
     )
 
   @overload(int)
@@ -865,8 +884,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         pname, params[0],
     )
 
-  @overload(int, int, int, int, int, int, int)
-  @overload(int, int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, int, object)
   def glReadPixels(
       self,
       x: int,
@@ -875,7 +893,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       height: int,
       format: int,
       type: int,
-      pixels: Optional[int],
+      pixels: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glReadPixels(GLint x, GLint y,
@@ -906,15 +924,33 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    pixels : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pixels : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least the
+      picture of 'width' by 'height' in 'format' and 'type', its rows as GL's
+      pack state lays them out (GL is asked): GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything. Where a pixel pack
+      buffer is bound, GL takes an offset into it instead: an int, or None
+      for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glReadPixels(GLint x, GLint y, GLsizei
     #      width, GLsizei height, GLenum format, GLenum type, GLvoid *pixels)
+    pixels = self._memoryOf(pixels, None, True)
+    self._glPixelsFit(
+        pixels, 'glReadPixels', True, width, height, 1, format, type)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_512glReadPixelsEiiiijjPv',
-        x, y, width, height, format, type, pixels,
+        x, y, width, height, format, type, pixels[0],
     )
 
   @overload(int)
@@ -1327,8 +1363,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_512glDrawBufferEj', mode,
     )
 
-  @overload(int, int, int, int, int, int, int, int, int)
-  @overload(int, int, int, int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, int, int, int, object)
   def glTexImage2D(
       self,
       target: int,
@@ -1339,7 +1374,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       border: int,
       format: int,
       type: int,
-      pixels: Optional[int],
+      pixels: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glTexImage2D(GLenum target, GLint
@@ -1376,21 +1411,39 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    pixels : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pixels : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least the picture of
+      'width' by 'height' in 'format' and 'type', its rows as GL's unpack
+      state lays them out (GL is asked): GL reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      taken: GL reads nothing then. Where a pixel unpack buffer is bound, GL
+      takes an offset into it instead: an int, or None for 0, and memory is
+      refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glTexImage2D(GLenum target, GLint level,
     #      GLint internalformat, GLsizei width, GLsizei height, GLint border,
     #      GLenum format, GLenum type, const GLvoid *pixels)
+    pixels = self._memoryOf(pixels, None, False)
+    self._glPixelsFit(
+        pixels, 'glTexImage2D', False, width, height, 1, format, type,
+        empty=True)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_512glTexImage2DEjiiiiijjPKv',
         target, level, internalformat, width, height, border, format, type,
-        pixels,
+        pixels[0],
     )
 
-  @overload(int, int, int, int, int, int, int, int)
-  @overload(int, int, int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, int, int, object)
   def glTexImage1D(
       self,
       target: int,
@@ -1400,7 +1453,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       border: int,
       format: int,
       type: int,
-      pixels: Optional[int],
+      pixels: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glTexImage1D(GLenum target, GLint
@@ -1434,16 +1487,34 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    pixels : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pixels : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least the picture of
+      'width' in 'format' and 'type', its rows as GL's unpack state lays them
+      out (GL is asked): GL reads so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. An int is taken as an
+      address and passed on as it is, as in C++. None is taken: GL reads
+      nothing then. Where a pixel unpack buffer is bound, GL takes an offset
+      into it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glTexImage1D(GLenum target, GLint level,
     #      GLint internalformat, GLsizei width, GLint border, GLenum format,
     #      GLenum type, const GLvoid *pixels)
+    pixels = self._memoryOf(pixels, None, False)
+    self._glPixelsFit(
+        pixels, 'glTexImage1D', False, width, 1, 1, format, type, empty=True)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_512glTexImage1DEjiiiijjPKv',
-        target, level, internalformat, width, border, format, type, pixels,
+        target, level, internalformat, width, border, format, type,
+        pixels[0],
     )
 
   @overload(int, int, object)
@@ -1922,8 +1993,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_513glBindTextureEjj', target, texture,
     )
 
-  @overload(int, int, int, int, int, int, int, int, int)
-  @overload(int, int, int, int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, int, int, int, object)
   def glTexSubImage2D(
       self,
       target: int,
@@ -1934,7 +2004,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       height: int,
       format: int,
       type: int,
-      pixels: Optional[int],
+      pixels: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glTexSubImage2D(GLenum target,
@@ -1971,20 +2041,38 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    pixels : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pixels : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least the picture of
+      'width' by 'height' in 'format' and 'type', its rows as GL's unpack
+      state lays them out (GL is asked): GL reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused where GL reads anything. Where a pixel unpack buffer is bound,
+      GL takes an offset into it instead: an int, or None for 0, and memory
+      is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glTexSubImage2D(GLenum target, GLint level,
     #      GLint xoffset, GLint yoffset, GLsizei width, GLsizei height,
     #      GLenum format, GLenum type, const GLvoid *pixels)
+    pixels = self._memoryOf(pixels, None, False)
+    self._glPixelsFit(
+        pixels, 'glTexSubImage2D', False, width, height, 1, format, type)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_515glTexSubImage2DEjiiiiijjPKv',
-        target, level, xoffset, yoffset, width, height, format, type, pixels,
+        target, level, xoffset, yoffset, width, height, format, type,
+        pixels[0],
     )
 
-  @overload(int, int, int, int, int, int, int)
-  @overload(int, int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, int, object)
   def glTexSubImage1D(
       self,
       target: int,
@@ -1993,7 +2081,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       width: int,
       format: int,
       type: int,
-      pixels: Optional[int],
+      pixels: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glTexSubImage1D(GLenum target,
@@ -2024,16 +2112,33 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    pixels : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pixels : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least the picture of
+      'width' in 'format' and 'type', its rows as GL's unpack state lays them
+      out (GL is asked): GL reads so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. An int is taken as an
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything. Where a pixel unpack buffer is bound, GL takes an
+      offset into it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glTexSubImage1D(GLenum target, GLint level,
     #      GLint xoffset, GLsizei width, GLenum format, GLenum type, const
     #      GLvoid *pixels)
+    pixels = self._memoryOf(pixels, None, False)
+    self._glPixelsFit(
+        pixels, 'glTexSubImage1D', False, width, 1, 1, format, type)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_515glTexSubImage1DEjiiijjPKv',
-        target, level, xoffset, width, format, type, pixels,
+        target, level, xoffset, width, format, type, pixels[0],
     )
 
   @overload(int, int, int, int, int, int, int, int)
@@ -2306,14 +2411,13 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         pname, params[0],
     )
 
-  @overload(int, int, int, int)
-  @overload(int, int, int, NoneType)
+  @overload(int, int, int, object)
   def glDrawElements(
       self,
       mode: int,
       count: int,
       type: int,
-      indices: Optional[int],
+      indices: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glDrawElements(GLenum mode,
@@ -2334,15 +2438,32 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    indices : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    indices : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least 'count' indices,
+      each of the bytes 'type' says: GL reads so many there without a look,
+      and a smaller one is refused. Qt is handed where it begins. An int is
+      taken as an address and passed on as it is, as in C++. None is refused
+      where GL reads anything. Where an element buffer is bound, GL takes an
+      offset into it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glDrawElements(GLenum mode, GLsizei count,
     #      GLenum type, const GLvoid *indices)
+    indices = self._memoryOf(indices, None, False)
+    if self._glUnbound(indices, 'glDrawElements', 0x8895):
+      self._memoryHolds(
+          indices, count, self._glIndexBytes(type), 'glDrawElements')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_514glDrawElementsEjijPKv',
-        mode, count, type, indices,
+        mode, count, type, indices[0],
     )
 
   @overload(int, int, int)
@@ -2432,8 +2553,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         target, level, xoffset, yoffset, zoffset, x, y, width, height,
     )
 
-  @overload(int, int, int, int, int, int, int, int, int, int, int)
-  @overload(int, int, int, int, int, int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, int, int, int, int, int, object)
   def glTexSubImage3D(
       self,
       target: int,
@@ -2446,7 +2566,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       depth: int,
       format: int,
       type: int,
-      pixels: Optional[int],
+      pixels: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glTexSubImage3D(GLenum target,
@@ -2490,22 +2610,40 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    pixels : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pixels : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least the picture of
+      'width' by 'height' by 'depth' in 'format' and 'type', its rows as GL's
+      unpack state lays them out (GL is asked): GL reads so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL reads anything. Where a pixel unpack
+      buffer is bound, GL takes an offset into it instead: an int, or None
+      for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glTexSubImage3D(GLenum target, GLint level,
     #      GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width,
     #      GLsizei height, GLsizei depth, GLenum format, GLenum type, const
     #      GLvoid *pixels)
+    pixels = self._memoryOf(pixels, None, False)
+    self._glPixelsFit(
+        pixels, 'glTexSubImage3D', False, width, height, depth, format,
+        type, images=True)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_515glTexSubImage3DEjiiiiiiijjPKv',
         target, level, xoffset, yoffset, zoffset, width, height, depth,
-        format, type, pixels,
+        format, type, pixels[0],
     )
 
-  @overload(int, int, int, int, int, int, int, int, int, int)
-  @overload(int, int, int, int, int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, int, int, int, int, object)
   def glTexImage3D(
       self,
       target: int,
@@ -2517,7 +2655,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       border: int,
       format: int,
       type: int,
-      pixels: Optional[int],
+      pixels: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glTexImage3D(GLenum target, GLint
@@ -2557,22 +2695,40 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    pixels : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pixels : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least the picture of
+      'width' by 'height' by 'depth' in 'format' and 'type', its rows as GL's
+      unpack state lays them out (GL is asked): GL reads so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is taken: GL reads nothing then. Where a pixel unpack buffer
+      is bound, GL takes an offset into it instead: an int, or None for 0,
+      and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glTexImage3D(GLenum target, GLint level,
     #      GLint internalformat, GLsizei width, GLsizei height, GLsizei
     #      depth, GLint border, GLenum format, GLenum type, const GLvoid
     #      *pixels)
+    pixels = self._memoryOf(pixels, None, False)
+    self._glPixelsFit(
+        pixels, 'glTexImage3D', False, width, height, depth, format, type,
+        images=True, empty=True)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_512glTexImage3DEjiiiiiijjPKv',
         target, level, internalformat, width, height, depth, border, format,
-        type, pixels,
+        type, pixels[0],
     )
 
-  @overload(int, int, int, int, int, int)
-  @overload(int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, object)
   def glDrawRangeElements(
       self,
       mode: int,
@@ -2580,7 +2736,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       end: int,
       count: int,
       type: int,
-      indices: Optional[int],
+      indices: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glDrawRangeElements(GLenum mode,
@@ -2608,16 +2764,33 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    indices : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    indices : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least 'count' indices,
+      each of the bytes 'type' says: GL reads so many there without a look,
+      and a smaller one is refused. Qt is handed where it begins. An int is
+      taken as an address and passed on as it is, as in C++. None is refused
+      where GL reads anything. Where an element buffer is bound, GL takes an
+      offset into it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glDrawRangeElements(GLenum mode, GLuint
     #      start, GLuint end, GLsizei count, GLenum type, const GLvoid
     #      *indices)
+    indices = self._memoryOf(indices, None, False)
+    if self._glUnbound(indices, 'glDrawRangeElements', 0x8895):
+      self._memoryHolds(
+          indices, count, self._glIndexBytes(type), 'glDrawRangeElements')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_519glDrawRangeElementsEjjjijPKv',
-        mode, start, end, count, type, indices,
+        mode, start, end, count, type, indices[0],
     )
 
   @overload(int)
@@ -2676,13 +2849,12 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         red, green, blue, alpha,
     )
 
-  @overload(int, int, int)
-  @overload(int, int, NoneType)
+  @overload(int, int, object)
   def glGetCompressedTexImage(
       self,
       target: int,
       level: int,
-      img: Optional[int],
+      img: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glGetCompressedTexImage(GLenum
@@ -2700,19 +2872,36 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     level : int
       Passed on as it is.
 
-    img : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    img : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least as many
+      bytes as GL says the level of the texture holds: GL writes up to so
+      many there without a look, and a smaller one is refused. Qt is handed
+      where it begins. An int is taken as an address and passed on as it is,
+      as in C++. None is refused where GL writes anything. Where a pixel pack
+      buffer is bound, GL takes an offset into it instead: an int, or None
+      for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
+    #  void
     #  void QOpenGLFunctions_1_5::glGetCompressedTexImage(GLenum target,
     #      GLint level, GLvoid *img)
+    img = self._memoryOf(img, None, True)
+    self._glCompressedImageFits(
+        img, 'glGetCompressedTexImage', target, level)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_523glGetCompressedTexImageEjiPv',
-        target, level, img,
+        target, level, img[0],
     )
 
-  @overload(int, int, int, int, int, int, int)
-  @overload(int, int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, int, object)
   def glCompressedTexSubImage1D(
       self,
       target: int,
@@ -2721,7 +2910,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       width: int,
       format: int,
       imageSize: int,
-      data: Optional[int],
+      data: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glCompressedTexSubImage1D(GLenum
@@ -2752,21 +2941,36 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     imageSize : int
       Passed on as it is.
 
-    data : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least 'imageSize'
+      bytes: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is refused where GL reads
+      anything. Where a pixel unpack buffer is bound, GL takes an offset into
+      it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glCompressedTexSubImage1D(GLenum target,
     #      GLint level, GLint xoffset, GLsizei width, GLenum format, GLsizei
     #      imageSize, const GLvoid *data)
+    data = self._memoryOf(data, None, False)
+    if self._glUnbound(data, 'glCompressedTexSubImage1D', 0x88EF):
+      self._memoryHolds(data, imageSize, 1, 'glCompressedTexSubImage1D')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_525glCompressedTexSubImage1DEjiiijiP'
         'Kv',
-        target, level, xoffset, width, format, imageSize, data,
+        target, level, xoffset, width, format, imageSize, data[0],
     )
 
-  @overload(int, int, int, int, int, int, int, int, int)
-  @overload(int, int, int, int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, int, int, int, object)
   def glCompressedTexSubImage2D(
       self,
       target: int,
@@ -2777,7 +2981,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       height: int,
       format: int,
       imageSize: int,
-      data: Optional[int],
+      data: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glCompressedTexSubImage2D(GLenum
@@ -2814,22 +3018,37 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     imageSize : int
       Passed on as it is.
 
-    data : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least 'imageSize'
+      bytes: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is refused where GL reads
+      anything. Where a pixel unpack buffer is bound, GL takes an offset into
+      it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glCompressedTexSubImage2D(GLenum target,
     #      GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei
     #      height, GLenum format, GLsizei imageSize, const GLvoid *data)
+    data = self._memoryOf(data, None, False)
+    if self._glUnbound(data, 'glCompressedTexSubImage2D', 0x88EF):
+      self._memoryHolds(data, imageSize, 1, 'glCompressedTexSubImage2D')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_525glCompressedTexSubImage2DEjiiiiij'
         'iPKv',
         target, level, xoffset, yoffset, width, height, format, imageSize,
-        data,
+        data[0],
     )
 
-  @overload(int, int, int, int, int, int, int, int, int, int, int)
-  @overload(int, int, int, int, int, int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, int, int, int, int, int, object)
   def glCompressedTexSubImage3D(
       self,
       target: int,
@@ -2842,7 +3061,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       depth: int,
       format: int,
       imageSize: int,
-      data: Optional[int],
+      data: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glCompressedTexSubImage3D(GLenum
@@ -2886,23 +3105,38 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     imageSize : int
       Passed on as it is.
 
-    data : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least 'imageSize'
+      bytes: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is refused where GL reads
+      anything. Where a pixel unpack buffer is bound, GL takes an offset into
+      it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glCompressedTexSubImage3D(GLenum target,
     #      GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei
     #      width, GLsizei height, GLsizei depth, GLenum format, GLsizei
     #      imageSize, const GLvoid *data)
+    data = self._memoryOf(data, None, False)
+    if self._glUnbound(data, 'glCompressedTexSubImage3D', 0x88EF):
+      self._memoryHolds(data, imageSize, 1, 'glCompressedTexSubImage3D')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_525glCompressedTexSubImage3DEjiiiiii'
         'ijiPKv',
         target, level, xoffset, yoffset, zoffset, width, height, depth,
-        format, imageSize, data,
+        format, imageSize, data[0],
     )
 
-  @overload(int, int, int, int, int, int, int)
-  @overload(int, int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, int, object)
   def glCompressedTexImage1D(
       self,
       target: int,
@@ -2911,7 +3145,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       width: int,
       border: int,
       imageSize: int,
-      data: Optional[int],
+      data: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glCompressedTexImage1D(GLenum
@@ -2942,20 +3176,35 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     imageSize : int
       Passed on as it is.
 
-    data : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least 'imageSize'
+      bytes: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is taken: GL reads nothing
+      then. Where a pixel unpack buffer is bound, GL takes an offset into it
+      instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glCompressedTexImage1D(GLenum target, GLint
     #      level, GLenum internalformat, GLsizei width, GLint border, GLsizei
     #      imageSize, const GLvoid *data)
+    data = self._memoryOf(data, None, False)
+    if self._glUnbound(data, 'glCompressedTexImage1D', 0x88EF):
+      self._memoryHolds(data, imageSize, 1, 'glCompressedTexImage1D', True)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_522glCompressedTexImage1DEjijiiiPKv',
-        target, level, internalformat, width, border, imageSize, data,
+        target, level, internalformat, width, border, imageSize, data[0],
     )
 
-  @overload(int, int, int, int, int, int, int, int)
-  @overload(int, int, int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, int, int, object)
   def glCompressedTexImage2D(
       self,
       target: int,
@@ -2965,7 +3214,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       height: int,
       border: int,
       imageSize: int,
-      data: Optional[int],
+      data: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glCompressedTexImage2D(GLenum
@@ -2999,21 +3248,36 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     imageSize : int
       Passed on as it is.
 
-    data : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least 'imageSize'
+      bytes: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is taken: GL reads nothing
+      then. Where a pixel unpack buffer is bound, GL takes an offset into it
+      instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glCompressedTexImage2D(GLenum target, GLint
     #      level, GLenum internalformat, GLsizei width, GLsizei height, GLint
     #      border, GLsizei imageSize, const GLvoid *data)
+    data = self._memoryOf(data, None, False)
+    if self._glUnbound(data, 'glCompressedTexImage2D', 0x88EF):
+      self._memoryHolds(data, imageSize, 1, 'glCompressedTexImage2D', True)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_522glCompressedTexImage2DEjijiiiiPKv',
         target, level, internalformat, width, height, border, imageSize,
-        data,
+        data[0],
     )
 
-  @overload(int, int, int, int, int, int, int, int, int)
-  @overload(int, int, int, int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, int, int, int, object)
   def glCompressedTexImage3D(
       self,
       target: int,
@@ -3024,7 +3288,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       depth: int,
       border: int,
       imageSize: int,
-      data: Optional[int],
+      data: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glCompressedTexImage3D(GLenum
@@ -3062,19 +3326,35 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     imageSize : int
       Passed on as it is.
 
-    data : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least 'imageSize'
+      bytes: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is taken: GL reads nothing
+      then. Where a pixel unpack buffer is bound, GL takes an offset into it
+      instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glCompressedTexImage3D(GLenum target, GLint
     #      level, GLenum internalformat, GLsizei width, GLsizei height,
     #      GLsizei depth, GLint border, GLsizei imageSize, const GLvoid
     #      *data)
+    data = self._memoryOf(data, None, False)
+    if self._glUnbound(data, 'glCompressedTexImage3D', 0x88EF):
+      self._memoryHolds(data, imageSize, 1, 'glCompressedTexImage3D', True)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_522glCompressedTexImage3DEjijiiiiiPK'
         'v',
         target, level, internalformat, width, height, depth, border,
-        imageSize, data,
+        imageSize, data[0],
     )
 
   @overload(float, int)
@@ -3572,14 +3852,13 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_511glMapBufferEjj', target, access,
     )
 
-  @overload(int, int, int, int)
-  @overload(int, int, int, NoneType)
+  @overload(int, int, int, object)
   def glGetBufferSubData(
       self,
       target: int,
       offset: int,
       size: int,
-      data: Optional[int],
+      data: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glGetBufferSubData(GLenum target,
@@ -3600,25 +3879,37 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     size : int
       Passed on as it is.
 
-    data : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least 'size'
+      bytes: GL writes up to so many there without a look, and a smaller one
+      is refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is refused where GL writes
+      anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_1_5::glGetBufferSubData(GLenum target, GLintptr
     #      offset, GLsizeiptr size, GLvoid *data)
+    data = self._memoryOf(data, None, True)
+    self._memoryHolds(data, size, 1, 'glGetBufferSubData')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_518glGetBufferSubDataEjllPv',
-        target, offset, size, data,
+        target, offset, size, data[0],
     )
 
-  @overload(int, int, int, int)
-  @overload(int, int, int, NoneType)
+  @overload(int, int, int, object)
   def glBufferSubData(
       self,
       target: int,
       offset: int,
       size: int,
-      data: Optional[int],
+      data: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glBufferSubData(GLenum target,
@@ -3639,24 +3930,35 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     size : int
       Passed on as it is.
 
-    data : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least 'size' bytes: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. An int is taken as an address and passed on as
+      it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_1_5::glBufferSubData(GLenum target, GLintptr
     #      offset, GLsizeiptr size, const GLvoid *data)
+    data = self._memoryOf(data, None, False)
+    self._memoryHolds(data, size, 1, 'glBufferSubData')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_515glBufferSubDataEjllPKv',
-        target, offset, size, data,
+        target, offset, size, data[0],
     )
 
-  @overload(int, int, int, int)
-  @overload(int, int, NoneType, int)
+  @overload(int, int, object, int)
   def glBufferData(
       self,
       target: int,
       size: int,
-      data: Optional[int],
+      data: object,
       usage: int,
   ) -> None:
     """
@@ -3675,18 +3977,30 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     size : int
       Passed on as it is.
 
-    data : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least 'size' bytes: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. An int is taken as an address and passed on as
+      it is, as in C++. None is taken: GL reads nothing then.
 
     usage : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_1_5::glBufferData(GLenum target, GLsizeiptr
     #      size, const GLvoid *data, GLenum usage)
+    data = self._memoryOf(data, None, False)
+    self._memoryHolds(data, size, 1, 'glBufferData', True)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_512glBufferDataEjlPKvj',
-        target, size, data, usage,
+        target, size, data[0], usage,
     )
 
   @overload(int)
@@ -5254,15 +5568,14 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         plane, equation[0],
     )
 
-  @overload(int, int, int, int, int)
-  @overload(int, int, int, int, NoneType)
+  @overload(int, int, int, int, object)
   def glDrawPixels(
       self,
       width: int,
       height: int,
       format: int,
       type: int,
-      pixels: Optional[int],
+      pixels: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glDrawPixels(GLsizei width,
@@ -5286,15 +5599,33 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    pixels : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pixels : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least the picture of
+      'width' by 'height' in 'format' and 'type', its rows as GL's unpack
+      state lays them out (GL is asked): GL reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused where GL reads anything. Where a pixel unpack buffer is bound,
+      GL takes an offset into it instead: an int, or None for 0, and memory
+      is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glDrawPixels(GLsizei width, GLsizei height,
     #      GLenum format, GLenum type, const GLvoid *pixels)
+    pixels = self._memoryOf(pixels, None, False)
+    self._glPixelsFit(
+        pixels, 'glDrawPixels', False, width, height, 1, format, type)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_512glDrawPixelsEiijjPKv',
-        width, height, format, type, pixels,
+        width, height, format, type, pixels[0],
     )
 
   @overload(int, int, int, int, int)
@@ -11984,9 +12315,8 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_513glDeleteListsEji', list, range,
     )
 
-  @overload(int, int, int)
-  @overload(int, int, NoneType)
-  def glCallLists(self, n: int, type: int, lists: Optional[int]) -> None:
+  @overload(int, int, object)
+  def glCallLists(self, n: int, type: int, lists: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glCallLists(GLsizei n, GLenum
     type, const GLvoid *lists)'.
@@ -12003,14 +12333,28 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    lists : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    lists : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least 'n' names, each
+      of the bytes 'type' says: GL reads so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_1_5::glCallLists(GLsizei n, GLenum type, const
     #      GLvoid *lists)
+    lists = self._memoryOf(lists, None, False)
+    self._memoryHolds(lists, n, self._glListBytes(type), 'glCallLists')
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_511glCallListsEijPKv', n, type, lists,
+        'ritual_ZN20QOpenGLFunctions_1_511glCallListsEijPKv',
+        n, type, lists[0],
     )
 
   @overload(int)
@@ -12205,14 +12549,13 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         n, textures[0], residences[0],
     )
 
-  @overload(int, int, int, int)
-  @overload(int, int, int, NoneType)
+  @overload(int, int, int, object)
   def glVertexPointer(
       self,
       size: int,
       type: int,
       stride: int,
-      pointer: Optional[int],
+      pointer: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glVertexPointer(GLint size, GLenum
@@ -12233,25 +12576,31 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     stride : int
       Passed on as it is.
 
-    pointer : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pointer : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address. Memory of Python is
+      kept for OpenGL, which reads there as it draws, until it is told
+      another place: the program needs to keep nothing.
     """
+    from ..QtGui import QOpenGLContext
     #  void QOpenGLFunctions_1_5::glVertexPointer(GLint size, GLenum type,
     #      GLsizei stride, const GLvoid *pointer)
+    pointer = self._memoryOf(pointer, None, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_515glVertexPointerEijiPKv',
-        size, type, stride, pointer,
+        size, type, stride, pointer[0],
     )
+    QOpenGLContext._keepArray('glVertexPointer', pointer[1])
 
-  @overload(int, int, int, int)
-  @overload(int, int, int, NoneType)
+  @overload(int, int, int, object)
   def glTexCoordPointer(
       self,
       size: int,
       type: int,
       stride: int,
-      pointer: Optional[int],
+      pointer: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glTexCoordPointer(GLint size,
@@ -12272,25 +12621,26 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     stride : int
       Passed on as it is.
 
-    pointer : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pointer : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address. Memory of Python is
+      kept for OpenGL, which reads there as it draws, until it is told
+      another place: the program needs to keep nothing.
     """
+    from ..QtGui import QOpenGLContext
     #  void QOpenGLFunctions_1_5::glTexCoordPointer(GLint size, GLenum type,
     #      GLsizei stride, const GLvoid *pointer)
+    pointer = self._memoryOf(pointer, None, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_517glTexCoordPointerEijiPKv',
-        size, type, stride, pointer,
+        size, type, stride, pointer[0],
     )
+    QOpenGLContext._keepArray('glTexCoordPointer', pointer[1])
 
-  @overload(int, int, int)
-  @overload(int, int, NoneType)
-  def glNormalPointer(
-      self,
-      type: int,
-      stride: int,
-      pointer: Optional[int],
-  ) -> None:
+  @overload(int, int, object)
+  def glNormalPointer(self, type: int, stride: int, pointer: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glNormalPointer(GLenum type,
     GLsizei stride, const GLvoid *pointer)'.
@@ -12307,24 +12657,30 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     stride : int
       Passed on as it is.
 
-    pointer : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pointer : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address. Memory of Python is
+      kept for OpenGL, which reads there as it draws, until it is told
+      another place: the program needs to keep nothing.
     """
+    from ..QtGui import QOpenGLContext
     #  void QOpenGLFunctions_1_5::glNormalPointer(GLenum type, GLsizei
     #      stride, const GLvoid *pointer)
+    pointer = self._memoryOf(pointer, None, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_515glNormalPointerEjiPKv',
-        type, stride, pointer,
+        type, stride, pointer[0],
     )
+    QOpenGLContext._keepArray('glNormalPointer', pointer[1])
 
-  @overload(int, int, int)
-  @overload(int, int, NoneType)
+  @overload(int, int, object)
   def glInterleavedArrays(
       self,
       format: int,
       stride: int,
-      pointer: Optional[int],
+      pointer: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glInterleavedArrays(GLenum format,
@@ -12342,25 +12698,26 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     stride : int
       Passed on as it is.
 
-    pointer : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pointer : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address. Memory of Python is
+      kept for OpenGL, which reads there as it draws, until it is told
+      another place: the program needs to keep nothing.
     """
+    from ..QtGui import QOpenGLContext
     #  void QOpenGLFunctions_1_5::glInterleavedArrays(GLenum format, GLsizei
     #      stride, const GLvoid *pointer)
+    pointer = self._memoryOf(pointer, None, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_519glInterleavedArraysEjiPKv',
-        format, stride, pointer,
+        format, stride, pointer[0],
     )
+    QOpenGLContext._keepArray('glInterleavedArrays', pointer[1])
 
-  @overload(int, int, int)
-  @overload(int, int, NoneType)
-  def glIndexPointer(
-      self,
-      type: int,
-      stride: int,
-      pointer: Optional[int],
-  ) -> None:
+  @overload(int, int, object)
+  def glIndexPointer(self, type: int, stride: int, pointer: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glIndexPointer(GLenum type,
     GLsizei stride, const GLvoid *pointer)'.
@@ -12377,16 +12734,23 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     stride : int
       Passed on as it is.
 
-    pointer : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pointer : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address. Memory of Python is
+      kept for OpenGL, which reads there as it draws, until it is told
+      another place: the program needs to keep nothing.
     """
+    from ..QtGui import QOpenGLContext
     #  void QOpenGLFunctions_1_5::glIndexPointer(GLenum type, GLsizei stride,
     #      const GLvoid *pointer)
+    pointer = self._memoryOf(pointer, None, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_514glIndexPointerEjiPKv',
-        type, stride, pointer,
+        type, stride, pointer[0],
     )
+    QOpenGLContext._keepArray('glIndexPointer', pointer[1])
 
   @overload(int)
   def glEnableClientState(self, array: int) -> None:
@@ -12408,9 +12772,8 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_519glEnableClientStateEj', array,
     )
 
-  @overload(int, int)
-  @overload(int, NoneType)
-  def glEdgeFlagPointer(self, stride: int, pointer: Optional[int]) -> None:
+  @overload(int, object)
+  def glEdgeFlagPointer(self, stride: int, pointer: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glEdgeFlagPointer(GLsizei stride,
     const GLvoid *pointer)'.
@@ -12424,16 +12787,23 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     stride : int
       Passed on as it is.
 
-    pointer : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pointer : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address. Memory of Python is
+      kept for OpenGL, which reads there as it draws, until it is told
+      another place: the program needs to keep nothing.
     """
+    from ..QtGui import QOpenGLContext
     #  void QOpenGLFunctions_1_5::glEdgeFlagPointer(GLsizei stride, const
     #      GLvoid *pointer)
+    pointer = self._memoryOf(pointer, None, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_517glEdgeFlagPointerEiPKv',
-        stride, pointer,
+        stride, pointer[0],
     )
+    QOpenGLContext._keepArray('glEdgeFlagPointer', pointer[1])
 
   @overload(int)
   def glDisableClientState(self, array: int) -> None:
@@ -12455,14 +12825,13 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_520glDisableClientStateEj', array,
     )
 
-  @overload(int, int, int, int)
-  @overload(int, int, int, NoneType)
+  @overload(int, int, int, object)
   def glColorPointer(
       self,
       size: int,
       type: int,
       stride: int,
-      pointer: Optional[int],
+      pointer: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glColorPointer(GLint size, GLenum
@@ -12483,16 +12852,23 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     stride : int
       Passed on as it is.
 
-    pointer : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pointer : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address. Memory of Python is
+      kept for OpenGL, which reads there as it draws, until it is told
+      another place: the program needs to keep nothing.
     """
+    from ..QtGui import QOpenGLContext
     #  void QOpenGLFunctions_1_5::glColorPointer(GLint size, GLenum type,
     #      GLsizei stride, const GLvoid *pointer)
+    pointer = self._memoryOf(pointer, None, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_514glColorPointerEijiPKv',
-        size, type, stride, pointer,
+        size, type, stride, pointer[0],
     )
+    QOpenGLContext._keepArray('glColorPointer', pointer[1])
 
   @overload(int)
   def glArrayElement(self, i: int) -> None:
@@ -12715,15 +13091,14 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         target, pname, params[0],
     )
 
-  @overload(int, int, int, int, int)
-  @overload(int, int, int, int, NoneType)
+  @overload(int, int, int, int, object)
   def glGetMinmax(
       self,
       target: int,
       reset: int,
       format: int,
       type: int,
-      values: Optional[int],
+      values: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glGetMinmax(GLenum target,
@@ -12747,15 +13122,28 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    values : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    values : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least the two
+      values, in 'format' and 'type': GL writes up to so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_1_5::glGetMinmax(GLenum target, GLboolean reset,
     #      GLenum format, GLenum type, GLvoid *values)
+    values = self._memoryOf(values, None, True)
+    self._glFilterFits(values, 'glGetMinmax', 'minmax', target, format, type)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_511glGetMinmaxEjhjjPv',
-        target, reset, format, type, values,
+        target, reset, format, type, values[0],
     )
 
   @overload(int, int, object)
@@ -12858,15 +13246,14 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         target, pname, params[0],
     )
 
-  @overload(int, int, int, int, int)
-  @overload(int, int, int, int, NoneType)
+  @overload(int, int, int, int, object)
   def glGetHistogram(
       self,
       target: int,
       reset: int,
       format: int,
       type: int,
-      values: Optional[int],
+      values: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glGetHistogram(GLenum target,
@@ -12890,21 +13277,32 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    values : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    values : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least the
+      histogram, as wide as GL says it is, in 'format' and 'type': GL writes
+      up to so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. An int is taken as an address and passed on as
+      it is, as in C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_1_5::glGetHistogram(GLenum target, GLboolean
     #      reset, GLenum format, GLenum type, GLvoid *values)
+    values = self._memoryOf(values, None, True)
+    self._glFilterFits(
+        values, 'glGetHistogram', 'histogram', target, format, type)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_514glGetHistogramEjhjjPv',
-        target, reset, format, type, values,
+        target, reset, format, type, values[0],
     )
 
-  @overload(int, int, int, int, int, int, int, int)
-  @overload(int, int, int, int, int, int, int, NoneType)
-  @overload(int, int, int, int, int, int, NoneType, int)
-  @overload(int, int, int, int, int, int, NoneType, NoneType)
+  @overload(int, int, int, int, int, int, object, object)
   def glSeparableFilter2D(
       self,
       target: int,
@@ -12913,8 +13311,8 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       height: int,
       format: int,
       type: int,
-      row: Optional[int],
-      column: Optional[int],
+      row: object,
+      column: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glSeparableFilter2D(GLenum target,
@@ -12945,38 +13343,58 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    row : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    row : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least the picture of
+      'width' in 'format' and 'type', its rows as GL's unpack state lays them
+      out (GL is asked): GL reads so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. An int is taken as an
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything. Where a pixel unpack buffer is bound, GL takes an
+      offset into it instead: an int, or None for 0, and memory is refused.
 
-    column : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    column : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least the picture of
+      'height' in 'format' and 'type', its rows as GL's unpack state lays
+      them out (GL is asked): GL reads so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      GL reads anything. Where a pixel unpack buffer is bound, GL takes an
+      offset into it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glSeparableFilter2D(GLenum target, GLenum
     #      internalformat, GLsizei width, GLsizei height, GLenum format,
     #      GLenum type, const GLvoid *row, const GLvoid *column)
+    row = self._memoryOf(row, None, False)
+    column = self._memoryOf(column, None, False)
+    self._glPixelsFit(
+        row, 'glSeparableFilter2D', False, width, 1, 1, format, type)
+    self._glPixelsFit(
+        column, 'glSeparableFilter2D', False, height, 1, 1, format, type)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_519glSeparableFilter2DEjjiijjPKvS1_',
-        target, internalformat, width, height, format, type, row, column,
+        target, internalformat, width, height, format, type, row[0],
+        column[0],
     )
 
-  @overload(int, int, int, int, int, int)
-  @overload(int, int, int, int, int, NoneType)
-  @overload(int, int, int, int, NoneType, int)
-  @overload(int, int, int, int, NoneType, NoneType)
-  @overload(int, int, int, NoneType, int, int)
-  @overload(int, int, int, NoneType, int, NoneType)
-  @overload(int, int, int, NoneType, NoneType, int)
-  @overload(int, int, int, NoneType, NoneType, NoneType)
+  @overload(int, int, int, object, object, object)
   def glGetSeparableFilter(
       self,
       target: int,
       format: int,
       type: int,
-      row: Optional[int],
-      column: Optional[int],
-      span: Optional[int],
+      row: object,
+      column: object,
+      span: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glGetSeparableFilter(GLenum
@@ -12998,23 +13416,50 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    row : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    row : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least the row
+      of the filter, as wide as GL says it is, in 'format' and 'type': GL
+      writes up to so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is refused where GL writes
+      anything.
 
-    column : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    column : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least the
+      column of the filter, as high as GL says it is, in 'format' and 'type':
+      GL writes up to so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is refused where GL writes
+      anything.
 
-    span : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    span : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_1_5::glGetSeparableFilter(GLenum target, GLenum
     #      format, GLenum type, GLvoid *row, GLvoid *column, GLvoid *span)
+    row = self._memoryOf(row, None, True)
+    column = self._memoryOf(column, None, True)
+    span = self._memoryOf(span, None, True)
+    self._glFilterFits(
+        row, 'glGetSeparableFilter', 'row', target, format, type)
+    self._glFilterFits(
+        column, 'glGetSeparableFilter', 'column', target, format, type)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_520glGetSeparableFilterEjjjPvS0_S0_',
-        target, format, type, row, column, span,
+        target, format, type, row[0], column[0], span[0],
     )
 
   @overload(int, int, object)
@@ -13117,14 +13562,13 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         target, pname, params[0],
     )
 
-  @overload(int, int, int, int)
-  @overload(int, int, int, NoneType)
+  @overload(int, int, int, object)
   def glGetConvolutionFilter(
       self,
       target: int,
       format: int,
       type: int,
-      image: Optional[int],
+      image: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glGetConvolutionFilter(GLenum
@@ -13145,15 +13589,29 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    image : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    image : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least the
+      filter, as large as GL says it is, in 'format' and 'type': GL writes up
+      to so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. An int is taken as an address and passed on as
+      it is, as in C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_1_5::glGetConvolutionFilter(GLenum target,
     #      GLenum format, GLenum type, GLvoid *image)
+    image = self._memoryOf(image, None, True)
+    self._glFilterFits(
+        image, 'glGetConvolutionFilter', 'convolution', target, format, type)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_522glGetConvolutionFilterEjjjPv',
-        target, format, type, image,
+        target, format, type, image[0],
     )
 
   @overload(int, int, int, int, int, int)
@@ -13412,8 +13870,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         target, pname, params,
     )
 
-  @overload(int, int, int, int, int, int, int)
-  @overload(int, int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, int, object)
   def glConvolutionFilter2D(
       self,
       target: int,
@@ -13422,7 +13879,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       height: int,
       format: int,
       type: int,
-      image: Optional[int],
+      image: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glConvolutionFilter2D(GLenum
@@ -13453,20 +13910,38 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    image : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    image : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least the picture of
+      'width' by 'height' in 'format' and 'type', its rows as GL's unpack
+      state lays them out (GL is asked): GL reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused where GL reads anything. Where a pixel unpack buffer is bound,
+      GL takes an offset into it instead: an int, or None for 0, and memory
+      is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glConvolutionFilter2D(GLenum target, GLenum
     #      internalformat, GLsizei width, GLsizei height, GLenum format,
     #      GLenum type, const GLvoid *image)
+    image = self._memoryOf(image, None, False)
+    self._glPixelsFit(
+        image, 'glConvolutionFilter2D', False, width, height, 1, format,
+        type)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_521glConvolutionFilter2DEjjiijjPKv',
-        target, internalformat, width, height, format, type, image,
+        target, internalformat, width, height, format, type, image[0],
     )
 
-  @overload(int, int, int, int, int, int)
-  @overload(int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, object)
   def glConvolutionFilter1D(
       self,
       target: int,
@@ -13474,7 +13949,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       width: int,
       format: int,
       type: int,
-      image: Optional[int],
+      image: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glConvolutionFilter1D(GLenum
@@ -13502,16 +13977,33 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    image : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    image : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least the picture of
+      'width' in 'format' and 'type', its rows as GL's unpack state lays them
+      out (GL is asked): GL reads so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. An int is taken as an
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything. Where a pixel unpack buffer is bound, GL takes an
+      offset into it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glConvolutionFilter1D(GLenum target, GLenum
     #      internalformat, GLsizei width, GLenum format, GLenum type, const
     #      GLvoid *image)
+    image = self._memoryOf(image, None, False)
+    self._glPixelsFit(
+        image, 'glConvolutionFilter1D', False, width, 1, 1, format, type)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_521glConvolutionFilter1DEjjijjPKv',
-        target, internalformat, width, format, type, image,
+        target, internalformat, width, format, type, image[0],
     )
 
   @overload(int, int, int, int, int)
@@ -13555,8 +14047,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         target, start, x, y, width,
     )
 
-  @overload(int, int, int, int, int, int)
-  @overload(int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, object)
   def glColorSubTable(
       self,
       target: int,
@@ -13564,7 +14055,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       count: int,
       format: int,
       type: int,
-      data: Optional[int],
+      data: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glColorSubTable(GLenum target,
@@ -13592,16 +14083,33 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    data : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least the picture of
+      'count' in 'format' and 'type', its rows as GL's unpack state lays them
+      out (GL is asked): GL reads so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. An int is taken as an
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything. Where a pixel unpack buffer is bound, GL takes an
+      offset into it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glColorSubTable(GLenum target, GLsizei
     #      start, GLsizei count, GLenum format, GLenum type, const GLvoid
     #      *data)
+    data = self._memoryOf(data, None, False)
+    self._glPixelsFit(
+        data, 'glColorSubTable', False, count, 1, 1, format, type)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_515glColorSubTableEjiijjPKv',
-        target, start, count, format, type, data,
+        target, start, count, format, type, data[0],
     )
 
   @overload(int, int, object)
@@ -13704,14 +14212,13 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         target, pname, params[0],
     )
 
-  @overload(int, int, int, int)
-  @overload(int, int, int, NoneType)
+  @overload(int, int, int, object)
   def glGetColorTable(
       self,
       target: int,
       format: int,
       type: int,
-      table: Optional[int],
+      table: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glGetColorTable(GLenum target,
@@ -13732,15 +14239,29 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    table : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    table : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least the
+      table, as wide as GL says it is, in 'format' and 'type': GL writes up
+      to so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. An int is taken as an address and passed on as
+      it is, as in C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_1_5::glGetColorTable(GLenum target, GLenum
     #      format, GLenum type, GLvoid *table)
+    table = self._memoryOf(table, None, True)
+    self._glFilterFits(
+        table, 'glGetColorTable', 'colortable', target, format, type)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_515glGetColorTableEjjjPv',
-        target, format, type, table,
+        target, format, type, table[0],
     )
 
   @overload(int, int, int, int, int)
@@ -13886,8 +14407,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         target, pname, params[0],
     )
 
-  @overload(int, int, int, int, int, int)
-  @overload(int, int, int, int, int, NoneType)
+  @overload(int, int, int, int, int, object)
   def glColorTable(
       self,
       target: int,
@@ -13895,7 +14415,7 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
       width: int,
       format: int,
       type: int,
-      table: Optional[int],
+      table: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glColorTable(GLenum target, GLenum
@@ -13923,16 +14443,33 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    table : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    table : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least the picture of
+      'width' in 'format' and 'type', its rows as GL's unpack state lays them
+      out (GL is asked): GL reads so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. An int is taken as an
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything. Where a pixel unpack buffer is bound, GL takes an
+      offset into it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_1_5::glColorTable(GLenum target, GLenum
     #      internalformat, GLsizei width, GLenum format, GLenum type, const
     #      GLvoid *table)
+    table = self._memoryOf(table, None, False)
+    self._glPixelsFit(
+        table, 'glColorTable', False, width, 1, 1, format, type)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_512glColorTableEjjijjPKv',
-        target, internalformat, width, format, type, table,
+        target, internalformat, width, format, type, table[0],
     )
 
   @overload(object)
@@ -15684,14 +16221,13 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_513glWindowPos2dEdd', x, y,
     )
 
-  @overload(int, int, int, int)
-  @overload(int, int, int, NoneType)
+  @overload(int, int, int, object)
   def glSecondaryColorPointer(
       self,
       size: int,
       type: int,
       stride: int,
-      pointer: Optional[int],
+      pointer: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glSecondaryColorPointer(GLint
@@ -15712,16 +16248,23 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     stride : int
       Passed on as it is.
 
-    pointer : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pointer : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address. Memory of Python is
+      kept for OpenGL, which reads there as it draws, until it is told
+      another place: the program needs to keep nothing.
     """
+    from ..QtGui import QOpenGLContext
     #  void QOpenGLFunctions_1_5::glSecondaryColorPointer(GLint size, GLenum
     #      type, GLsizei stride, const GLvoid *pointer)
+    pointer = self._memoryOf(pointer, None, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_523glSecondaryColorPointerEijiPKv',
-        size, type, stride, pointer,
+        size, type, stride, pointer[0],
     )
+    QOpenGLContext._keepArray('glSecondaryColorPointer', pointer[1])
 
   @overload(object)
   def glSecondaryColor3usv(self, v: object) -> None:
@@ -16230,13 +16773,12 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
         red, green, blue,
     )
 
-  @overload(int, int, int)
-  @overload(int, int, NoneType)
+  @overload(int, int, object)
   def glFogCoordPointer(
       self,
       type: int,
       stride: int,
-      pointer: Optional[int],
+      pointer: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_5::glFogCoordPointer(GLenum type,
@@ -16254,16 +16796,23 @@ class QOpenGLFunctions_1_5(QAbstractOpenGLFunctions):
     stride : int
       Passed on as it is.
 
-    pointer : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    pointer : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address. Memory of Python is
+      kept for OpenGL, which reads there as it draws, until it is told
+      another place: the program needs to keep nothing.
     """
+    from ..QtGui import QOpenGLContext
     #  void QOpenGLFunctions_1_5::glFogCoordPointer(GLenum type, GLsizei
     #      stride, const GLvoid *pointer)
+    pointer = self._memoryOf(pointer, None, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_517glFogCoordPointerEjiPKv',
-        type, stride, pointer,
+        type, stride, pointer[0],
     )
+    QOpenGLContext._keepArray('glFogCoordPointer', pointer[1])
 
   @overload(object)
   def glFogCoorddv(self, coord: object) -> None:

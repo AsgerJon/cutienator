@@ -8,7 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QAbstractSkeleton
+from cutienator.Qt3DCore import QAbstractSkeleton, QSkeleton
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -19,6 +19,10 @@ class TestQAbstractSkeleton(CharonTest):
 
   __needed_application__ = QGuiApplication
 
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QSkeleton()
+    self.other = QSkeleton()
 
   def test_tr(self) -> None:
     """What 'tr' answers."""
@@ -31,3 +35,24 @@ class TestQAbstractSkeleton(CharonTest):
     self.assertAnswer(QAbstractSkeleton.tr('Hello World'), 'Hello World')
     self.assertAnswer(
         QAbstractSkeleton.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *Qt3DCore::QAbstractSkeleton::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
+
+  def test_joint_count(self) -> None:
+    """What 'jointCount' answers."""
+    one, other = self.one, self.other
+    #  int Qt3DCore::QAbstractSkeleton::jointCount() const
+    self.assertAnswer(one.jointCount(), 0)
+    self.assertAnswer(other.jointCount(), 0)
+
+  def test_joint_count_changed(self) -> None:
+    """What 'jointCountChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DCore::QAbstractSkeleton::jointCountChanged(int jointCount)
+    self.assertEmits(one.jointCountChanged, (2,), (2,))
+    self.assertEmits(other.jointCountChanged, (3,), (3,))

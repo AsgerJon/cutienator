@@ -3,12 +3,13 @@
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import os
 from typing import TYPE_CHECKING
 
 from . import MakingExpert, SampleExpert
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional, Tuple
+  from typing import Any, Dict, List, Optional, Tuple
 
   Pair = Tuple[str, str]
 
@@ -26,6 +27,9 @@ class ObjectExpert:
 
   Those written here are what a program would take; for any other class
   'MakingExpert' finds one. Each is given as Python writes it and as C++.
+
+  An object Qt alone makes is asked of its holder, as the legend of a QChart
+  of 'QChart().legend()'; 'holders.txt' has a line for each such class.
 
   In C++ an object that is handed over is never removed by the twin: Qt may
   take it over, and does so in Python too.
@@ -86,10 +90,35 @@ class ObjectExpert:
       'QGraphicsRectItem': (
           'QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))',),
       'QGraphicsWidget': ('QGraphicsWidget()',),
+      #  One that draws on something of its own.
+      'QPainter': (('QPainter(QPixmap(40, 30))',
+                    'QPainter(new QPixmap(40, 30))'),),
   }
+
+  #  Where no object that stands for the class is handed over: Qt reads it as
+  #  one of the class that is asked.
+  __exact_names__ = frozenset(('QSensorReading',))
 
   #  Private Variables
   __making_expert__ = None  # type: Optional[MakingExpert]
+  __known_holders__ = None  # type: Optional[Dict[str, List[str]]]
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def getHolders(self) -> Dict[str, List[str]]:
+    """Gives what 'holders.txt' says, by the class of Qt: how the holder is
+    made, or nothing where the call needs none, the call, and the type C++
+    says it gives."""
+    if self.__known_holders__ is None:
+      path = os.path.join(
+          os.path.dirname(os.path.abspath(__file__)), 'holders.txt')
+      with open(path, encoding='utf-8') as file:
+        rows = [[each.strip() for each in line.split(' | ')]
+                for line in file if ' | ' in line and line[0] != '#']
+      self.__known_holders__ = {row[0]: row[1:] for row in rows}
+    return self.__known_holders__
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,6 +149,41 @@ class ObjectExpert:
       return ()
     return self.__making_expert__.findStandIns(cuteClass)
 
+  def findSpare(self, qtClass: str) -> List[Dict[str, Any]]:
+    """Gives the ways to an object of a class that is not simply made: from
+    its holder, or in its place one of the nearest class built on it. Each is
+    what the test and the twin are to know of it."""
+    out = []
+    if qtClass in self.getHolders():
+      made, call, gives, *cpp = self.getHolders()[qtClass]
+      if not cpp:
+        #  What a call gives on the way is an address.
+        asked = SampleExpert.writeCpp(call).replace(').', ')->')
+        cpp = ['%s%s' % ('*' if gives.endswith('*') else '', (
+            '(new %s)->%s' % (SampleExpert.writeCpp(made), asked)
+            if made else asked))]
+      words = 'one', 'other'
+      asking = '%sHolder.' + call.replace('%', '%%') if made and (
+          'HOLDER' not in call) else call.replace('HOLDER', '%sHolder')
+      out.append({
+          'holders': {'%sHolder' % word: made for word in words if made},
+          'objects': {word: asking % word if made else call
+                      for word in words},
+          'cppObjects': {word: cpp[0] for word in words},
+          'cppHow': 'auto ' if gives[-1] not in '*&' else 'auto &',
+          'objectClass': qtClass})
+    cuteClass = self.__making_expert__.findCuteClass(qtClass)
+    if cuteClass is not None and qtClass not in self.__stand_ins__:
+      made = self.__making_expert__.findStandIns(cuteClass)
+      if made:
+        pairs = [*zip(('one', 'other'), (made[0], made[-1]))]
+        out.append({
+            'holders': {}, 'cppHow': '',
+            'objects': {word: text for word, (text, _) in pairs},
+            'cppObjects': {word: text for word, (_, text) in pairs},
+            'objectClass': self.findClassName(made[0][1])})
+    return out
+
   def findHanded(self, qtClass: str, turn: int) -> Optional[Pair]:
     """Gives the object handed over for the address of one of a class, or
     None where Charon has none. 'turn' says which of them."""
@@ -127,11 +191,13 @@ class ObjectExpert:
         qtClass, ()) or self.__stand_ins__.get(qtClass, ())
     if texts:
       text = texts[turn % len(texts)]
-      return text, SampleExpert.writeCpp(text)
+      return text if isinstance(text, tuple) else (
+          text, SampleExpert.writeCpp(text))
     cuteClass = self.__making_expert__.findCuteClass(qtClass)
-    if cuteClass is None or not MakingExpert.isObjectClass(cuteClass):
+    if cuteClass is None or not MakingExpert.isObjectClass(cuteClass) or (
+        qtClass in self.__exact_names__):
       return None
     made = self.__making_expert__.findMakings(cuteClass)
-    if not made and MakingExpert.isAbstract(cuteClass):
+    if not made:
       made = self.__making_expert__.findStandIns(cuteClass)
     return made[turn % len(made)] if made else None

@@ -7,8 +7,9 @@ TestQObject asks each function of QObject what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QEvent, QList, QMetaMethod, QObject
-from cutienator.QtCore import QThread, QTimerEvent, QVariant, Qt
+from cutienator.QtCore import QByteArray, QChildEvent, QEvent, QList
+from cutienator.QtCore import QMetaMethod, QObject, QThread, QTimerEvent
+from cutienator.QtCore import QVariant, Qt
 
 from tests.charon_test import CharonTest
 
@@ -375,6 +376,15 @@ class TestQObject(CharonTest):
     one.timerEvent(event)
     event = QTimerEvent(5)
     other.timerEvent(event)
+
+  def test_child_event(self) -> None:
+    """What 'childEvent' answers."""
+    one, other = self.one, self.other
+    #  void QObject::childEvent(QChildEvent *event)
+    event = QChildEvent(QEvent.Type.ChildAdded, QObject())
+    one.childEvent(event)
+    event = QChildEvent(QEvent.Type.ChildAdded, QObject())
+    other.childEvent(event)
 
   def test_custom_event(self) -> None:
     """What 'customEvent' answers."""

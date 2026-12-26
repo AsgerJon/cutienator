@@ -22,17 +22,17 @@ class TestQDragEnterEvent(CharonTest):
   def setUp(self) -> None:
     """The objects the calls are made on."""
     self.one = QDragEnterEvent(
-        QPoint(3, -4),
-        Qt.DropActions.CopyAction,
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
         QMimeData(),
-        Qt.MouseButtons.LeftButton,
-        Qt.KeyboardModifiers.ShiftModifier)
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
     self.other = QDragEnterEvent(
-        QPoint(-7, 5),
-        Qt.DropActions.TargetMoveAction,
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
         QMimeData(),
-        Qt.MouseButtons.MouseButtonMask,
-        Qt.KeyboardModifiers.KeyboardModifierMask)
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
 
   def test_clone(self) -> None:
     """What 'clone' answers."""
@@ -53,6 +53,13 @@ class TestQDragEnterEvent(CharonTest):
         data5,
         Qt.MouseButtons.LeftButton,
         Qt.KeyboardModifiers.ShiftModifier)
+    self.assertAnswer(made.answerRect(), QRect(3, -4, 1, 1))
+    self.assertAnswer(made.pos(), QPoint(3, -4))
+    self.assertAnswer(made.posF(), QPointF(3.0, -4.0))
+    self.assertAnswer(
+        made.keyboardModifiers(), Qt.KeyboardModifiers.ShiftModifier)
+    self.assertAnswer(made.position(), QPointF(3.0, -4.0))
+    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
     data6 = QMimeData()
     made = QDragEnterEvent(
         QPoint(-7, 5),
@@ -87,7 +94,10 @@ class TestQDragEnterEvent(CharonTest):
     self.assertAnswer(made.answerRect(), QRect(2, -2, 1, 1))
     self.assertAnswer(made.pos(), QPoint(2, -2))
     self.assertAnswer(made.posF(), QPointF(1.5, -2.0))
+    self.assertAnswer(
+        made.keyboardModifiers(), Qt.KeyboardModifiers.ShiftModifier)
     self.assertAnswer(made.position(), QPointF(1.5, -2.0))
+    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
     data8 = QMimeData()
     made = QDragEnterEvent(
         QPointF(-0.75, 3.25),

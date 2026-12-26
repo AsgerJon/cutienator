@@ -9,7 +9,9 @@ QPaintEngine binding of the Qt C++
 #  'drawPolygon', 'drawRects', written by hand on 2026-12-18, and
 #  '_needState', '_notBelowNone', written by hand on 2026-12-24, and
 #  '__ugly_class__', written by hand on 2026-12-24, and 'painter', written by
-#  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-24, and '_needPainter', '_needDevice' and where they are
+#  asked, written by hand on 2026-12-26, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -759,6 +761,28 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     paints with it, after 'painter.begin(...)'."""
     raise RuntimeError(' '.join(infoSpec.split()))
 
+  def _needPainter(self) -> None:
+    """Refuses a function of an engine of Qt's own that draws, or ends what
+    was begun, while no QPainter paints with it: Qt draws on what is not
+    there, which ended the program. Written by hand on 2026-12-26 (the
+    ledger's P329)."""
+    if self.uglySide.isOurs() or self.isActive():
+      return
+    infoSpec = """No QPainter paints with this QPaintEngine: it draws after
+    'painter.begin(...)' of one on its device, and until 'painter.end()'."""
+    raise RuntimeError(' '.join(infoSpec.split()))
+
+  def _needDevice(self, device: Optional[QPaintDevice]) -> None:
+    """Refuses a device that is of another engine: Qt takes it for one of the
+    class the engine draws on, without a look. Written by hand on 2026-12-26
+    (the ledger's P329)."""
+    if device is not None and self._addressOf(
+        device.paintEngine()) == self._addressOf(self):
+      return
+    infoSpec = """This QPaintEngine is of another device: it begins on the
+    one whose 'paintEngine()' it is, as 'painter.begin(...)' has it do."""
+    raise ValueError(' '.join(infoSpec.split()))
+
   @staticmethod
   def _notBelowNone(count: int, name: str) -> None:
     """Refuses a count below 0, which Qt counts down for ever. Written by
@@ -918,6 +942,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._needDevice(pdev)
     return self.uglySide.call(
         'ritual_ZN12QPaintEngine5beginEP12QPaintDevice',
         self._addressOf(pdev, 'QPaintDevice'),
@@ -947,6 +972,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._needPainter()
     return self.uglySide.call('ritual_ZN12QPaintEngine3endEv')
 
   @overload(QPaintEngineState)
@@ -982,6 +1008,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._needPainter()
     self.uglySide.call(
         'ritual_ZN12QPaintEngine11updateStateERK17QPaintEngineState',
         self._valueOf(state),
@@ -1003,6 +1030,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       an element does not fit.
     """
     #  void QPaintEngine::drawRects(const QList<QRect> &rects)
+    self._needPainter()
     self.uglySide.call(
         'ritual_listed_ZN12QPaintEngine9drawRectsEPK5QRecti',
         self._valueOf(rects),
@@ -1024,6 +1052,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       an element does not fit.
     """
     #  void QPaintEngine::drawRects(const QList<QRectF> &rects)
+    self._needPainter()
     self.uglySide.call(
         'ritual_listed_ZN12QPaintEngine9drawRectsEPK6QRectFi',
         self._valueOf(rects),
@@ -1057,6 +1086,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       below 0: Qt counts it down to 0 and never gets there.
     """
     #  void QPaintEngine::drawRects(const QRect *rects, int rectCount)
+    self._needPainter()
     self._notBelowNone(rectCount, 'rectCount')
     self._oneThere(rects, rectCount, 'QPaintEngine::drawRects')
     self.uglySide.call(
@@ -1091,6 +1121,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       below 0: Qt counts it down to 0 and never gets there.
     """
     #  void QPaintEngine::drawRects(const QRectF *rects, int rectCount)
+    self._needPainter()
     self._notBelowNone(rectCount, 'rectCount')
     self._oneThere(rects, rectCount, 'QPaintEngine::drawRects')
     self.uglySide.call(
@@ -1114,6 +1145,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       an element does not fit.
     """
     #  void QPaintEngine::drawLines(const QList<QLine> &lines)
+    self._needPainter()
     self.uglySide.call(
         'ritual_listed_ZN12QPaintEngine9drawLinesEPK5QLinei',
         self._valueOf(lines),
@@ -1135,6 +1167,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       an element does not fit.
     """
     #  void QPaintEngine::drawLines(const QList<QLineF> &lines)
+    self._needPainter()
     self.uglySide.call(
         'ritual_listed_ZN12QPaintEngine9drawLinesEPK6QLineFi',
         self._valueOf(lines),
@@ -1168,6 +1201,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       below 0: Qt counts it down to 0 and never gets there.
     """
     #  void QPaintEngine::drawLines(const QLine *lines, int lineCount)
+    self._needPainter()
     self._notBelowNone(lineCount, 'lineCount')
     self._oneThere(lines, lineCount, 'QPaintEngine::drawLines')
     self.uglySide.call(
@@ -1202,6 +1236,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       below 0: Qt counts it down to 0 and never gets there.
     """
     #  void QPaintEngine::drawLines(const QLineF *lines, int lineCount)
+    self._needPainter()
     self._notBelowNone(lineCount, 'lineCount')
     self._oneThere(lines, lineCount, 'QPaintEngine::drawLines')
     self.uglySide.call(
@@ -1224,6 +1259,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  void QPaintEngine::drawEllipse(const QRectF &r)
+    self._needPainter()
     ritual = 'ritual_ZN12QPaintEngine11drawEllipseERK6QRectF'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QPaintEngine11drawEllipseERK6QRectF'
@@ -1243,6 +1279,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  void QPaintEngine::drawEllipse(const QRect &r)
+    self._needPainter()
     ritual = 'ritual_ZN12QPaintEngine11drawEllipseERK5QRect'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QPaintEngine11drawEllipseERK5QRect'
@@ -1263,6 +1300,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  void QPaintEngine::drawPath(const QPainterPath &path)
+    self._needPainter()
     ritual = 'ritual_ZN12QPaintEngine8drawPathERK12QPainterPath'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QPaintEngine8drawPathERK12QPainterPath'
@@ -1284,6 +1322,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       an element does not fit.
     """
     #  void QPaintEngine::drawPoints(const QList<QPointF> &points)
+    self._needPainter()
     self.uglySide.call(
         'ritual_listed_ZN12QPaintEngine10drawPointsEPK7QPointFi',
         self._valueOf(points),
@@ -1305,6 +1344,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       an element does not fit.
     """
     #  void QPaintEngine::drawPoints(const QList<QPoint> &points)
+    self._needPainter()
     self.uglySide.call(
         'ritual_listed_ZN12QPaintEngine10drawPointsEPK6QPointi',
         self._valueOf(points),
@@ -1337,6 +1377,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       or above 0 where it is None: Qt reads so many from there on.
     """
     #  void QPaintEngine::drawPoints(const QPointF *points, int pointCount)
+    self._needPainter()
     self._notBelowNone(pointCount, 'pointCount')
     self._oneThere(points, pointCount, 'QPaintEngine::drawPoints')
     self.uglySide.call(
@@ -1371,6 +1412,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       below 0: Qt counts it down to 0 and never gets there.
     """
     #  void QPaintEngine::drawPoints(const QPoint *points, int pointCount)
+    self._needPainter()
     self._notBelowNone(pointCount, 'pointCount')
     self._oneThere(points, pointCount, 'QPaintEngine::drawPoints')
     self.uglySide.call(
@@ -1403,6 +1445,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     """
     #  void QPaintEngine::drawPolygon(const QList<QPointF> &points,
     #      PolygonDrawMode mode)
+    self._needPainter()
     self.uglySide.call(
         'ritual_listed_ZN12QPaintEngine11drawPolygonEPK7QPointFiNS_15Polygo'
         'nDrawModeE',
@@ -1434,6 +1477,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     """
     #  void QPaintEngine::drawPolygon(const QList<QPoint> &points,
     #      PolygonDrawMode mode)
+    self._needPainter()
     self.uglySide.call(
         'ritual_listed_ZN12QPaintEngine11drawPolygonEPK6QPointiNS_15Polygon'
         'DrawModeE',
@@ -1476,6 +1520,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     """
     #  void QPaintEngine::drawPolygon(const QPointF *points, int pointCount,
     #      PolygonDrawMode mode)
+    self._needPainter()
     self._oneThere(points, pointCount, 'QPaintEngine::drawPolygon')
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine11drawPolygonEPK7QPointFiNS_15PolygonDr'
@@ -1519,6 +1564,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     """
     #  void QPaintEngine::drawPolygon(const QPoint *points, int pointCount,
     #      PolygonDrawMode mode)
+    self._needPainter()
     self._oneThere(points, pointCount, 'QPaintEngine::drawPolygon')
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine11drawPolygonEPK6QPointiNS_15PolygonDra'
@@ -1569,6 +1615,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._needPainter()
     self.uglySide.call(
         'ritual_ZN12QPaintEngine10drawPixmapERK6QRectFRK7QPixmapS2_',
         self._valueOf(r), self._valueOf(pm), self._valueOf(sr),
@@ -1595,6 +1642,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     """
     #  void QPaintEngine::drawTextItem(const QPointF &p, const QTextItem
     #      &textItem)
+    self._needPainter()
     ritual = 'ritual_ZN12QPaintEngine12drawTextItemERK7QPointFRK9QTextItem'
     if self.uglySide.isOurs():
       ritual = (
@@ -1626,6 +1674,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     """
     #  void QPaintEngine::drawTiledPixmap(const QRectF &r, const QPixmap
     #      &pixmap, const QPointF &s)
+    self._needPainter()
     ritual = (
         'ritual_ZN12QPaintEngine15drawTiledPixmapERK6QRectFRK7QPixmapRK7QPo'
         'intF')
@@ -1673,6 +1722,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     """
     #  void QPaintEngine::drawImage(const QRectF &r, const QImage &pm, const
     #      QRectF &sr, Qt::ImageConversionFlags flags)
+    self._needPainter()
     ritual = (
         'ritual_ZN12QPaintEngine9drawImageERK6QRectFRK6QImageS2_6QFlagsIN2Q'
         't19ImageConversionFlagEE')

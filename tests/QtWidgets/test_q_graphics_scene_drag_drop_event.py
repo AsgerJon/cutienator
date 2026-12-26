@@ -22,8 +22,10 @@ class TestQGraphicsSceneDragDropEvent(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QGraphicsSceneDragDropEvent(QEvent.Type.Timer)
-    self.other = QGraphicsSceneDragDropEvent()
+    self.one = QGraphicsSceneDragDropEvent(
+        QEvent.Type.GraphicsSceneDragEnter)
+    self.other = QGraphicsSceneDragDropEvent(
+        QEvent.Type.GraphicsSceneDragEnter)
 
   def test_pos(self) -> None:
     """What 'pos' answers."""
@@ -180,6 +182,7 @@ class TestQGraphicsSceneDragDropEvent(CharonTest):
     """What a new QGraphicsSceneDragDropEvent answers."""
     #  QGraphicsSceneDragDropEvent::QGraphicsSceneDragDropEvent(Type type)
     made = QGraphicsSceneDragDropEvent(QEvent.Type.Timer)
+    self.assertAnswer(made.type(), QEvent.Type.Timer)
     made = QGraphicsSceneDragDropEvent(QEvent.Type.MaxUser)
     self.assertAnswer(made.type(), QEvent.Type.MaxUser)
     made = QGraphicsSceneDragDropEvent()

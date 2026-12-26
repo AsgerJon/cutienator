@@ -9,7 +9,7 @@ Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QObject, Qt
-from cutienator.QtGui import QBrush, QColor
+from cutienator.QtGui import QBrush, QColor, QPainter, QPixmap
 from cutienator.QtWidgets import QApplication, QGraphicsOpacityEffect
 
 from tests.charon_test import CharonTest
@@ -112,3 +112,12 @@ class TestQGraphicsOpacityEffect(CharonTest):
         other.opacityMaskChanged,
         (QBrush(QColor(200, 100, 50), Qt.BrushStyle.Dense4Pattern),),
         (QBrush(QColor(200, 100, 50, 255), Qt.BrushStyle(5)),))
+
+  def test_draw(self) -> None:
+    """What 'draw' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsOpacityEffect::draw(QPainter *painter)
+    painter = QPainter(QPixmap(40, 30))
+    one.draw(painter)
+    painter2 = QPainter(QPixmap(40, 30))
+    other.draw(painter2)

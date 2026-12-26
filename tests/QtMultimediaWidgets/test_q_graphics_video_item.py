@@ -9,9 +9,11 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QPointF, QRectF, QSizeF, QTimerEvent, Qt
+from cutienator.QtGui import QPainter, QPixmap
 from cutienator.QtMultimedia import QVideoSink
 from cutienator.QtMultimediaWidgets import QGraphicsVideoItem
 from cutienator.QtWidgets import QApplication, QGraphicsRectItem
+from cutienator.QtWidgets import QStyleOptionGraphicsItem, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -145,6 +147,20 @@ class TestQGraphicsVideoItem(CharonTest):
     parent2 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
     made = QGraphicsVideoItem(parent2)
     made = QGraphicsVideoItem()
+
+  def test_paint(self) -> None:
+    """What 'paint' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsVideoItem::paint(QPainter *painter, const
+    #      QStyleOptionGraphicsItem *option, QWidget *widget)
+    painter = QPainter(QPixmap(40, 30))
+    widget = QWidget()
+    one.paint(painter, QStyleOptionGraphicsItem(), widget)
+    painter2 = QPainter(QPixmap(40, 30))
+    widget2 = QWidget()
+    other.paint(painter2, QStyleOptionGraphicsItem(), widget2)
+    painter3 = QPainter(QPixmap(40, 30))
+    one.paint(painter3, QStyleOptionGraphicsItem())
 
   def test_native_size_changed(self) -> None:
     """What 'nativeSizeChanged' answers."""

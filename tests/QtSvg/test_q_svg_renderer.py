@@ -8,7 +8,7 @@ TestQSvgRenderer asks each function of QSvgRenderer what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QByteArray, QObject, QRect, QRectF, QSize, Qt
-from cutienator.QtGui import QGuiApplication, QTransform
+from cutienator.QtGui import QGuiApplication, QPainter, QPixmap, QTransform
 from cutienator.QtSvg import QSvgRenderer
 
 from tests.charon_test import CharonTest
@@ -183,6 +183,28 @@ class TestQSvgRenderer(CharonTest):
     parent6 = QObject()
     made = QSvgRenderer(QByteArray(b'abcdefgh'), parent6)
     made = QSvgRenderer(QByteArray(b'Hello World'))
+
+  def test_render(self) -> None:
+    """What 'render' answers."""
+    one, other = self.one, self.other
+    #  void QSvgRenderer::render(QPainter *p)
+    p = QPainter(QPixmap(40, 30))
+    one.render(p)
+    p2 = QPainter(QPixmap(40, 30))
+    other.render(p2)
+    #  void QSvgRenderer::render(QPainter *p, const QRectF &bounds)
+    p3 = QPainter(QPixmap(40, 30))
+    one.render(p3, QRectF(1.5, 2.0, 40.0, 30.5))
+    p4 = QPainter(QPixmap(40, 30))
+    other.render(p4, QRectF(-5.25, 10.0, 25.0, 15.0))
+    #  void QSvgRenderer::render(QPainter *p, const QString &elementId, const
+    #      QRectF &bounds)
+    p5 = QPainter(QPixmap(40, 30))
+    one.render(p5, 'Hello World', QRectF(1.5, 2.0, 40.0, 30.5))
+    p6 = QPainter(QPixmap(40, 30))
+    other.render(p6, 'abcdefgh', QRectF(-5.25, 10.0, 25.0, 15.0))
+    p7 = QPainter(QPixmap(40, 30))
+    one.render(p7, 'Hello World')
 
   def test_repaint_needed(self) -> None:
     """What 'repaintNeeded' answers."""

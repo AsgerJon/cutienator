@@ -8,8 +8,9 @@ TestQListWidget asks each function of QListWidget what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QItemSelectionModel, QList, QMimeData
-from cutienator.QtCore import QModelIndex, QPoint, QRect, QSize, QStringList
-from cutienator.QtCore import Qt
+from cutienator.QtCore import QModelIndex, QPoint, QPointF, QRect, QSize
+from cutienator.QtCore import QStringList, Qt
+from cutienator.QtGui import QDropEvent
 from cutienator.QtWidgets import QAbstractItemView, QApplication, QListWidget
 from cutienator.QtWidgets import QListWidgetItem, QWidget
 
@@ -432,6 +433,25 @@ class TestQListWidget(CharonTest):
     one.removeItemWidget(item)
     item2 = QListWidgetItem('abcdefgh')
     other.removeItemWidget(item2)
+
+  def test_drop_event(self) -> None:
+    """What 'dropEvent' answers."""
+    one, other = self.one, self.other
+    #  void QListWidget::dropEvent(QDropEvent *event)
+    event = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dropEvent(event)
+    event = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dropEvent(event)
 
   def test_scroll_to_item(self) -> None:
     """What 'scrollToItem' answers."""

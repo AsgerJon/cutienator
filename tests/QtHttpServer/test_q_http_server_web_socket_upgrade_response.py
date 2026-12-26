@@ -17,6 +17,10 @@ from tests.charon_test import CharonTest
 class TestQHttpServerWebSocketUpgradeResponse(CharonTest):
   """The functions of QHttpServerWebSocketUpgradeResponse."""
 
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QHttpServerWebSocketUpgradeResponse.accept()
+    self.other = QHttpServerWebSocketUpgradeResponse.accept()
 
   def test_accept(self) -> None:
     """What 'accept' answers."""
@@ -69,3 +73,36 @@ class TestQHttpServerWebSocketUpgradeResponse(CharonTest):
         QHttpServerWebSocketUpgradeResponse.ResponseType.PassToNext)
     self.assertAnswer(given.denyStatus(), 403)
     self.assertAnswer(given.denyMessage(), QByteArray(b'Forbidden'))
+
+  def test_type(self) -> None:
+    """What 'type' answers."""
+    one, other = self.one, self.other
+    #  ResponseType QHttpServerWebSocketUpgradeResponse::type() const
+    self.assertAnswer(
+        one.type(), QHttpServerWebSocketUpgradeResponse.ResponseType.Accept)
+    self.assertAnswer(
+        other.type(),
+        QHttpServerWebSocketUpgradeResponse.ResponseType.Accept)
+
+  def test_deny_status(self) -> None:
+    """What 'denyStatus' answers."""
+    one, other = self.one, self.other
+    #  int QHttpServerWebSocketUpgradeResponse::denyStatus() const
+    self.assertAnswer(one.denyStatus(), 403)
+    self.assertAnswer(other.denyStatus(), 403)
+
+  def test_deny_message(self) -> None:
+    """What 'denyMessage' answers."""
+    one, other = self.one, self.other
+    #  const QByteArray &QHttpServerWebSocketUpgradeResponse::denyMessage()
+    #      const
+    self.assertAnswer(one.denyMessage(), QByteArray(b'Forbidden'))
+    self.assertAnswer(other.denyMessage(), QByteArray(b'Forbidden'))
+
+  def test_made(self) -> None:
+    """What a new QHttpServerWebSocketUpgradeResponse answers."""
+    one, other = self.one, self.other
+    #  QHttpServerWebSocketUpgradeResponse::QHttpServerWebSocketUpgradeRespon
+    #      se(const QHttpServerWebSocketUpgradeResponse &other)
+    made = QHttpServerWebSocketUpgradeResponse(other)
+    made = QHttpServerWebSocketUpgradeResponse(one)

@@ -366,9 +366,14 @@ public:
       int cuteHandled = 0;
       CuteQGraphicsPixmapItemCall0 cuteCall = reinterpret_cast<CuteQGraphicsPixmapItemCall0>(taken[0]);
       const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled && cuteGiven)
+      if (cuteHandled && cuteGiven) {
+        //  A copy: what Qt asks below may be the program's as well, and its
+        //  answer takes the place of this one. By hand on 2026-12-26 (the
+        //  ledger's P334).
+        const QRectF cuteOne = *cuteGiven;
         return cuteBounds(
-            this, *cuteGiven, QGraphicsPixmapItem::boundingRect());
+            this, cuteOne, QGraphicsPixmapItem::boundingRect());
+      }
     }
     return QGraphicsPixmapItem::boundingRect();
   }

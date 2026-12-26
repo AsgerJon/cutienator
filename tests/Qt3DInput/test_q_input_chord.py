@@ -8,7 +8,7 @@ TestQInputChord asks each function of QInputChord what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.Qt3DCore import QNode
-from cutienator.Qt3DInput import QInputChord
+from cutienator.Qt3DInput import QActionInput, QInputChord
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -73,6 +73,30 @@ class TestQInputChord(CharonTest):
     parent2 = QNode()
     made = QInputChord(parent2)
     made = QInputChord()
+
+  def test_add_chord(self) -> None:
+    """What 'addChord' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QInputChord::addChord(QAbstractActionInput *input)
+    input = QActionInput()
+    one.addChord(input)
+    self.assertEqual(len(one.chords()), 1)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    input2 = QActionInput()
+    other.addChord(input2)
+    self.assertEqual(len(other.chords()), 1)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_remove_chord(self) -> None:
+    """What 'removeChord' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QInputChord::removeChord(QAbstractActionInput *input)
+    input = QActionInput()
+    one.removeChord(input)
+    input2 = QActionInput()
+    other.removeChord(input2)
 
   def test_timeout_changed(self) -> None:
     """What 'timeoutChanged' answers."""

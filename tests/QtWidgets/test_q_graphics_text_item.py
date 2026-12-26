@@ -9,11 +9,15 @@ in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QPointF, QRectF, QVariant, Qt
-from cutienator.QtGui import QColor, QFocusEvent, QFont, QKeyEvent
-from cutienator.QtGui import QPainterPath, QTextCursor, QTextDocument
+from cutienator.QtGui import QColor, QFocusEvent, QFont, QInputMethodEvent
+from cutienator.QtGui import QKeyEvent, QPainter, QPainterPath, QPixmap
+from cutienator.QtGui import QTextCursor, QTextDocument
 from cutienator.QtWidgets import QApplication, QGraphicsItem
-from cutienator.QtWidgets import QGraphicsRectItem, QGraphicsSceneHoverEvent
+from cutienator.QtWidgets import QGraphicsRectItem
+from cutienator.QtWidgets import QGraphicsSceneDragDropEvent
+from cutienator.QtWidgets import QGraphicsSceneHoverEvent
 from cutienator.QtWidgets import QGraphicsSceneMouseEvent, QGraphicsTextItem
+from cutienator.QtWidgets import QStyleOptionGraphicsItem, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -581,6 +585,18 @@ class TestQGraphicsTextItem(CharonTest):
     self.assertAnswer(made.toPlainText(), 'Hello World')
     self.assertEqual(len(made.children()), 1)
 
+  def test_paint(self) -> None:
+    """What 'paint' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsTextItem::paint(QPainter *painter, const
+    #      QStyleOptionGraphicsItem *option, QWidget *widget)
+    painter = QPainter(QPixmap(40, 30))
+    widget = QWidget()
+    one.paint(painter, QStyleOptionGraphicsItem(), widget)
+    painter2 = QPainter(QPixmap(40, 30))
+    widget2 = QWidget()
+    other.paint(painter2, QStyleOptionGraphicsItem(), widget2)
+
   def test_adjust_size(self) -> None:
     """What 'adjustSize' answers."""
     one, other = self.one, self.other
@@ -660,6 +676,54 @@ class TestQGraphicsTextItem(CharonTest):
     one.focusOutEvent(event)
     event = QFocusEvent(QEvent.Type.FocusOut, Qt.FocusReason.TabFocusReason)
     other.focusOutEvent(event)
+
+  def test_drag_enter_event(self) -> None:
+    """What 'dragEnterEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsTextItem::dragEnterEvent(QGraphicsSceneDragDropEvent
+    #      *event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    one.dragEnterEvent(event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    other.dragEnterEvent(event)
+
+  def test_drag_leave_event(self) -> None:
+    """What 'dragLeaveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsTextItem::dragLeaveEvent(QGraphicsSceneDragDropEvent
+    #      *event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    one.dragLeaveEvent(event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    other.dragLeaveEvent(event)
+
+  def test_drag_move_event(self) -> None:
+    """What 'dragMoveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsTextItem::dragMoveEvent(QGraphicsSceneDragDropEvent
+    #      *event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    one.dragMoveEvent(event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    other.dragMoveEvent(event)
+
+  def test_drop_event(self) -> None:
+    """What 'dropEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsTextItem::dropEvent(QGraphicsSceneDragDropEvent *event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    one.dropEvent(event)
+    event = QGraphicsSceneDragDropEvent(QEvent.Type.GraphicsSceneDragEnter)
+    other.dropEvent(event)
+
+  def test_input_method_event(self) -> None:
+    """What 'inputMethodEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsTextItem::inputMethodEvent(QInputMethodEvent *event)
+    event = QInputMethodEvent()
+    one.inputMethodEvent(event)
+    event = QInputMethodEvent()
+    other.inputMethodEvent(event)
 
   def test_hover_enter_event(self) -> None:
     """What 'hoverEnterEvent' answers."""

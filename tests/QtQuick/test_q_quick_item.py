@@ -7,10 +7,12 @@ TestQQuickItem asks each function of QQuickItem what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QObject, QPoint, QPointF, QRectF, QSize
-from cutienator.QtCore import QSizeF, QVariant, Qt
-from cutienator.QtGui import QCursor, QFocusEvent, QGuiApplication, QKeyEvent
-from cutienator.QtGui import QMouseEvent, QTransform, QWheelEvent
+from cutienator.QtCore import QEvent, QMimeData, QObject, QPoint, QPointF
+from cutienator.QtCore import QRectF, QSize, QSizeF, QVariant, Qt
+from cutienator.QtGui import QCursor, QDragEnterEvent, QDragLeaveEvent
+from cutienator.QtGui import QDragMoveEvent, QDropEvent, QFocusEvent
+from cutienator.QtGui import QGuiApplication, QHoverEvent, QInputMethodEvent
+from cutienator.QtGui import QKeyEvent, QMouseEvent, QTransform, QWheelEvent
 from cutienator.QtQml import QJSValue
 from cutienator.QtQuick import QQuickItem
 
@@ -1428,6 +1430,15 @@ class TestQQuickItem(CharonTest):
         QEvent.Type.KeyRelease, 65, Qt.KeyboardModifier.ShiftModifier, 'A')
     other.keyReleaseEvent(event)
 
+  def test_input_method_event(self) -> None:
+    """What 'inputMethodEvent' answers."""
+    one, other = self.one, self.other
+    #  void QQuickItem::inputMethodEvent(QInputMethodEvent *a0)
+    a0 = QInputMethodEvent()
+    one.inputMethodEvent(a0)
+    a0 = QInputMethodEvent()
+    other.inputMethodEvent(a0)
+
   def test_focus_in_event(self) -> None:
     """What 'focusInEvent' answers."""
     one, other = self.one, self.other
@@ -1568,6 +1579,123 @@ class TestQQuickItem(CharonTest):
         Qt.ScrollPhase.NoScrollPhase,
         False)
     other.wheelEvent(event)
+
+  def test_hover_enter_event(self) -> None:
+    """What 'hoverEnterEvent' answers."""
+    one, other = self.one, self.other
+    #  void QQuickItem::hoverEnterEvent(QHoverEvent *event)
+    event = QHoverEvent(
+        QEvent.Type.HoverMove,
+        QPointF(1.5, 2.0),
+        QPointF(11.5, 12.0),
+        QPointF(3.0, 4.5))
+    one.hoverEnterEvent(event)
+    event = QHoverEvent(
+        QEvent.Type.HoverMove,
+        QPointF(1.5, 2.0),
+        QPointF(11.5, 12.0),
+        QPointF(3.0, 4.5))
+    other.hoverEnterEvent(event)
+
+  def test_hover_move_event(self) -> None:
+    """What 'hoverMoveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QQuickItem::hoverMoveEvent(QHoverEvent *event)
+    event = QHoverEvent(
+        QEvent.Type.HoverMove,
+        QPointF(1.5, 2.0),
+        QPointF(11.5, 12.0),
+        QPointF(3.0, 4.5))
+    one.hoverMoveEvent(event)
+    event = QHoverEvent(
+        QEvent.Type.HoverMove,
+        QPointF(1.5, 2.0),
+        QPointF(11.5, 12.0),
+        QPointF(3.0, 4.5))
+    other.hoverMoveEvent(event)
+
+  def test_hover_leave_event(self) -> None:
+    """What 'hoverLeaveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QQuickItem::hoverLeaveEvent(QHoverEvent *event)
+    event = QHoverEvent(
+        QEvent.Type.HoverMove,
+        QPointF(1.5, 2.0),
+        QPointF(11.5, 12.0),
+        QPointF(3.0, 4.5))
+    one.hoverLeaveEvent(event)
+    event = QHoverEvent(
+        QEvent.Type.HoverMove,
+        QPointF(1.5, 2.0),
+        QPointF(11.5, 12.0),
+        QPointF(3.0, 4.5))
+    other.hoverLeaveEvent(event)
+
+  def test_drag_enter_event(self) -> None:
+    """What 'dragEnterEvent' answers."""
+    one, other = self.one, self.other
+    #  void QQuickItem::dragEnterEvent(QDragEnterEvent *a0)
+    a0 = QDragEnterEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dragEnterEvent(a0)
+    a0 = QDragEnterEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dragEnterEvent(a0)
+
+  def test_drag_move_event(self) -> None:
+    """What 'dragMoveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QQuickItem::dragMoveEvent(QDragMoveEvent *a0)
+    a0 = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dragMoveEvent(a0)
+    a0 = QDragMoveEvent(
+        QPoint(3, 4),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dragMoveEvent(a0)
+
+  def test_drag_leave_event(self) -> None:
+    """What 'dragLeaveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QQuickItem::dragLeaveEvent(QDragLeaveEvent *a0)
+    a0 = QDragLeaveEvent()
+    one.dragLeaveEvent(a0)
+    a0 = QDragLeaveEvent()
+    other.dragLeaveEvent(a0)
+
+  def test_drop_event(self) -> None:
+    """What 'dropEvent' answers."""
+    one, other = self.one, self.other
+    #  void QQuickItem::dropEvent(QDropEvent *a0)
+    a0 = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.dropEvent(a0)
+    a0 = QDropEvent(
+        QPointF(1.5, 2.0),
+        Qt.DropAction.CopyAction,
+        QMimeData(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    other.dropEvent(a0)
 
   def test_child_mouse_event_filter(self) -> None:
     """What 'childMouseEventFilter' answers."""
