@@ -42,6 +42,7 @@
     "ritual_cute_string_encoder_encode": ["address", "address", "text"],
     "ritual_cute_string_encoder_finalize": [
       "address", "address", "address", "long long", "address", "address"
-    ]
+    ],
+    "ritual_ZN14QStringEncoderD1Ev": ["nothing", "address"]
   }
 }

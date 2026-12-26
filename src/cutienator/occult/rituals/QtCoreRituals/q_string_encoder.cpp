@@ -6,6 +6,7 @@
 //  ritual_cute_string_encoder_encode, for QStringEncoder.encode, on Qt's
 //  public encode. Edited by hand on 2026-12-12:
 //  ritual_cute_string_encoder_finalize, for QStringEncoder.finalize.
+//  Edited by hand on 2026-12-26 (the ledger's P381): its destructor.
 #include <QtCore/qstringconverter.h>
 #include <QtCore/qanystringview.h>
 #include <QtCore/qstring.h>
@@ -166,4 +167,11 @@ char *ritual_cute_string_encoder_finalize(
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QStringEncoder() {
   return new QMetaType(QMetaType::fromType<QStringEncoder>());
+}
+
+//  QStringEncoder::~QStringEncoder(). By hand on 2026-12-26 (the ledger's
+//      P381).
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14QStringEncoderD1Ev(QStringEncoder *self) {
+  delete self;
 }

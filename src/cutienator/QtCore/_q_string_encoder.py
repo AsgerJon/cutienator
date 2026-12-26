@@ -7,7 +7,8 @@ QStringEncoder binding of the Qt C++
 #  QtCore/qstringconverter.h, Qt 6.12.0. Changes made here are lost, save
 #  'encode', written by hand on 2026-12-06, and 'finalize', written by hand
 #  on 2026-12-12, and 'appendToBuffer', written by hand on 2026-12-18, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__delete_ritual__', written by hand on 2026-12-26, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -67,7 +68,9 @@ class QStringEncoder(QStringConverter):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QStringEncoder.
+  - The C++ QStringEncoder of one a program made is Python's own: it is
+    removed when the cute object goes, as C++ removes it at the end of a
+    block.
   - Qt's 'finalize', both, are written by hand: the struct Qt gives, which
     has no cute class, comes back as a tuple of its three members in Qt's
     order, '(next, invalidChars, error)'; see 'finalize'.
@@ -90,9 +93,11 @@ class QStringEncoder(QStringConverter):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStringEncoder'
 
-  #  Python never removes a C++ QStringEncoder. The ritual of the class it is
-  #  built on removes an object of that class alone, and is not inherited.
-  __delete_ritual__ = None
+  #  Qt's '~QStringEncoder()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ one behind a cute one a program
+  #  made, and removes it by this ritual when the cute object goes. By hand
+  #  on 2026-12-26 (the ledger's P381).
+  __delete_ritual__ = 'ritual_ZN14QStringEncoderD1Ev'
 
   #  Fallback Variables
 

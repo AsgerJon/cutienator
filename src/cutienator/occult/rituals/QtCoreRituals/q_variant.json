@@ -377,6 +377,7 @@
     "ritual_map_meta_association_QMap_QUrl_QVariant": ["address"],
     "ritual_map_meta_type_QHash_quint32_QVariant": ["address"],
     "ritual_map_meta_association_QHash_quint32_QVariant": ["address"],
-    "ritual_meta_type_QVariant_Type": ["address"]
+    "ritual_meta_type_QVariant_Type": ["address"],
+    "ritual_cute_variant_half": ["address", "address", "bool"]
   }
 }

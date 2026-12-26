@@ -2707,13 +2707,21 @@ class Signal(Object):
         Signal._endWatch(key)
     return ended
 
-  def emit(self, *args: Any) -> None:
+  def emit(self, *args: Any) -> Any:
     """
     Emits the signal of the object with the arguments: a signal Qt
     declares through its emitting function, which picks the form by the
     types of the arguments; a signal of a program through the form
     whose types the arguments are of. Read with types in brackets, the
     arguments must be of the form named there.
+
+    Returns
+    -------
+
+    Any
+      What Qt's emitting function gives: None, but where the signal lets
+      its functions fill a text in, as 'QOpcUaKeyPair.passphraseNeeded',
+      the text they left (the ledger's P383).
 
     Raises
     ------
@@ -2731,8 +2739,7 @@ class Signal(Object):
         args = (*(PlainValue.ofNumber(arg) for arg in args),)
         self._checkChosenArguments(sender, args)
       emitting = self.__emit_function__.__get__(sender, type(sender))
-      emitting(*args)
-      return
+      return emitting(*args)
     self._emitDeclared(sender, args)
 
   def _checkChosenArguments(

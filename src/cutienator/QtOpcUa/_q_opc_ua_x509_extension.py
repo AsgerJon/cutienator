@@ -4,23 +4,16 @@ QOpcUaX509Extension binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpcUa/qopcuax509extension.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpcUa/qopcuax509extension.h, Qt 6.12.0. Changes made here are lost,
+#  save '__init__', changed by hand on 2026-12-26 (the ledger's P378) and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
-
-from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QOpcUaX509Extension(CuteMixin, metaclass=MetaCute):
@@ -37,7 +30,7 @@ class QOpcUaX509Extension(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QOpcUaX509Extension that has a ritual and that
   Python can call so far, 3 names in all: '__eq__', 'setCritical',
-  'critical'. It can be made from Python, in 3 ways; see '__init__'.
+  'critical'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,9 +41,10 @@ class QOpcUaX509Extension(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaX509Extension::~QOpcUaX509Extension()': the destructor:
     Python removes its C++ QOpcUaX509Extension by it, and has no other use
     for it.
-  - Qt's 'QOpcUaX509Extension::QOpcUaX509Extension(
-    QSharedDataPointer<QOpcUaX509ExtensionData> a0)': takes a type Python has
-    no way to hand over yet.
+  - Qt's 'QOpcUaX509Extension::QOpcUaX509Extension(QOpcUaX509ExtensionData
+    *a0)' and 'QOpcUaX509Extension::QOpcUaX509Extension(
+    QSharedDataPointer<QOpcUaX509ExtensionData> a0)': protected in C++. Only
+    Qt's own classes hand their data over by them, and no program has any.
 
   What to expect
   --------------
@@ -222,32 +216,6 @@ class QOpcUaX509Extension(CuteMixin, metaclass=MetaCute):
         self._valueOf(a0),
     ))
     self._getUglySide()
-
-  @overload(int)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[int]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QOpcUaX509Extension::QOpcUaX509Extension(QOpcUaX509ExtensionData *a0)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopcuax509extension.html#QOpcUaX509Extension
-
-    Parameters
-    ----------
-
-    a0 : Optional[int]
-      The address of a 'QOpcUaX509ExtensionData', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
-    """
-    #  QOpcUaX509Extension::QOpcUaX509Extension(QOpcUaX509ExtensionData *a0)
-    self._noteCreation(QOpcUaX509Extension, lambda: Rituals.callFrom(
-        'QtOpcUa',
-        'ritual_ZN19QOpcUaX509ExtensionC1EP23QOpcUaX509ExtensionData',
-        self._anAddress(a0),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

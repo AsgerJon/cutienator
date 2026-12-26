@@ -241,4 +241,29 @@ QMetaType *ritual_meta_type_QAssociativeIterable() {
   return new QMetaType(QMetaType::fromType<QAssociativeIterable>());
 }
 
+//  the QAssociativeIterable over what a QVariant holds, which it reads
+//      there; nothing where it holds none. What
+//      'value<QAssociativeIterable>()' gives. By hand on 2026-12-26 (the
+//      ledger's P386).
+extern "C" Q_DECL_EXPORT
+QAssociativeIterable *ritual_cute_variant_QAssociativeIterable(const QVariant *held) {
+  if (!held->canConvert<QAssociativeIterable>()) {
+    return nullptr;
+  }
+  return new QAssociativeIterable(held->value<QAssociativeIterable>());
+}
+
+//  how many there are, or -1, and whether it only reads what it goes over:
+//      changing that ends the program. By hand on 2026-12-26 (the ledger's
+//      P392).
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_QAssociativeIterable_size(const QAssociativeIterable *self) {
+  return self->size();
+}
+
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_QAssociativeIterable_only_reads(QAssociativeIterable *self) {
+  return self->constIterable() && !self->mutableIterable();
+}
+
 #endif  // QT_DEPRECATED_SINCE(6, 15)

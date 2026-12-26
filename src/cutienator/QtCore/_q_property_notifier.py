@@ -4,7 +4,9 @@ QPropertyNotifier binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qproperty.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qproperty.h, Qt 6.12.0. Changes made here are lost, save
+#  '__delete_ritual__', written by hand on 2026-12-26 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -44,7 +46,9 @@ class QPropertyNotifier(QPropertyObserver):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QPropertyNotifier.
+  - The C++ QPropertyNotifier of one a program made is Python's own: it is
+    removed when the cute object goes, as C++ removes it at the end of a
+    block.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -59,9 +63,11 @@ class QPropertyNotifier(QPropertyObserver):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPropertyNotifier'
 
-  #  Python never removes a C++ QPropertyNotifier. The ritual of the class it
-  #  is built on removes an object of that class alone, and is not inherited.
-  __delete_ritual__ = None
+  #  Qt's '~QPropertyNotifier()'. C++ cannot copy the class, and nothing of
+  #  Qt takes one over, so Python owns the C++ one behind a cute one a
+  #  program made, and removes it by this ritual when the cute object goes.
+  #  By hand on 2026-12-26 (the ledger's P381).
+  __delete_ritual__ = 'ritual_ZN17QPropertyNotifierD1Ev'
 
   #  Fallback Variables
 

@@ -9,7 +9,8 @@ QFile binding of the Qt C++
 #  'moveToTrash', 'rename', 'link', 'permissions', 'setPermissions',
 #  'filesystemFileName', 'filesystemSymLinkTarget', written by hand on
 #  2026-12-17, and 'remove', 'moveToTrash', 'rename', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and 'open' of a 'FILE', written by hand on 2026-12-26, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1187,7 +1188,9 @@ class QFile(QFileDevice):
     ----------
 
     fd : int
-      Passed on as it is.
+      The number of an open file. One larger than any 'int' of C++ holds is
+      the address of a 'FILE', as 'fopen' gives it by ctypes, and goes to the
+      form that takes one.
 
     ioFlags : QIODeviceBase.OpenMode
       Passed on as its number.
@@ -1198,17 +1201,22 @@ class QFile(QFileDevice):
     """
     #  bool QFile::open(int fd, OpenMode ioFlags, FileHandleFlags
     #      handleFlags)
+    if fd > 0x7fffffff:
+      return self.open(ctypes.c_void_p(fd), ioFlags, handleFlags)
     return self.uglySide.call(
         'ritual_ZN5QFile4openEi6QFlagsIN13QIODeviceBase12OpenModeFlagEES0_I'
         'N11QFileDevice14FileHandleFlagEE',
         fd, ioFlags.value, handleFlags.value,
     )
 
+  @overload(ctypes.c_void_p, QIODeviceBase.OpenMode)
+  @overload(
+      ctypes.c_void_p, QIODeviceBase.OpenMode, QFileDevice.FileHandleFlags)
   @overload(NoneType, QIODeviceBase.OpenMode)
   @overload(NoneType, QIODeviceBase.OpenMode, QFileDevice.FileHandleFlags)
   def open(
       self,
-      f: Optional[int],
+      f: Optional[ctypes.c_void_p],
       ioFlags: QIODeviceBase.OpenMode,
       handleFlags: QFileDevice.FileHandleFlags = (
           QFileDevice.FileHandleFlags.DontCloseHandle),
@@ -1222,9 +1230,11 @@ class QFile(QFileDevice):
     Parameters
     ----------
 
-    f : Optional[int]
-      The address of a 'FILE', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    f : Optional[ctypes.c_void_p]
+      The address of a 'FILE', which no cute class stands for: a
+      'ctypes.c_void_p', or the int 'fopen' gives by ctypes, if it is larger
+      than the number of an open file can be. None is passed on as no
+      address. By hand on 2026-12-26 (the ledger's P385).
 
     ioFlags : QIODeviceBase.OpenMode
       Passed on as its number.
@@ -1238,7 +1248,7 @@ class QFile(QFileDevice):
     return self.uglySide.call(
         'ritual_ZN5QFile4openEP8_IO_FILE6QFlagsIN13QIODeviceBase12OpenModeF'
         'lagEES2_IN11QFileDevice14FileHandleFlagEE',
-        self._anAddress(f), ioFlags.value, handleFlags.value,
+        self._anAddress(f and f.value), ioFlags.value, handleFlags.value,
     )
 
   @overload(int)

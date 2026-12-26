@@ -1732,7 +1732,8 @@ class CuteMixin(BaseObject):
       As for '_cuteOfHanded'.
 
     An event the program posted is given as the very object it posted, in
-    the place of the copy Qt was handed; see 'PostedEvents'.
+    the place of the copy Qt was handed; see 'PostedEvents'. An object of a
+    class with '__checked_class__' is given as what it is.
     """
     if PostedEvents.__standing__ and how == 'address':
       if CuteMixin._isEventClass(wanted):
@@ -1744,7 +1745,8 @@ class CuteMixin(BaseObject):
       before = Ugly.sideAt(handed)
     found = wanted._cuteAt(handed)
     if found is not None and not isinstance(found, wanted):
-      found = wanted._cuteAnew(handed)
+      if not wanted.__checked_class__:
+        found = wanted._cuteAnew(handed)
     if lentSides is None or found is None or found is before:
       return found
     if how != 'address' or CuteMixin._isEventClass(wanted) or (
@@ -2833,6 +2835,10 @@ class CuteMixin(BaseObject):
   #  and tell the removal of. True in the cute QObject and so in every
   #  class built on it.
   __watched_by_qt__: bool = False
+  #  Whether Qt may hand an object over as one of this class that is one of
+  #  another, cast without a look, as a reading to the filter of a sensor: it
+  #  is then given as what its meta object says. See '_findRealClass'.
+  __checked_class__: bool = False
   #  What Qt removes an object of this class together with, in words, as
   #  'its QVideoSink', for a QObject Qt hands out and goes on using without
   #  looking whether it is still there: 'QObject.deleteLater' and
@@ -4715,6 +4721,11 @@ class CuteMixin(BaseObject):
           return found
       meta = Rituals.callFrom(
           'QtCore', 'ritual_ZNK11QMetaObject10superClassEv', meta)
+    if cls.__checked_class__:
+      #  It is no 'cls' at all, whatever C++ was told; see there (the
+      #  ledger's P388).
+      from ..QtCore import QObject
+      return QObject._findRealClass(address)
     return cls
 
   @staticmethod

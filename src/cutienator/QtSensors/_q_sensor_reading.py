@@ -5,7 +5,8 @@ QSensorReading binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSensors/qsensor.h, Qt 6.12.0. Changes made here are lost, save
-#  'copyValuesFrom', written by hand on 2026-12-23, and kept by hand; see
+#  'copyValuesFrom', written by hand on 2026-12-23, and
+#  '__checked_class__', written by hand on 2026-12-26, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -132,6 +133,12 @@ class QSensorReading(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSensorReading'
+
+  #  A filter for one kind of reading is handed whatever its sensor gives,
+  #  cast to that kind without a look, and C++ reads past the end of a
+  #  smaller one. Python hands the program the reading it is. By hand on
+  #  2026-12-26 (the ledger's P388).
+  __checked_class__ = True
 
   #  A C++ QSensorReading Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see

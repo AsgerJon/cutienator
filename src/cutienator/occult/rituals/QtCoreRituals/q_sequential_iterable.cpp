@@ -218,4 +218,28 @@ QMetaType *ritual_meta_type_QSequentialIterable() {
   return new QMetaType(QMetaType::fromType<QSequentialIterable>());
 }
 
+//  the QSequentialIterable over what a QVariant holds, which it reads there;
+//      nothing where it holds none. What 'value<QSequentialIterable>()'
+//      gives. By hand on 2026-12-26 (the ledger's P386).
+extern "C" Q_DECL_EXPORT
+QSequentialIterable *ritual_cute_variant_QSequentialIterable(const QVariant *held) {
+  if (!held->canConvert<QSequentialIterable>()) {
+    return nullptr;
+  }
+  return new QSequentialIterable(held->value<QSequentialIterable>());
+}
+
+//  how many there are, or -1, and whether it only reads what it goes over:
+//      changing that ends the program. By hand on 2026-12-26 (the ledger's
+//      P392).
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_QSequentialIterable_size(const QSequentialIterable *self) {
+  return self->size();
+}
+
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_QSequentialIterable_only_reads(QSequentialIterable *self) {
+  return self->constIterable() && !self->mutableIterable();
+}
+
 #endif  // QT_DEPRECATED_SINCE(6, 15)

@@ -5,8 +5,8 @@ QQmlSA::LoggerWarningId binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQmlCompiler/qqmljsloggingutils.h, Qt 6.12.0. Changes made here are lost,
-#  save '__init__', written by hand on 2026-12-25, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  save '__init__', '__kept_names__', written by hand on 2026-12-25 and
+#  2026-12-26, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -83,6 +83,8 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  The view of each name a program has asked for, with its text.
+  __kept_names__ = dict()
 
   #  Public Variables
 
@@ -203,9 +205,11 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
     Makes one as Qt's
     'QQmlSA::LoggerWarningId::LoggerWarningId(QAnyStringView name)' does. It
     is a view of the text and nothing else, which it reads and does not own:
-    so it is made as a copy of a view Python keeps, with the text, as long as
-    this object lives. Written by hand on 2026-12-25 (the ledger's P326):
-    until then the text was gone as soon as the object was made.
+    so it is made as a copy of a view Python keeps, with the text. Qt reads
+    that text again as it writes the warnings down, long after the call that
+    gave one, and takes it to last as long as the program: so it does, once
+    for each name, of which there are few. Written by hand on 2026-12-25 (the
+    ledger's P326) and 2026-12-26 (P382).
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlsa-loggerwarningid.html#LoggerWarningId
@@ -214,17 +218,19 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
     ----------
 
     name : str
-      The text; the object keeps it.
+      The text; it is kept for good.
     """
     from ...QtCore import QAnyStringView
-    view = QAnyStringView(name)
+    names = LoggerWarningId.__kept_names__
+    if name not in names:
+      names[name] = QAnyStringView(name)
+    view = names[name]
     #  QQmlSA::LoggerWarningId::LoggerWarningId(QAnyStringView name)
     self._noteCreation(LoggerWarningId, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSA15LoggerWarningIdC1ERKS0_',
         self._valueOf(view),
     ))
     self._getUglySide()
-    self.__kept_bytes__ = (view,)
 
   @overload(THIS)
   def __init__(self, other: LoggerWarningId) -> None:
@@ -250,8 +256,6 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
     self._getUglySide()
-    #  Both read the text the other one was made of (P326).
-    self.__kept_bytes__ = (other,)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

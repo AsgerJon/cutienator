@@ -5,7 +5,8 @@ QCoapMessage binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCoap/qcoapmessage.h, Qt 6.12.0. Changes made here are lost, save
-#  'setType', written by hand on 2026-12-12 and kept by hand; see
+#  'setType', written by hand on 2026-12-12, and 'optionAt', changed by hand
+#  on 2026-12-26 (the ledger's P384), and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -216,17 +217,24 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
     ----------
 
     index : int
-      Passed on as it is.
+      Its place, 0 for the first.
 
     Returns
     -------
 
     QCoapOption
       A new cute QCoapOption around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none at that place: Qt reads there without a look.
     """
     #  QCoapOption QCoapMessage::optionAt(int index) const
     address = self.uglySide.call(
-        'ritual_ZNK12QCoapMessage8optionAtEi', index,
+        'ritual_ZNK12QCoapMessage8optionAtEi',
+        self._placeAt(index, self.optionCount()),
     )
     return QCoapOption._cuteOwning(address)
 

@@ -4,7 +4,9 @@ QQmlSA::PropertyPass binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost.
+#  QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost, save
+#  '__delete_ritual__', '__init__', written by hand on 2026-12-26 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -41,16 +43,15 @@ class PropertyPass(QQmlSA.GenericPass):
   What to expect
   --------------
 
-  - The C++ QQmlSA::PropertyPass is created at the first use, not by
-    'QQmlSA::PropertyPass(...)': Python never removes it, and what its
-    destructor undoes would last for good. Qt reads what it was handed as
-    that is at the first use.
+  - The C++ QQmlSA::PropertyPass is created by 'QQmlSA::PropertyPass(...)' at
+    once, as in C++.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QQmlSA::PropertyPass.
+  - The C++ one behind a cute one a program made is Python's own, until a
+    PassManager takes it over: it is removed when the cute object goes.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,10 +130,12 @@ class PropertyPass(QQmlSA.GenericPass):
       ),
   }
 
-  #  Python never removes a C++ QQmlSA::PropertyPass. The ritual of the class
-  #  it is built on removes an object of that class alone, and is not
-  #  inherited.
-  __delete_ritual__ = None
+  #  Qt's '~QQmlSA::GenericPass()', which is virtual: it removes one of this
+  #  class whole. C++ cannot copy the class, so Python owns the C++ one
+  #  behind a cute one a program made, and removes it by this ritual when the
+  #  cute object goes, unless a PassManager has taken it over. By hand on
+  #  2026-12-26 (the ledger's P381).
+  __delete_ritual__ = 'ritual_ZN6QQmlSA11GenericPassD1Ev'
 
   #  Fallback Variables
 
@@ -166,9 +169,8 @@ class PropertyPass(QQmlSA.GenericPass):
   @overload(NoneType)
   def __init__(self, manager: Optional[QQmlSA.PassManager]) -> None:
     """
-    Notes what was given, for Qt's
-    'QQmlSA::PropertyPass::PropertyPass(PassManager *manager)', which is
-    called at the first use.
+    Calls Qt's 'QQmlSA::PropertyPass::PropertyPass(PassManager *manager)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlsa-propertypass.html#PropertyPass
@@ -186,6 +188,7 @@ class PropertyPass(QQmlSA.GenericPass):
         'ritual_ZN6QQmlSA12PropertyPassC1EPNS_11PassManagerE',
         self._addressOf(manager),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

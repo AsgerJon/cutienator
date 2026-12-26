@@ -48,6 +48,7 @@ class OpcUaTest(KeptTest):
     cls.app = QCoreApplication.instance() or QCoreApplication(sys.argv[:1])
     if 'open62541' not in [*QOpcUaProvider.availableBackends()]:
       raise SkipTest('QtOpcUa has no backend here')
+    cls.waitForTurn()
     if not isThere():
       path = shutil.which(SERVER)
       if path is None:
@@ -61,6 +62,22 @@ class OpcUaTest(KeptTest):
         if server.poll() is not None or time.monotonic() > end:
           raise SkipTest('%s does not run here' % SERVER)
         time.sleep(0.05)
+
+  @classmethod
+  def waitForTurn(cls) -> None:
+    """Waits until no other program tests with the server: it has one port
+    and no other, and who started it ends it. The port beside it says whose
+    turn it is, and is let go of after the server."""
+    door, end = socket.socket(), time.monotonic() + 200
+    cls.addClassCleanup(door.close)
+    while True:
+      try:
+        door.bind(('127.0.0.1', PORT + 1))
+        return
+      except OSError:
+        if time.monotonic() > end:
+          raise
+      time.sleep(0.1)
 
   def setUp(self) -> None:
     """A client that is joined to it."""

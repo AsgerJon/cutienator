@@ -113,8 +113,8 @@ Untested:
 
 | #  | What                                                         | Count | Needs |
 |----|--------------------------------------------------------------|------:|-------|
-| P8 | Functions and constructors of Qt that Python can call and no test does; 189 more are called by the test of every class alone, which checks that they come back and not what they answer. Of both, 731 are QtOpenGL's, 1,284 are the rest | 1,826 of 55,287 | tests of everything, by hand now; the driver of gcheap cannot do what most of QtOpenGL's need |
-| P9 | The C++ check of the test of every class ran on Linux alone; nothing compiled on macOS or run on Windows since 2026-12-14 | - | the four horsemen |
+| P8 | Functions and constructors of Qt that Python can call and no test does: 317 of them deferred (Bluetooth, gRPC, QtHttpServer), 26 the rest, which are refused, made by nobody, or want a camera or a key | 343 of 55,287 | done but for what is deferred; macOS and Windows next (P9) |
+| P9 | Nothing was run on macOS or Windows since 2026-12-14. All 2,358 ritual files compile for Windows (gcheap, 2026-12-26), 56 newer functions of Vulkan are missing in Qt there | - | the four horsemen, which run every test now |
 
 Deferred by him, or by me under his rule for outside systems:
 
@@ -568,23 +568,31 @@ calls). Neither has a name from him yet.
   'CuteMixin._cuteOfLent'). 'QueuedConnection' is refused there with
   ValueError: Qt warned and never called the function. Connecting an ordinary
   signal takes a twentieth longer, sending one the same.
-- P8. What no test reaches. Measured 2026-12-26, 11:45, on gcheap, each test
+- P8. What no test reaches. Measured 2026-12-26, 14:02, on gcheap, each test
   program noting every ritual it calls, with a screen and without one. Of the
   55,287 functions and constructors of Qt that cutienator has, tests that
-  check the answer call 48,787 there (44,614 at 07:55 the same day, 7,171 on
-  the morning before, when there was no Charon), and 1,283 more of QtOpcUa,
-  QtMqtt and QtCoap in a tree of their own. The test of every class alone
-  calls 189 more, no test calls 1,826, 2,962 are forms of C++ no class file
+  check the answer call 51,749 (50,070 at 11:45 the same day, 7,171 on the
+  morning before, when there was no Charon), 1,413 of them in a tree of their
+  own with QtOpcUa, QtMqtt and QtCoap. 2,955 are forms of C++ no class file
   uses, as what moves a value or the same for each type of number, and 240
   are of other systems: 138 of ActiveX, and 102 of six more packages.
-  Of the 2,015 no answer is checked of, 731 are QtOpenGL's: most of them work
-  on histograms, convolutions and tables of colours, which the driver there
-  has not. 184 are QtBluetooth's, 109 QtCore's, 97 QtGui's and 95 QtOpcUa's.
+  343 are left. 317 belong to what is deferred: 184 of QtBluetooth, 86 of
+  QtGrpc and QtGrpcQuick, 47 of QtHttpServer. Of the other 26 one is tested
+  in a program the count does not see ('QDBusServer(QObject*)'); 15 are
+  refused on purpose, or C++ makes none either (eldritch classes, copies of
+  classes with nothing in them, an address of C); 6 are of a class only
+  QtTest makes; 4 want a camera or a security key with a PIN.
   Of the functions Qt calls in a class of a program, one for each Cute++
-  class, tests meet 2,941 of 3,230 (2,484 of 3,229 before).
-  His word of 2026-12-25: "get ready to create tests for *everything*".
-- P9. The C++ check ran on Linux alone. On macOS and Windows the list
-  of calls Qt ends itself may differ; the four horsemen do not run it.
+  class, tests meet 2,986 of 3,230 (2,941 before). His word of 2026-12-25:
+  "get ready to create tests for *everything*".
+- P9. The C++ check ran on Linux alone. On macOS and Windows the list of
+  calls Qt ends itself may differ. On 2026-12-26 every ritual file whose
+  package Windows has, 2,358, was compiled and joined for Windows on gcheap,
+  with Qt's own files for it: all compile, and 76 of 78 packages join with
+  nothing missing. QtGui lacks 56 newer functions of Vulkan there, which Qt's
+  own build has not; the other is ActiveX, for the check alone. Nothing has
+  been run there: the four horsemen have two new steps for it, "Run every
+  test" and "Go through every class". macOS cannot be tried beforehand.
 
 ### B. Failing tests of the suite (gcheap, 2026-12-12: 155 of 158 files pass)
 
@@ -1556,6 +1564,107 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   have been refused, as 'Key_Dead_A' differs from it in case alone. Of our
   1,317 enumerating classes Qt.Key is the only one with such names. It works
   with dev7 and dev13 now. See 'tests/test_cute_cute.py'.
+- P392. Found by the reader of the tests by hand and mended 2026-12-26, by
+  hand; the target file of QtCore is to be summoned anew. What
+  'QVariant.value' gives since P386, a QSequentialIterable or a
+  QAssociativeIterable, ended Python where a program changed it, asked for a
+  place that is none, or cleared the QVariant it came from; and so in C++.
+  Each function that changes one raises a 'RuntimeError' now where it only
+  reads, 'at', 'set' and 'removeValue' an 'IndexError', and it goes over a
+  copy of its own, which shares its data. Both have 'size' now, which C++ has
+  of their class template. See 'tests/QtCore/test_iterables_of_a_variant.py'.
+- P391. Found by the reader of the tests by hand and mended 2026-12-26, by
+  hand: a 'QWebEngineWebAuthUxRequest' ended Python at the first question
+  after it was over, as from a function connected to 'stateChanged', and so
+  in C++: Qt removes what it asks and keeps pointing there. Each function but
+  'state' raises a 'RuntimeError' once the request is completed or cancelled.
+  See 'tests/QtWebEngineCore/test_chosen_for_a_page.py'.
+- P390. Found by a test by hand and mended 2026-12-26, by hand:
+  'QGradient.QGradientData' could not be made and not be copied since P247: a
+  function put in on 2026-12-23 stood in the middle of the class and took the
+  rest of it for its own body. It stands with the static methods of QGradient
+  now. All 2,878 class files were read for the same, and it was the only one.
+  See 'tests/QtGui/test_made_and_copied.py'.
+- P389. Found by a test by hand and mended 2026-12-26, by hand: a
+  'QBrushData' whose last count a 'QBrushDataPointerDeleter' took was gone in
+  C++, and Python went on reading and writing there. Every use raises a
+  'RuntimeError' now, as with the messages of P357; and data of a program
+  that calls itself a texture or a gradient is refused with a 'ValueError',
+  as Qt removes it as something larger. See
+  'tests/QtGui/test_made_and_copied.py'.
+- P388. Found by a test by hand and mended 2026-12-26, by hand: a filter of
+  QtSensors for one kind of reading ('QMagnetometerFilter' and 15 more) on a
+  sensor that gives another kind was handed a reading of its own kind that
+  was none, and its numbers were read behind the end of the memory; so in
+  C++, which casts without a look. The program is handed the reading as what
+  it is now. See 'tests/QtSensors/test_filters_asked.py'.
+- P387. Found by a test by hand and mended 2026-12-26, by hand:
+  'QOpenGLWindow.redirected' gave a plain QPaintDevice, so that nobody got at
+  the QOpenGLPaintDevice of a window. A device that is no QObject is told by
+  its 'devType' now, wherever Qt hands one out: a QOpenGLPaintDevice,
+  QPixmap, QImage or QPicture, as widgets are since P282. See
+  'tests/QtOpenGL/test_frames_and_windows.py'.
+- P386. Found by a test by hand and built 2026-12-26, by hand; the target
+  file of QtCore is to be summoned anew:
+  'QVariant.value(QAssociativeIterable)' and 'value(QSequentialIterable)',
+  the example of Qt's own documentation for both classes, were refused with a
+  'TypeError', as Python owned none of either. Each gives one now, over what
+  the QVariant holds, and keeps it. What a program makes of the two classes
+  is removed with its object now, which it never was. See
+  'tests/QtCore/test_asked_as_qt_does.py'.
+- P385. Found by a test by hand and mended 2026-12-26, by hand: 'QFile.open'
+  took no 'FILE' of C: the int 'fopen' gives by ctypes went to the form for
+  the number of an open file and raised an 'OverflowError'. One too large for
+  such a number is taken for an address now, and a 'ctypes.c_void_p' always
+  is. See 'tests/QtCore/test_devices_taken_for_qts.py'.
+- P384. Found by a test by hand and mended 2026-12-26, by hand:
+  'QCoapMessage.optionAt' of a place that is none ended Python, as in C++. It
+  raises an 'IndexError' now. QtCoap, QtMqtt and QtOpcUa were on gcheap for
+  the first time in round 7, so the walks that looked for such places had
+  passed them over; every function of the three that takes a number has been
+  looked at, and this and P379 are the only two. See
+  'tests/QtCoap/test_everybody_asked.py'.
+- P383. Found by a test by hand and mended 2026-12-26, by hand: a program
+  that emits 'QOpcUaKeyPair.passphraseNeeded' itself never saw the word its
+  functions filled in. 'Signal.emit' gives back now what Qt's emitting
+  function gives: None for every other signal. See
+  'tests/QtOpcUa/test_small_things.py'.
+- P382. Found by a test by hand and mended 2026-12-26, by hand: Qt reads the
+  name of a 'QQmlSA.LoggerWarningId' again as it writes the warnings of a
+  linter down, long after 'emitWarning' came back, and Python's text was gone
+  with the object by then. The text of each name is kept for good, once. See
+  'tests/QtQmlCompiler/test_linted_by_a_program.py'.
+- P381. Found by a test by hand and mended 2026-12-26, by hand; the target
+  file of QtCore is to be summoned anew:
+  'QQmlSA.PassManager.registerPropertyPass' took no pass a program had made,
+  as Python did not own it: the class is built on one with a destructor of
+  its own, and named none itself (P65). So it was with five classes, and what
+  a program made of them was never removed: 'QQmlSA.PropertyPass' and
+  'QQmlSA.ElementPass' are removed by the virtual destructor of 'GenericPass'
+  now, 'QStringDecoder', 'QStringEncoder' and 'QPropertyNotifier' by rituals
+  of their own. 'QTextCodec' alone stays Qt's. See
+  'tests/QtQmlCompiler/test_linted_by_a_program.py' and
+  'tests/QtCore/test_decoders_go.py'.
+- P380. Found by a test by hand and built 2026-12-26, by hand; the target
+  file of QtCore is to be summoned anew: 'QVariant.value' of a pair of C++
+  raised a 'TypeError', so that nobody could read
+  'QOpcUaAuthenticationInformation.authenticationData'. It gives a tuple of
+  two now, for a 'std::pair' of whatever types, as 'value<std::pair<QVariant,
+  QVariant>>()' does in C++, and 'value(tuple)' asks for one. See
+  'tests/QtOpcUa/test_small_things.py' and
+  'tests/QtCore/test_pair_in_a_variant.py'.
+- P379. Found by a test by hand and mended 2026-12-26, by hand:
+  'QOpcUaBinaryDataEncoding.setOffset' took a place below 0, and the next
+  'decode' read what lies in front of the data and called it a success, as in
+  C++. It is refused with a 'ValueError' now. See
+  'tests/QtOpcUa/test_small_things.py'.
+- P378. Found by a test by hand and mended 2026-12-26, by hand:
+  'QOpcUaX509Extension(None)', or of a number, was taken, and the first
+  question ended Python. In C++ that constructor is protected: Qt's own
+  classes alone hand their data over by it. Python has it no more. Two more
+  classes have such a constructor, 'QCollatorSortKey' and
+  'QWebEngineDownloadRequest': both are eldritch, and Python makes none of
+  them. See 'tests/QtOpcUa/test_small_things.py'.
 - P377. Found and mended 2026-12-26, by hand: '==' and '!=' of two
   QWebEngineQuotaRequest were both True. Qt declares both and says that they
   are never to be reached (Q_UNREACHABLE), so C++ may answer anything. The

@@ -22,7 +22,8 @@ QVariant binding of the Qt C++
 #  written by hand on 2026-12-23, and '__lt__', '__le__', '__gt__', '__ge__',
 #  '_heldBy', written by hand on 2026-12-23, and '__bool__', written by hand
 #  on 2026-12-23, and 'toModelIndex', 'value', '_needModel', written by hand
-#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-23, and '_findHalves', '_findIterable', 'value', written by
+#  hand on 2026-12-26, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -3774,6 +3775,9 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       Python owns the copy.
     - The cute object of a QObject the box holds the address of, or None
       for no object.
+    - A tuple of two, for a pair of C++ of whatever types, as the name and
+      the password 'QOpcUaAuthenticationInformation.authenticationData'
+      gives, each as this function would give it.
     - The member, for a value of an enumerating class of Qt, as
       'label.property('alignment').value()' gives one of Qt.AlignmentFlag.
     - None, with no class, for a box that holds nothing.
@@ -3815,6 +3819,9 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       if QMetaType.TypeFlag.IsQmlList in self.metaType().flags():
         from ..QtQml import QQmlListProperty
         return QQmlListProperty._cuteFromVariant(self)
+      halves = self._findHalves()
+      if halves is not None:
+        return halves
       #  A list of one type, as a 'list<int>' of QML, is its cute QList.
       cls = NamedCall._findListClass(typeId) or (
           Signal._findPythonType(typeId))
@@ -3822,6 +3829,14 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       infoSpec = """The QVariant holds nothing, so there is no '%s' to
       give."""
       raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+    if cls is tuple:
+      halves = self._findHalves()
+      if halves is None:
+        infoSpec = """The '%s' this QVariant holds is no pair, so there is
+        no tuple to give."""
+        info = infoSpec % self.typeName()
+        raise TypeError(' '.join(info.split()))
+      return halves
     if cls in self.__python_types__:
       box = self._findConverted(self.__python_types__[cls])
       return CuteValue.fromVariant(box)
@@ -3853,6 +3868,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       raise TypeError(' '.join((infoSpec % cls.__name__).split()))
     if (self.typeName() or '').endswith('*'):
       return self._findPointed(cls)
+    if qtClass in ('QAssociativeIterable', 'QSequentialIterable'):
+      return self._findIterable(cls)
     box = self._findConverted(qtClass, cls)
     holder = (ctypes.c_void_p * 1)(box.constData())
     address = Rituals.callFrom(
@@ -3862,6 +3879,46 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       #  It may have been in here for long (the ledger's P237).
       IndexUgly.doubt(address)
     return cls._cuteOwning(address)
+
+  def _findIterable(self, cls: type) -> Any:
+    """
+    Gives a QAssociativeIterable over the map the QVariant holds, or a
+    QSequentialIterable over its list, of whatever types. It reads a copy of
+    what is in here now, which shares its data with this one until either
+    changes, and stays as long as the iterable does: this one may be cleared
+    or swapped. Written by hand on 2026-12-26 (the ledger's P386 and P392),
+    for 'value'.
+
+    Raises
+    ------
+
+    TypeError
+      The QVariant holds no map, or no list.
+    """
+    own = QVariant(self)
+    address = own.uglySide.call('ritual_cute_variant_%s' % cls.__qt_class__)
+    if not address:
+      infoSpec = """Qt has no '%s' over the '%s' this QVariant holds."""
+      info = infoSpec % (cls.__qt_class__, self.typeName())
+      raise TypeError(' '.join(info.split()))
+    made = cls._cuteOwning(address)
+    made._standOn(own)
+    return made
+
+  def _findHalves(self) -> Optional[tuple]:
+    """
+    Gives the pair of C++ the QVariant holds, a 'std::pair' of whatever two
+    types Qt can box, as a tuple of Python, or None where it holds no pair.
+    Written by hand on 2026-12-26 (the ledger's P380), for 'value', on the
+    ritual 'ritual_cute_variant_half'.
+    """
+    boxes = []
+    for isSecond in (False, True):
+      address = self.uglySide.call('ritual_cute_variant_half', isSecond)
+      if not address:
+        return None
+      boxes.append(QVariant._cuteOwning(address).value())
+    return tuple(boxes)
 
   def _findConverted(self, qtType: str, cls: Any = None) -> QVariant:
     """

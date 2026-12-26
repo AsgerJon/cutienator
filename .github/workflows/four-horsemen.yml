@@ -14,6 +14,7 @@
 # libraries were joined from (the folder 'demons'). WebEngine and Pdf
 # are among the parts; when Qt came without one, the run warns and
 # goes on, and that part alone is not built.
+# Then it runs every test there is, and goes through every class.
 # 'four-horsemen-short.yml' is the short run: the same machines, only
 # the parts 'bin/four_horsemen_short.txt' names.
 on:
@@ -299,6 +300,58 @@ jobs:
             2>&1 | tee -a horsemen/apps.txt
           serving=${PIPESTATUS[0]}
           [ "$apps" -eq 0 ] && [ "$serving" -eq 0 ]
+      # Every test file of 'tests', each in a program of its own, as many
+      # at once as the machine has cores: 'bin/check_tests.py'. First with
+      # no screen ('offscreen'), as the tests are written on Linux; then,
+      # on macOS and Windows, on the screen the machine has, where the
+      # windows are the system's own. What a file that does not pass said
+      # lies in 'horsemen/said' and 'horsemen/said-screen' of the scrolls,
+      # and one line for each file in 'horsemen/tests.txt' and
+      # 'horsemen/tests-screen.txt'. A file that needs a part this Qt has
+      # not says so and counts as passed. The step fails when a file does.
+      - name: Run every test
+        if: ${{ always() }}
+        shell: bash
+        timeout-minutes: 120
+        env:
+          QTWEBENGINE_DISABLE_SANDBOX: 1
+        run: |
+          mkdir -p horsemen
+          jobs=$(python -c "import os; print(os.cpu_count() or 2)" | tr -d '\r')
+          set +e
+          QT_QPA_PLATFORM=offscreen python -u -B bin/check_tests.py \
+            --jobs "$jobs" --log horsemen/tests.txt --said horsemen/said \
+            2>&1 | tee horsemen/tests-run.txt
+          plain=${PIPESTATUS[0]}
+          screen=0
+          system=
+          [ "$RUNNER_OS" = macOS ] && system=cocoa
+          [ "$RUNNER_OS" = Windows ] && system=windows
+          if [ -n "$system" ]; then
+            QT_QPA_PLATFORM=$system python -u -B bin/check_tests.py \
+              --jobs "$jobs" --log horsemen/tests-screen.txt \
+              --said horsemen/said-screen \
+              2>&1 | tee horsemen/tests-screen-run.txt
+            screen=${PIPESTATUS[0]}
+          fi
+          [ "$plain" -eq 0 ] && [ "$screen" -eq 0 ]
+      # The test of every class: each class file is brought in, each class
+      # made, and each function called that takes nothing. What it found is
+      # 'horsemen/walk.json', what it said 'horsemen/walk.txt'.
+      - name: Go through every class
+        if: ${{ always() }}
+        shell: bash
+        timeout-minutes: 120
+        env:
+          PYTHONPATH: ${{ github.workspace }}/src
+          QT_QPA_PLATFORM: offscreen
+          QTWEBENGINE_DISABLE_SANDBOX: 1
+          CUTIE_WALK_OUT: horsemen/walk.json
+        run: |
+          mkdir -p horsemen
+          python -u -B -m unittest -v tests.test_library_walk \
+            2>&1 | tee horsemen/walk.txt
+          exit ${PIPESTATUS[0]}
       # The head of the report and its verdict, on the page of the run,
       # one block for each machine, so that how each system did shows
       # without opening a log or an artifact.
@@ -325,6 +378,17 @@ jobs:
             if [ -f horsemen/apps.txt ]; then
               echo 'real programs over D-Bus:'
               grep -E '(checks pass|^FAIL|^skip)' horsemen/apps.txt || true
+            fi
+            for name in tests-run tests-screen-run; do
+              [ -f "horsemen/$name.txt" ] || continue
+              echo "every test ($name):"
+              grep -E '(test files pass|^does not pass)' \
+                "horsemen/$name.txt" | head -80 || true
+            done
+            if [ -f horsemen/walk.txt ]; then
+              echo 'every class:'
+              grep -E '^(Ran|OK|FAILED|FAIL: |ERROR: )' horsemen/walk.txt \
+                || true
             fi
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

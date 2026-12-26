@@ -7,7 +7,8 @@ QSequentialIterable binding of the Qt C++
 #  QtCore/qsequentialiterable.h, Qt 6.12.0. Changes made here are lost, save
 #  'begin', 'constBegin', 'constEnd', 'end', 'mutableBegin', 'mutableEnd',
 #  '_ownConstIterator', '_ownIterator', written by hand on 2026-12-05, and
-#  '__init__', written by hand on 2026-12-19, and kept by hand; see
+#  '__init__', written by hand on 2026-12-19, and '__delete_ritual__',
+#  'size', written by hand on 2026-12-26, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -42,10 +43,10 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSequentialIterable that has a ritual and that
-  Python can call so far, 12 names in all: 'begin', 'end', 'constBegin',
-  'constEnd', 'mutableBegin', 'mutableEnd', 'at', 'set', 'addValue',
-  'removeValue', 'valueMetaType', 'canRandomAccessIterate'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  Python can call so far, 13 names in all: 'size', 'begin', 'end',
+  'constBegin', 'constEnd', 'mutableBegin', 'mutableEnd', 'at', 'set',
+  'addValue', 'removeValue', 'valueMetaType', 'canRandomAccessIterate'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,7 +77,8 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QSequentialIterable.
+  - The C++ QSequentialIterable of one a program made, or a QVariant gave, is
+    Python's own: it is removed when the cute object goes.
   """
 
   #  The enums Qt writes inside QSequentialIterable, each a class in here as
@@ -103,6 +105,12 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSequentialIterable'
+
+  #  Qt's '~QSequentialIterable()'. Python owns the C++ one behind a cute one
+  #  a program made or a QVariant gave, and removes it by this ritual when
+  #  the cute object goes; the iterators it gave keep it as long as they are
+  #  there. By hand on 2026-12-26 (the ledger's P386).
+  __delete_ritual__ = 'ritual_ZN19QSequentialIterableD1Ev'
 
   #  Fallback Variables
 
@@ -134,8 +142,15 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place: Qt reads there without a look.
     """
     #  QVariant QSequentialIterable::at(qsizetype idx) const
+    self._needPlace(idx)
     address = self.uglySide.call('ritual_ZNK19QSequentialIterable2atEx', idx)
     from . import QVariant
     return QVariant._cuteOwning(address)
@@ -295,6 +310,50 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def size(self) -> int:
+    """
+    Calls Qt's 'qsizetype QIterable<QMetaSequence>::size() const', which
+    QSequentialIterable has of the class template it is built on: how many
+    there are, or -1 where the container cannot tell. Written by hand on
+    2026-12-26 (the ledger's P392).
+
+    Qt's own words: https://doc.qt.io/qt-6/qiterable.html#size
+    """
+    #  qsizetype QIterable<QMetaSequence>::size() const
+    return self.uglySide.call('ritual_cute_QSequentialIterable_size')
+
+  def _needChangeable(self) -> None:
+    """
+    Looks whether what this one goes over may be changed by it. One that
+    'QVariant.value' gave only reads, as in C++, where changing it ends the
+    program. Written by hand on 2026-12-26 (the ledger's P392).
+
+    Raises
+    ------
+
+    RuntimeError
+      It only reads.
+    """
+    if self.uglySide.call('ritual_cute_QSequentialIterable_only_reads'):
+      infoSpec = """This '%s' only reads what it goes over, as each that
+      'QVariant.value' gives."""
+      raise RuntimeError(' '.join((infoSpec % type(self).__name__).split()))
+
+  def _needPlace(self, idx: int) -> None:
+    """
+    Looks whether there is such a place, where the container can tell how
+    many there are. Written by hand on 2026-12-26 (the ledger's P392).
+
+    Raises
+    ------
+
+    IndexError
+      There is none.
+    """
+    size = self.size()
+    if size >= 0:
+      self._placeAt(idx, size)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,8 +387,19 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
     value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place: Qt reads or writes there without a look.
+
+    RuntimeError
+      It only reads; see '_needChangeable'.
     """
     #  void QSequentialIterable::set(qsizetype idx, const QVariant &value)
+    self._needChangeable()
+    self._needPlace(idx)
     self.uglySide.call(
         'ritual_ZN19QSequentialIterable3setExRK8QVariant',
         idx, self._valueOf(value),
@@ -358,9 +428,16 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
     position : Position
       Passed on as its number. May be left out, as in Qt: it is then
       Position.Unspecified.
+
+    Raises
+    ------
+
+    RuntimeError
+      It only reads; see '_needChangeable'.
     """
     #  void QSequentialIterable::addValue(const QVariant &value, Position
     #      position)
+    self._needChangeable()
     self.uglySide.call(
         'ritual_ZN19QSequentialIterable8addValueERK8QVariantNS_8PositionE',
         self._valueOf(value), position.value,
@@ -381,8 +458,19 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
     position : Position
       Passed on as its number. May be left out, as in Qt: it is then
       Position.Unspecified.
+
+    Raises
+    ------
+
+    IndexError
+      There is nothing left to take out: Qt takes it without a look.
+
+    RuntimeError
+      It only reads; see '_needChangeable'.
     """
     #  void QSequentialIterable::removeValue(Position position)
+    self._needChangeable()
+    self._needPlace(0)
     self.uglySide.call(
         'ritual_ZN19QSequentialIterable11removeValueENS_8PositionE',
         position.value,
@@ -490,8 +578,15 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
     QSequentialIterator
       A new cute QSequentialIterator around the copy Qt gave back. Python
       owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      It only reads; see '_needChangeable'.
     """
     #  iterator QSequentialIterable::mutableBegin()
+    self._needChangeable()
     address = self.uglySide.call(
         'ritual_ZN19QSequentialIterable12mutableBeginEv',
     )
@@ -514,8 +609,15 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
     QSequentialIterator
       A new cute QSequentialIterator around the copy Qt gave back. Python
       owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      It only reads; see '_needChangeable'.
     """
     #  iterator QSequentialIterable::mutableEnd()
+    self._needChangeable()
     address = self.uglySide.call(
         'ritual_ZN19QSequentialIterable10mutableEndEv',
     )

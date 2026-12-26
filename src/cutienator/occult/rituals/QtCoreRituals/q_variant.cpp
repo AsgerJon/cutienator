@@ -3,7 +3,8 @@
 //  hand, instances of templates of the class: 34. Kept as it is when the
 //  generator runs again. Edited by hand on 2026-12-08: the 8 instances of
 //  Qt's private template typedData taken out (Qt's public API alone).
-//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_',
+//  and (P380) 'ritual_cute_variant_half'.
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetatype.h>
 #include <QtCore/qchar.h>
@@ -1995,3 +1996,16 @@ QMetaType *ritual_meta_type_QVariant_Type() {
   return new QMetaType(QMetaType::fromType<QVariant::Type>());
 }
 
+//  the first or the second of the pair a QVariant holds, of whatever types,
+//      in a QVariant of its own, as 'value<std::pair<QVariant, QVariant>>()'
+//      gives them; nothing where it holds no pair. By hand on 2026-12-26
+//      (the ledger's P380).
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_cute_variant_half(const QVariant *self, bool isSecond) {
+  using Pair = std::pair<QVariant, QVariant>;
+  if (!self->canConvert<Pair>()) {
+    return nullptr;
+  }
+  const Pair halves = self->value<Pair>();
+  return new QVariant(isSecond ? halves.second : halves.first);
+}

@@ -340,25 +340,6 @@ class QGradient(CuteMixin, metaclass=MetaCute):
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def _refuseCount(preset: Preset) -> None:
-    """
-    Refuses 'NumPresets', which is no gradient but says how many there are:
-    Qt reads what is at that place without a look, past the last one. By hand
-    on 2026-12-23 (the ledger's P247).
-
-    Raises
-    ------
-
-    ValueError
-      It is that.
-    """
-    CuteMixin._refuseNameless(preset)
-    if preset.value == QGradient.Preset.NumPresets.value:
-      infoSpec = """'NumPresets' is no gradient: it says how many there
-      are, and Qt would read past the last one."""
-      raise ValueError(' '.join(infoSpec.split()))
-
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -475,6 +456,25 @@ class QGradient(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _refuseCount(preset: Preset) -> None:
+    """
+    Refuses 'NumPresets', which is no gradient but says how many there are:
+    Qt reads what is at that place without a look, past the last one. By hand
+    on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      It is that.
+    """
+    CuteMixin._refuseNameless(preset)
+    if preset.value == QGradient.Preset.NumPresets.value:
+      infoSpec = """'NumPresets' is no gradient: it says how many there
+      are, and Qt would read past the last one."""
+      raise ValueError(' '.join(infoSpec.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

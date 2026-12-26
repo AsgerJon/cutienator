@@ -5,7 +5,8 @@ QWebEngineWebAuthUxRequest binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineCore/qwebenginewebauthuxrequest.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save '_needWaiting' and the functions that ask it, written by
+#  hand on 2026-12-26 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -254,8 +255,15 @@ class QWebEngineWebAuthUxRequest(QObject):
 
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      The request is over; see '_needWaiting'.
     """
     #  QStringList QWebEngineWebAuthUxRequest::userNames() const
+    self._needWaiting()
     address = self.uglySide.call(
         'ritual_ZNK26QWebEngineWebAuthUxRequest9userNamesEv',
     )
@@ -273,8 +281,15 @@ class QWebEngineWebAuthUxRequest(QObject):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    RuntimeError
+      The request is over; see '_needWaiting'.
     """
     #  QString QWebEngineWebAuthUxRequest::relyingPartyId() const
+    self._needWaiting()
     return self.uglySide.call(
         'ritual_ZNK26QWebEngineWebAuthUxRequest14relyingPartyIdEv',
     )
@@ -293,9 +308,16 @@ class QWebEngineWebAuthUxRequest(QObject):
     QWebEngineWebAuthPinRequest
       A new cute QWebEngineWebAuthPinRequest around the copy Qt gave back.
       Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      The request is over; see '_needWaiting'.
     """
     #  QWebEngineWebAuthPinRequest QWebEngineWebAuthUxRequest::pinRequest()
     #      const
+    self._needWaiting()
     address = self.uglySide.call(
         'ritual_ZNK26QWebEngineWebAuthUxRequest10pinRequestEv',
     )
@@ -337,9 +359,16 @@ class QWebEngineWebAuthUxRequest(QObject):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that
       'RequestFailureReason(number)' gives.
+
+    Raises
+    ------
+
+    RuntimeError
+      The request is over; see '_needWaiting'.
     """
     #  RequestFailureReason
     #      QWebEngineWebAuthUxRequest::requestFailureReason() const
+    self._needWaiting()
     return QWebEngineWebAuthUxRequest.RequestFailureReason(
         self.uglySide.call(
             'ritual_ZNK26QWebEngineWebAuthUxRequest20requestFailureReasonEv',
@@ -363,9 +392,16 @@ class QWebEngineWebAuthUxRequest(QObject):
 
     selectedAccount : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    RuntimeError
+      The request is over; see '_needWaiting'.
     """
     #  void QWebEngineWebAuthUxRequest::setSelectedAccount(const QString
     #      &selectedAccount)
+    self._needWaiting()
     self.uglySide.call(
         'ritual_ZN26QWebEngineWebAuthUxRequest18setSelectedAccountERK7QStri'
         'ng',
@@ -385,8 +421,15 @@ class QWebEngineWebAuthUxRequest(QObject):
 
     pin : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    RuntimeError
+      The request is over; see '_needWaiting'.
     """
     #  void QWebEngineWebAuthUxRequest::setPin(const QString &pin)
+    self._needWaiting()
     self.uglySide.call(
         'ritual_ZN26QWebEngineWebAuthUxRequest6setPinERK7QString', pin,
     )
@@ -406,6 +449,26 @@ class QWebEngineWebAuthUxRequest(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _needWaiting(self) -> None:
+    """
+    Looks whether the page still waits for an answer. Once it does not, Qt
+    removes what each function but 'state' asks, and the request goes on
+    pointing there: the next question ended the program, in C++ too. Written
+    by hand on 2026-12-26 (the ledger's P391).
+
+    Raises
+    ------
+
+    RuntimeError
+      The request is completed or cancelled.
+    """
+    kinds = QWebEngineWebAuthUxRequest.WebAuthUxState
+    state = self.state()
+    if state in (kinds.Completed, kinds.Cancelled):
+      infoSpec = """This request is over, its state is '%s', and Qt has let
+      go of all it could tell: only 'state' can still be asked."""
+      raise RuntimeError(' '.join((infoSpec % state.name).split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,8 +516,15 @@ class QWebEngineWebAuthUxRequest(QObject):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebenginewebauthuxrequest.html#cancel
+
+    Raises
+    ------
+
+    RuntimeError
+      The request is over; see '_needWaiting'.
     """
     #  void QWebEngineWebAuthUxRequest::cancel()
+    self._needWaiting()
     self.uglySide.call('ritual_ZN26QWebEngineWebAuthUxRequest6cancelEv')
 
   def retry(self) -> None:
@@ -463,6 +533,13 @@ class QWebEngineWebAuthUxRequest(QObject):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebenginewebauthuxrequest.html#retry
+
+    Raises
+    ------
+
+    RuntimeError
+      The request is over; see '_needWaiting'.
     """
     #  void QWebEngineWebAuthUxRequest::retry()
+    self._needWaiting()
     self.uglySide.call('ritual_ZN26QWebEngineWebAuthUxRequest5retryEv')

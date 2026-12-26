@@ -7,7 +7,8 @@ QStringDecoder binding of the Qt C++
 #  QtCore/qstringconverter.h, Qt 6.12.0. Changes made here are lost, save
 #  'decode', written by hand on 2026-12-06, and 'decoderForHtml', 'finalize',
 #  written by hand on 2026-12-12, and 'appendToBuffer', written by hand on
-#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-22, and '__delete_ritual__', 'decoderForHtml', written by hand on
+#  2026-12-26, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -79,9 +80,8 @@ class QStringDecoder(QStringConverter):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes a C++ QStringDecoder made by 'QStringDecoder(...)'.
-    One 'decoderForHtml' gives is Python's own, removed when the cute
-    object goes.
+  - The C++ QStringDecoder of one a program made, or 'decoderForHtml' gave,
+    is Python's own: it is removed when the cute object goes.
   - Qt's 'decoderForHtml' is written by hand: it takes the bytes as
     'decode' takes them, and gives the decoder Qt made, as C++ moves it
     out, into a cute QStringDecoder Python owns.
@@ -108,9 +108,11 @@ class QStringDecoder(QStringConverter):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStringDecoder'
 
-  #  Python never removes a C++ QStringDecoder. The ritual of the class it is
-  #  built on removes an object of that class alone, and is not inherited.
-  __delete_ritual__ = None
+  #  Qt's '~QStringDecoder()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ one behind a cute one a program
+  #  made, and removes it by this ritual when the cute object goes. By hand
+  #  on 2026-12-26 (the ledger's P381).
+  __delete_ritual__ = 'ritual_drop_QStringDecoder__QStringDecoder'
 
   #  Fallback Variables
 
@@ -470,12 +472,7 @@ class QStringDecoder(QStringConverter):
         'ritual_ZN14QStringDecoder14decoderForHtmlE14QByteArrayView',
         QStringDecoder._valueOf(data),
     )
-    decoder = QStringDecoder._cuteAnew(address)
-    #  Python owns this one: the class names no '__delete_ritual__', as a
-    #  C++ QStringDecoder made by 'QStringDecoder(...)' is never removed.
-    decoder.uglySide.setDeleteRitual(
-        'ritual_drop_QStringDecoder__QStringDecoder')
-    return decoder
+    return QStringDecoder._cuteOwning(address)
 
   @staticmethod
   @overload(bytes)

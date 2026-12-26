@@ -4,7 +4,9 @@ QBrushDataPointerDeleter binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qbrush.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save '__call__', written by hand on
+#  2026-12-26 (the ledger's P389) and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -137,13 +139,36 @@ class QBrushDataPointerDeleter(CuteMixin, metaclass=MetaCute):
 
     d : Optional[QBrushData]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt takes one off its count, 'ref', and removes it where that
+      was the last: every use of it raises a 'RuntimeError' from there on.
+
+    Raises
+    ------
+
+    ValueError
+      It would be removed, and its 'style' is a texture or a gradient: Qt
+      takes the data of those for more than a QBrushData is, and reads past
+      its end.
     """
     #  void QBrushDataPointerDeleter::operator()(QBrushData *d) const
+    isLast = d is not None and d.ref.loadRelaxed() == 1
+    if isLast:
+      #  Every one is the program's: Qt hands out none of its own.
+      from ..QtCore import Qt
+      kinds = Qt.BrushStyle
+      if d.style in (
+          kinds.TexturePattern, kinds.LinearGradientPattern,
+          kinds.RadialGradientPattern, kinds.ConicalGradientPattern):
+        infoSpec = """The data of a brush of the style '%s' holds more than
+        a 'QBrushData' does, and Qt would read past the end of this one as
+        it removes it."""
+        raise ValueError(' '.join((infoSpec % d.style.name).split()))
     self.uglySide.call(
         'ritual_ZNK24QBrushDataPointerDeleterclEP10QBrushData',
         self._addressOf(d),
     )
+    if isLast:
+      d.uglySide.setEmptied("a 'QBrushDataPointerDeleter' removed it")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

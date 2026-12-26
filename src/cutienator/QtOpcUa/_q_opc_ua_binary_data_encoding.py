@@ -7,7 +7,8 @@ QOpcUaBinaryDataEncoding binding of the Qt C++
 #  QtOpcUa/qopcuabinarydataencoding.h, Qt 6.12.0. Changes made here are lost,
 #  save '_findCoding', '_findCodingList', '_findCodingRitual',
 #  '_fitCodingValue', 'decode', 'decodeArray', 'encode', 'encodeArray',
-#  written by hand on 2026-12-06 and kept by hand; see
+#  written by hand on 2026-12-06, and 'setOffset', changed by hand on
+#  2026-12-26 (the ledger's P379), all kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -170,9 +171,20 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
     ----------
 
     offset : int
-      Passed on as it is.
+      The place, from 0 on. One behind the end is taken, as in C++: nothing
+      is left to read there.
+
+    Raises
+    ------
+
+    ValueError
+      The offset is below 0: Qt would read what lies in front of the data.
     """
     #  void QOpcUaBinaryDataEncoding::setOffset(int offset)
+    if offset < 0:
+      infoSpec = """An offset of %d is below 0, and Qt's
+      'QOpcUaBinaryDataEncoding::decode' reads in front of the data then."""
+      raise ValueError(' '.join((infoSpec % offset).split()))
     self.uglySide.call(
         'ritual_ZN24QOpcUaBinaryDataEncoding9setOffsetEi', offset,
     )

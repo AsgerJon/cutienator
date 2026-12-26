@@ -9,7 +9,6 @@ from __future__ import annotations
 import asyncio
 import gc
 import os
-import resource
 import signal
 import subprocess
 import sys
@@ -257,9 +256,9 @@ class TestCuteLoop(TestCase):
 
       other, mine = asyncio.ensure_future(tick()), asyncio.current_task()
       QTimer.singleShot(1000, dialog.accept)
-      before = resource.getrusage(resource.RUSAGE_SELF).ru_utime
+      before = time.process_time()
       code = dialog.exec()
-      spent = resource.getrusage(resource.RUSAGE_SELF).ru_utime - before
+      spent = time.process_time() - before
       same = asyncio.current_task() is mine
       other.cancel()
       return code, names, same, spent < 0.5
@@ -611,10 +610,10 @@ class TestCuteLoop(TestCase):
     window = QWidget()
     window.show()
     QTimer.singleShot(0, lambda: (run(main()), self.app.quit()))
-    before = resource.getrusage(resource.RUSAGE_SELF).ru_utime
+    before = time.process_time()
     self.app.exec()
     window.close()
-    spent = resource.getrusage(resource.RUSAGE_SELF).ru_utime - before
+    spent = time.process_time() - before
     self.assertGreater(len(ticks), 20)
     self.assertLess(spent, 0.4)
 

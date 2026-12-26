@@ -143,6 +143,8 @@ class TestInnerParts(KeptTest):
 
   def test_memory_by_its_address(self) -> None:
     """Memory of C is given back by the two that do that for a pointer."""
+    if os.name == 'nt':
+      self.skipTest('the C library of Python is not that of Qt there')
     malloc = ctypes.CDLL(None).malloc
     malloc.restype, malloc.argtypes = ctypes.c_void_p, [ctypes.c_size_t]
     for free in (QScopedPointerPodDeleter.cleanup,

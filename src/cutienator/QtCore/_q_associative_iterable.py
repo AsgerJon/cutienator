@@ -8,7 +8,8 @@ QAssociativeIterable binding of the Qt C++
 #  'begin', 'constBegin', 'constEnd', 'constFind', 'end', 'find',
 #  'mutableBegin', 'mutableEnd', 'mutableFind', '_ownConstIterator',
 #  '_ownIterator', written by hand on 2026-12-05, and '__init__', written by
-#  hand on 2026-12-19, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-19, and '__delete_ritual__', 'size', written by hand on
+#  2026-12-26, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -41,11 +42,11 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAssociativeIterable that has a ritual and that
-  Python can call so far, 15 names in all: 'begin', 'end', 'constBegin',
-  'constEnd', 'mutableBegin', 'mutableEnd', 'find', 'constFind',
-  'mutableFind', 'containsKey', 'insertKey', 'removeKey', 'value',
-  'setValue', 'canRandomAccessIterate'. It can be made from Python, in 2
-  ways; see '__init__'.
+  Python can call so far, 16 names in all: 'size', 'begin', 'end',
+  'constBegin', 'constEnd', 'mutableBegin', 'mutableEnd', 'find',
+  'constFind', 'mutableFind', 'containsKey', 'insertKey', 'removeKey',
+  'value', 'setValue', 'canRandomAccessIterate'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,7 +78,8 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QAssociativeIterable.
+  - The C++ QAssociativeIterable of one a program made, or a QVariant gave,
+    is Python's own: it is removed when the cute object goes.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,6 +93,12 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAssociativeIterable'
+
+  #  Qt's '~QAssociativeIterable()'. Python owns the C++ one behind a cute
+  #  one a program made or a QVariant gave, and removes it by this ritual
+  #  when the cute object goes; the iterators it gave keep it as long as they
+  #  are there. By hand on 2026-12-26 (the ledger's P386).
+  __delete_ritual__ = 'ritual_ZN20QAssociativeIterableD1Ev'
 
   #  Fallback Variables
 
@@ -167,9 +175,16 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
     mapped : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
+
+    Raises
+    ------
+
+    RuntimeError
+      It only reads; see '_needChangeable'.
     """
     #  void QAssociativeIterable::setValue(const QVariant &key, const
     #      QVariant &mapped)
+    self._needChangeable()
     self.uglySide.call(
         'ritual_ZN20QAssociativeIterable8setValueERK8QVariantS2_',
         self._valueOf(key), self._valueOf(mapped),
@@ -295,6 +310,35 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def size(self) -> int:
+    """
+    Calls Qt's 'qsizetype QIterable<QMetaAssociation>::size() const', which
+    QAssociativeIterable has of the class template it is built on: how many
+    there are, or -1 where the container cannot tell. Written by hand on
+    2026-12-26 (the ledger's P392).
+
+    Qt's own words: https://doc.qt.io/qt-6/qiterable.html#size
+    """
+    #  qsizetype QIterable<QMetaAssociation>::size() const
+    return self.uglySide.call('ritual_cute_QAssociativeIterable_size')
+
+  def _needChangeable(self) -> None:
+    """
+    Looks whether what this one goes over may be changed by it. One that
+    'QVariant.value' gave only reads, as in C++, where changing it ends the
+    program. Written by hand on 2026-12-26 (the ledger's P392).
+
+    Raises
+    ------
+
+    RuntimeError
+      It only reads.
+    """
+    if self.uglySide.call('ritual_cute_QAssociativeIterable_only_reads'):
+      infoSpec = """This '%s' only reads what it goes over, as each that
+      'QVariant.value' gives."""
+      raise RuntimeError(' '.join((infoSpec % type(self).__name__).split()))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,8 +390,15 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
     key : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
+
+    Raises
+    ------
+
+    RuntimeError
+      It only reads; see '_needChangeable'.
     """
     #  void QAssociativeIterable::insertKey(const QVariant &key)
+    self._needChangeable()
     self.uglySide.call(
         'ritual_ZN20QAssociativeIterable9insertKeyERK8QVariant',
         self._valueOf(key),
@@ -367,8 +418,15 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
     key : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
+
+    Raises
+    ------
+
+    RuntimeError
+      It only reads; see '_needChangeable'.
     """
     #  void QAssociativeIterable::removeKey(const QVariant &key)
+    self._needChangeable()
     self.uglySide.call(
         'ritual_ZN20QAssociativeIterable9removeKeyERK8QVariant',
         self._valueOf(key),
@@ -544,8 +602,15 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
     QAssociativeIterator
       A new cute QAssociativeIterator around the copy Qt gave back. Python
       owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      It only reads; see '_needChangeable'.
     """
     #  iterator QAssociativeIterable::mutableBegin()
+    self._needChangeable()
     address = self.uglySide.call(
         'ritual_ZN20QAssociativeIterable12mutableBeginEv',
     )
@@ -568,8 +633,15 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
     QAssociativeIterator
       A new cute QAssociativeIterator around the copy Qt gave back. Python
       owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      It only reads; see '_needChangeable'.
     """
     #  iterator QAssociativeIterable::mutableEnd()
+    self._needChangeable()
     address = self.uglySide.call(
         'ritual_ZN20QAssociativeIterable10mutableEndEv',
     )
@@ -601,8 +673,15 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
     QAssociativeIterator
       A new cute QAssociativeIterator around the copy Qt gave back. Python
       owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      It only reads; see '_needChangeable'.
     """
     #  iterator QAssociativeIterable::mutableFind(const QVariant &key)
+    self._needChangeable()
     address = self.uglySide.call(
         'ritual_ZN20QAssociativeIterable11mutableFindERK8QVariant',
         self._valueOf(key),

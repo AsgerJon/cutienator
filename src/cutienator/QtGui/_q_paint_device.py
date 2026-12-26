@@ -6,7 +6,8 @@ QPaintDevice binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qpaintdevice.h, Qt 6.12.0. Changes made here are lost, save
 #  '_refusePainted', written by hand on 2026-12-17, and '_cuteAnew', written
-#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-24 and 2026-12-26, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -153,6 +154,13 @@ class QPaintDevice(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPaintDevice'
+
+  #  What 'QInternal::PaintDeviceFlags' of C++ calls the devices that are no
+  #  QObject, for '_cuteAnew': the package and the class of each.
+  __device_kinds__ = {
+      2: ('QtGui', 'QPixmap'), 3: ('QtGui', 'QImage'),
+      5: ('QtGui', 'QPicture'), 11: ('QtOpenGL', 'QOpenGLPaintDevice'),
+  }
 
   #  A C++ QPaintDevice Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -589,8 +597,11 @@ class QPaintDevice(CuteMixin, metaclass=MetaCute):
     """
     Gives a new cute object for a device C++ made or the program let go of. A
     widget, a window or a printer is given as what it is, which it tells as a
-    QObject: 'painter.device()' in a delegate is the widget it draws on.
-    Written by hand on 2026-12-24 (the ledger's P282).
+    QObject: 'painter.device()' in a delegate is the widget it draws on. A
+    pixmap, an image, a picture or a device of OpenGL is told by its
+    'devType', as C++ tells it, so that 'QOpenGLWindow.redirected' gives a
+    QOpenGLPaintDevice. Written by hand on 2026-12-24 (the ledger's P282) and
+    2026-12-26 (P387).
 
     Parameters
     ----------
@@ -604,6 +615,12 @@ class QPaintDevice(CuteMixin, metaclass=MetaCute):
       if thing is not None:
         from ..QtCore import QObject
         return QObject._cuteAt(thing)
+      kind = Rituals.callFrom(
+          'QtGui', 'ritual_ZNK12QPaintDevice7devTypeEv', address)
+      partName, name = cls.__device_kinds__.get(kind, (None, None))
+      if partName in Rituals.getInstalledParts():
+        return CuteMixin._findNamed(
+            '%s:%s' % (partName, name))._cuteAnew(address)
     return super()._cuteAnew(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
